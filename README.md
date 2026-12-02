@@ -1,4 +1,15 @@
-BAYDOUN AGRO V20.49
+BAYDOUN AGRO V20.52
+
+## V20.52 — Purchase stock duplicate prevention
+- Multiple identical new-product rows in one purchase invoice now update one warehouse stock record instead of creating duplicate records.
+
+## V20.50 — Main navigation reorganization
+- Sidebar reorganized into seven operational groups; all existing pages and business data remain unchanged.
+- Mobile bottom navigation simplified to Home, Inventory, Sales, Reports, and Menu.
+- Navigation group open/closed state is stored as a local UI preference only.
+- No profit/accounting module or multi-user permissions added.
+
+## Previous release notes
 
 ## V20.18 — Dashboard cleanup
 - Stock-alerts panel removed from the dashboard; expanded invoice rows fit phone screens. Data format and existing backups are unchanged.
@@ -90,7 +101,7 @@ Service Worker) لأي بيانات تم تحميلها وتخزينها مسب�
 في كل مرة تعدّل فيها `index.html` وترفع نسخة جديدة، **غيّر `APP_VERSION` في `index.html` ونفس الرقم في أول `sw.js`** و`manifest.json` وعنوان `CHANGELOG.md`:
 
 ```js
-let CACHE_NAME = 'baydoun-agro-v20.49';   // يتبع APP_VERSION في index.html
+let CACHE_NAME = 'baydoun-agro-v20.52';   // يتبع APP_VERSION في index.html
 ```
 
 هذا يجبر المتصفح على تحميل أحدث نسخة بدلًا من الاحتفاظ بنسخة قديمة مخزّنة.
@@ -116,3 +127,7 @@ Invoice records now carry a crop and agricultural season. Season options are edi
 
 ### V20.38 — Product Lifetime History
 Use Reports → “التاريخ الكامل للدواء” to select a product/package, optionally filter dates, inspect its event timeline and warehouse balances, and export the report to Excel or PDF.
+
+
+### V20.56
+- تم نقل زر «سجل العملاء» إلى مجموعة المخزون مباشرةً أسفل زر «جميع المستودعات / الكل مجتمعاً» لتسهيل الوصول إليه. لم تتغير وظائف الصفحة أو البيانات.

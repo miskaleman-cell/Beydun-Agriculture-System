@@ -357,6 +357,17 @@ body{font-family:"Cairo",sans-serif;background:#eef2ee;color:#111;min-height:100
 
 .nav-lbl{font-size:10px;font-weight:700;color:var(--gy5);text-transform:uppercase;
   letter-spacing:1px;padding:8px 14px 3px}
+.nav-group{padding:0 6px;margin:2px 0 5px}
+.nav-group-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:transparent;cursor:pointer;text-align:right;font-family:inherit}
+[lang=tr] .nav-group-toggle{text-align:left}
+.nav-group-toggle:focus-visible{outline:2px solid var(--g5);outline-offset:2px;border-radius:6px}
+.nav-group-caret{font-size:15px;line-height:1;transition:transform .18s ease;color:var(--gy5)}
+.nav-group.open .nav-group-caret{transform:rotate(0deg)}
+.nav-group:not(.open) .nav-group-caret{transform:rotate(0deg)}
+.nav-group-items{display:none}
+.nav-group.open .nav-group-items{display:block}
+.nav-group-toggle:hover{color:var(--g8)}
+
 .nav-btn{display:flex;align-items:center;gap:8px;width:calc(100% - 12px);margin:1px 6px;
   padding:9px 14px;border:none;background:none;cursor:pointer;border-radius:7px;
   font-family:inherit;font-size:13px;font-weight:600;color:var(--gy7);
@@ -1791,6 +1802,58 @@ body.app-font-90{font-size:90%}body.app-font-110{font-size:110%}body.app-font-12
 .mov-invoice-summary th:nth-child(2),.mov-invoice-summary td:nth-child(2){width:58px;text-align:center}
 </style>
 
+
+<style id="v2056-all-warehouse-controls">
+/* V20.56: redesigned all-warehouses controls; large, reliable mobile search target */
+#page-all .all-head-layout{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:16px 18px 18px!important}
+#page-all .all-title-line{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;flex-wrap:wrap}
+#page-all .all-title-line .pt{font-size:17px;line-height:1.4}
+#page-all .all-head-hint{font-size:11px;color:rgba(255,255,255,.78);font-weight:600}
+#page-all .all-search-row{width:100%;min-width:0}
+#page-all .all-search-box{display:flex;align-items:center;gap:12px;width:100%;min-width:0;min-height:58px;padding:8px 16px;background:#fff;border:2px solid #dbe5e8;border-radius:15px;box-shadow:0 4px 14px rgba(0,0,0,.12);cursor:text;transition:border-color .18s,box-shadow .18s}
+#page-all .all-search-box:focus-within{border-color:#80cbc4;box-shadow:0 0 0 4px rgba(128,203,196,.25),0 5px 16px rgba(0,0,0,.12)}
+#page-all .all-search-icon{font-size:23px;line-height:1;flex:0 0 auto}
+#page-all #allSearch{display:block!important;flex:1 1 auto;width:100%;min-width:0;height:40px;min-height:40px;padding:4px 2px;border:0!important;outline:0!important;background:transparent!important;color:#263238;font-family:inherit;font-size:16px!important;font-weight:600;box-shadow:none!important;cursor:text;touch-action:manipulation}
+#page-all #allSearch::placeholder{color:#829096;font-size:14px;font-weight:500;opacity:1}
+#page-all .all-search-shortcut{flex:0 0 auto;border-radius:9px;background:#e8f3f1;color:#17685f;padding:7px 11px;font-size:12px;font-weight:800}
+#page-all .all-filter-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+#page-all .all-filter-btn{display:flex;align-items:center;justify-content:center;min-width:0;min-height:44px;padding:8px 10px;border-radius:11px;font-size:12px;font-weight:800;white-space:normal;line-height:1.35;box-shadow:0 2px 5px rgba(0,0,0,.1)}
+#page-all .all-filter-all{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.3)}
+#page-all .all-filter-one{background:#c8e6c9;color:#1b5e20}
+#page-all .all-filter-two{background:#bbdefb;color:#0d47a1}
+#page-all .all-filter-three{background:#e1bee7;color:#4a148c}
+#page-all .all-actions-label{width:100%;padding-top:5px;border-top:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.82);font-size:11px;font-weight:800}
+#page-all .all-actions-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+#page-all .all-actions-row .btn{display:flex;align-items:center;justify-content:center;min-width:0;min-height:42px;padding:8px 9px;border-radius:10px;color:#fff;background:#455a64;font-size:11px;font-weight:700;white-space:normal;line-height:1.35;text-align:center;overflow-wrap:anywhere}
+#page-all #b-exp-all{background:#16734c}
+#page-all #b-exp-all-combined{background:#00796b}
+#page-all #b-exp-all-combined-pdf{background:#8e24aa}
+#page-all #b-exp-all-pdf{background:#c0392b}
+#page-all #b-exp-out-excel{background:#b71c1c}
+#page-all #b-exp-out-pdf{background:#d84315}
+#page-all #b-qty-editor,#page-all #b-all-hideout{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35)}
+@media(max-width:768px){
+ #page-all .all-head-layout{padding:14px 12px 15px!important;gap:11px}
+ #page-all .all-title-line{align-items:flex-start}
+ #page-all .all-title-line .pt{font-size:16px}
+ #page-all .all-head-hint{width:100%;font-size:10px}
+ #page-all .all-search-box{min-height:64px;padding:9px 13px;border-radius:14px;gap:10px}
+ #page-all .all-search-icon{font-size:25px}
+ #page-all #allSearch{height:44px;min-height:44px;font-size:17px!important}
+ #page-all #allSearch::placeholder{font-size:13px}
+ #page-all .all-search-shortcut{padding:8px 10px;font-size:11px}
+ #page-all .all-filter-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #page-all .all-filter-btn{min-height:46px;font-size:12px;padding:8px 5px}
+ #page-all .all-actions-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #page-all .all-actions-row .btn{min-height:44px;font-size:11px;padding:8px 6px}
+}
+@media(max-width:360px){
+ #page-all .all-actions-row .btn{font-size:10px}
+ #page-all .all-filter-btn{font-size:11px}
+ #page-all .all-search-shortcut{display:none}
+}
+</style>
+
 </head>
 <body>
 
@@ -1830,63 +1893,79 @@ body.app-font-90{font-size:90%}body.app-font-110{font-size:110%}body.app-font-12
 
 <div class="layout">
 <!-- SIDEBAR -->
-<nav class="sidebar">
+<nav class="sidebar" aria-label="Main navigation">
   <div class="sb-brand">
     <img data-app-logo="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" decoding="async" alt="BAYDOUN AGRO">
     <span>BAYDOUN<br>AGRO</span>
   </div>
 
-  <div style="padding:0 6px">
-    <div class="nav-lbl" data-key="secMain">الرئيسية</div>
-    <button class="nav-btn active" onclick="showPage('dashboard')" id="nav-dashboard">
-      <span class="ni">📊</span><span data-key="dashboard">لوحة التحكم</span></button>
-    <button class="nav-btn" onclick="showPage('about')" id="nav-about">
-      <span class="ni">🦅</span><span data-key="about">من نحن</span></button>
+  <div class="nav-group open" data-nav-group="home">
+    <button type="button" class="nav-lbl nav-group-toggle" onclick="toggleNavGroup('home')" data-key="secMain" aria-expanded="true">الرئيسية<span class="nav-group-caret">⌄</span></button>
+    <div class="nav-group-items" id="nav-group-home">
+      <button class="nav-btn active" onclick="showPage('dashboard')" id="nav-dashboard"><span class="ni">📊</span><span data-key="dashboard">لوحة التحكم</span></button>
+    </div>
   </div>
-  <div style="padding:0 6px">
-    <div class="nav-lbl" data-key="secDeps">المستودعات</div>
-    <button class="nav-btn" onclick="showPage('w1')" id="nav-w1"><span class="ni">🏭</span><span data-key="w1">المستودع الأول</span></button>
-    <button class="nav-btn" onclick="showPage('w2')" id="nav-w2"><span class="ni">🏪</span><span data-key="w2">المستودع الثاني</span></button>
-    <button class="nav-btn" onclick="showPage('w3')" id="nav-w3"><span class="ni">📚</span><span data-key="w3">المستودع الثالث</span></button>
-    <button class="nav-btn" onclick="showPage('all')" id="nav-all"><span class="ni">🗂️</span><span data-key="allDeps">الكل مجتمعاً</span></button>
+
+  <div class="nav-group open" data-nav-group="inventory">
+    <button type="button" class="nav-lbl nav-group-toggle" onclick="toggleNavGroup('inventory')" data-key="secInventory" aria-expanded="true">المخزون<span class="nav-group-caret">⌄</span></button>
+    <div class="nav-group-items" id="nav-group-inventory">
+      <button class="nav-btn" onclick="showPage('w1')" id="nav-w1"><span class="ni">🏭</span><span data-key="w1">المستودع الأول</span></button>
+      <button class="nav-btn" onclick="showPage('w2')" id="nav-w2"><span class="ni">🏪</span><span data-key="w2">المستودع الثاني</span></button>
+      <button class="nav-btn" onclick="showPage('w3')" id="nav-w3"><span class="ni">📚</span><span data-key="w3">المستودع الثالث</span></button>
+      <button class="nav-btn" onclick="showPage('all')" id="nav-all"><span class="ni">🗂️</span><span data-key="allDeps">جميع المستودعات</span></button>
+      <button class="nav-btn" onclick="showPage('customers')" id="nav-customers"><span class="ni">👥</span><span data-key="customers">سجل العملاء</span></button>
+      <button class="nav-btn" onclick="showPage('addstock')" id="nav-addstock"><span class="ni">➕</span><span data-key="addstock">إضافة مخزون</span></button>
+      <button class="nav-btn" onclick="showPage('withdraw')" id="nav-withdraw"><span class="ni">➖</span><span data-key="withdraw">سحب مخزون</span></button>
+      <button class="nav-btn" onclick="showPage('transfer')" id="nav-transfer"><span class="ni">🔀</span><span data-key="transfer">نقل بين المستودعات</span></button>
+      <button class="nav-btn" onclick="showPage('products')" id="nav-products"><span class="ni">🧪</span><span data-key="products">إدارة المنتجات</span></button>
+      <button class="nav-btn" onclick="openWarehouseManager()" id="nav-whmgr"><span class="ni">🏗️</span><span data-key="whmgr">إدارة المستودعات</span></button>
+      <button class="nav-btn" onclick="showPage('prices')" id="nav-prices"><span class="ni">💰</span><span data-key="prices">إدارة الأسعار</span></button>
+      <button class="nav-btn" onclick="showPage('pricelist')" id="nav-pricelist"><span class="ni">🏷️</span><span data-key="pricelist">لائحة الأسعار</span></button>
+    </div>
   </div>
-  <div style="padding:0 6px">
-    <div class="nav-lbl" data-key="secSales">المبيعات</div>
-    <button class="nav-btn" onclick="showPage('invoice')" id="nav-invoice"><span class="ni">🧾</span><span data-key="invoice">فاتورة عميل</span></button>
-    <button class="nav-btn" onclick="showPage('sales')" id="nav-sales"><span class="ni">📈</span><span data-key="sales">جرد المبيعات</span></button>
-    <button class="nav-btn" onclick="showPage('movements')" id="nav-movements"><span class="ni">🔄</span><span data-key="movements">سجل الحركات</span></button>
+
+  <div class="nav-group open" data-nav-group="sales">
+    <button type="button" class="nav-lbl nav-group-toggle" onclick="toggleNavGroup('sales')" data-key="secSales" aria-expanded="true">المبيعات<span class="nav-group-caret">⌄</span></button>
+    <div class="nav-group-items" id="nav-group-sales">
+      <button class="nav-btn" onclick="showPage('invoice')" id="nav-invoice"><span class="ni">🧾</span><span data-key="invoice">فاتورة عميل</span></button>
+      <button class="nav-btn" onclick="showPage('sales')" id="nav-sales"><span class="ni">📈</span><span data-key="sales">جرد المبيعات</span></button>
+      <button class="nav-btn" onclick="showPage('returns')" id="nav-returns"><span class="ni">↩️</span><span data-key="returns">المرتجعات</span></button>
+    </div>
   </div>
-  <div style="padding:0 6px">
-    <div class="nav-lbl" data-key="secOps">العمليات</div>
-    <button class="nav-btn" onclick="showPage('addstock')" id="nav-addstock"><span class="ni">➕</span><span data-key="addstock">إضافة مخزون</span></button>
-    <button class="nav-btn" onclick="showPage('withdraw')" id="nav-withdraw"><span class="ni">➖</span><span data-key="withdraw">سحب مخزون</span></button>
-    <button class="nav-btn" onclick="showPage('returns')" id="nav-returns"><span class="ni">↩️</span><span data-key="returns">المرتجعات</span></button>
-    <button class="nav-btn" onclick="showPage('transfer')" id="nav-transfer"><span class="ni">🔀</span><span data-key="transfer">نقل بين المستودعات</span></button>
+
+  <div class="nav-group" data-nav-group="purchases">
+    <button type="button" class="nav-lbl nav-group-toggle" onclick="toggleNavGroup('purchases')" data-key="secPurchases" aria-expanded="false">المشتريات<span class="nav-group-caret">›</span></button>
+    <div class="nav-group-items" id="nav-group-purchases">
+      <button class="nav-btn" onclick="showPage('suppliers')" id="nav-suppliers"><span class="ni">🚚</span><span data-key="suppliers">إدارة الموردين</span></button>
+      <button class="nav-btn" onclick="showPage('purchases')" id="nav-purchases"><span class="ni">📦</span><span data-key="purchases">فواتير الشراء</span></button>
+    </div>
   </div>
-  <div style="padding:0 6px">
-    <div class="nav-lbl" data-key="secMgmt">الإدارة</div>
-    <button class="nav-btn" onclick="showPage('audit')" id="nav-audit">
-      <span class="ni">📋</span><span data-key="audit">سجل التعديلات</span>
-      <span class="nav-badge" id="audit-badge">0</span>
-    </button>
-    <button class="nav-btn" onclick="showPage('reports')" id="nav-reports"><span class="ni">📉</span><span data-key="reports">التقارير</span></button>
-    <button class="nav-btn" onclick="showPage('prices')" id="nav-prices"><span class="ni">💰</span><span data-key="prices">إدارة الأسعار</span></button>
-    <button class="nav-btn" onclick="showPage('pricelist')" id="nav-pricelist"><span class="ni">🏷️</span><span data-key="pricelist">لائحة الأسعار</span></button>
-    <button class="nav-btn" onclick="showPage('customers')" id="nav-customers"><span class="ni">👥</span><span data-key="customers">سجل العملاء</span></button>
-    <button class="nav-btn" onclick="showPage('suppliers')" id="nav-suppliers"><span class="ni">🚚</span><span data-key="suppliers">إدارة الموردين</span></button>
-    <button class="nav-btn" onclick="showPage('purchases')" id="nav-purchases"><span class="ni">📦</span><span data-key="purchases">فواتير الشراء</span></button>
-    <button class="nav-btn" onclick="showPage('products')" id="nav-products"><span class="ni">🧪</span><span data-key="products">إدارة المنتجات</span></button>
-    <button class="nav-btn" onclick="openWarehouseManager()" id="nav-whmgr"><span class="ni">🏗️</span><span data-key="whmgr">إدارة المستودعات</span></button>
-    <button class="nav-btn" onclick="showPage('dose')" id="nav-dose">
-      <span class="ni">🧪</span><span data-key="navDose">حاسبة الجرعات</span></button>
-    <button class="nav-btn" onclick="showPage('drugtypes')" id="nav-drugtypes">
-      <span class="ni">💊</span><span data-key="navDrugtypes">أنواع الدواء</span></button>
-    <button class="nav-btn" onclick="showPage('sprayreminder')" id="nav-sprayreminder">
-      <span class="ni">🌿</span><span data-key="sprayReminderPage">وقت العلاج</span>
-      <span class="nav-badge" id="spray-badge" style="display:none;background:#E65100">!</span>
-    </button>
-    <button class="nav-btn" onclick="showPage('appmanage')" id="nav-appmanage"><span class="ni">⚙️</span><span data-key="appmanage">إدارة التطبيق</span></button>
-    <button class="nav-btn" onclick="openFullBackupModal()" id="nav-backupdata"><span class="ni">💾</span><span data-key="navBackupData">النسخة الاحتياطية</span></button>
+
+  <div class="nav-group" data-nav-group="reports">
+    <button type="button" class="nav-lbl nav-group-toggle" onclick="toggleNavGroup('reports')" data-key="secReports" aria-expanded="false">السجلات والتقارير<span class="nav-group-caret">›</span></button>
+    <div class="nav-group-items" id="nav-group-reports">
+      <button class="nav-btn" onclick="showPage('movements')" id="nav-movements"><span class="ni">🔄</span><span data-key="movements">سجل الحركات</span></button>
+      <button class="nav-btn" onclick="showPage('audit')" id="nav-audit"><span class="ni">📋</span><span data-key="audit">سجل التعديلات</span><span class="nav-badge" id="audit-badge">0</span></button>
+      <button class="nav-btn" onclick="showPage('reports')" id="nav-reports"><span class="ni">📉</span><span data-key="reports">التقارير</span></button>
+    </div>
+  </div>
+
+  <div class="nav-group" data-nav-group="agri">
+    <button type="button" class="nav-lbl nav-group-toggle" onclick="toggleNavGroup('agri')" data-key="secAgri" aria-expanded="false">الأدوات الزراعية<span class="nav-group-caret">›</span></button>
+    <div class="nav-group-items" id="nav-group-agri">
+      <button class="nav-btn" onclick="showPage('dose')" id="nav-dose"><span class="ni">🧪</span><span data-key="navDose">حاسبة الجرعات</span></button>
+      <button class="nav-btn" onclick="showPage('drugtypes')" id="nav-drugtypes"><span class="ni">💊</span><span data-key="navDrugtypes">أنواع الدواء</span></button>
+      <button class="nav-btn" onclick="showPage('sprayreminder')" id="nav-sprayreminder"><span class="ni">🌿</span><span data-key="sprayReminderPage">وقت العلاج</span><span class="nav-badge" id="spray-badge" style="display:none;background:#E65100">!</span></button>
+    </div>
+  </div>
+
+  <div class="nav-group" data-nav-group="settings">
+    <button type="button" class="nav-lbl nav-group-toggle" onclick="toggleNavGroup('settings')" data-key="secSettings" aria-expanded="false">الإعدادات والمعلومات<span class="nav-group-caret">›</span></button>
+    <div class="nav-group-items" id="nav-group-settings">
+      <button class="nav-btn" onclick="showPage('appmanage')" id="nav-appmanage"><span class="ni">⚙️</span><span data-key="appmanage">إعدادات التطبيق</span></button>
+      <button class="nav-btn" onclick="openFullBackupModal()" id="nav-backupdata"><span class="ni">💾</span><span data-key="navBackupData">النسخة الاحتياطية</span></button>
+      <button class="nav-btn" onclick="showPage('about')" id="nav-about"><span class="ni">🦅</span><span data-key="about">من نحن</span></button>
+    </div>
   </div>
 </nav>
 
@@ -1985,22 +2064,34 @@ body.app-font-90{font-size:90%}body.app-font-110{font-size:110%}body.app-font-12
 <!-- ALL -->
 <div id="page-all" class="hidden">
   <div class="panel">
-    <div class="ph" style="background:linear-gradient(to left,#37474F,#546E7A)">
-      <span class="pt" style="color:#fff" id="lbl-all-title" data-key="allDeps">🗂️ جميع المستودعات</span>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <div class="sb"><span>🔍</span><input id="allSearch" placeholder="..." oninput="debouncedFilterAll()"></div>
-        <button class="btn bsm" style="background:rgba(255,255,255,.15);color:#fff" onclick="filterAllBy(0)" id="b-all-all" data-key="allDepsBtn">الكل</button>
-        <button class="btn bsm" style="background:var(--g1);color:var(--g9)" onclick="filterAllBy(1)" id="b-d1">م.الأول</button>
-        <button class="btn bsm" style="background:var(--b1);color:var(--b9)" onclick="filterAllBy(2)" id="b-d2">م.الثاني</button>
-        <button class="btn bsm" style="background:var(--p1);color:var(--p9)" onclick="filterAllBy(3)" id="b-d3">م.الثالث</button>
-        <button class="btn bxl bsm" onclick="exportStockExcel()" id="b-exp-all">📥 Excel</button>
-        <button class="btn bsm" onclick="exportCombinedStockExcel()" id="b-exp-all-combined" style="background:#00695C;color:#fff;border:none;font-size:11px;font-weight:700;border-radius:8px;padding:5px 10px" title="ملف واحد: دواء + عبوة + الكمية بكل مستودع + الإجمالي">📊 تقرير مجمّع</button>
-        <button class="btn bsm" onclick="exportCombinedStockPDF()" id="b-exp-all-combined-pdf" style="background:#8E24AA;color:#fff;border:none;font-size:11px;font-weight:700;border-radius:8px;padding:5px 10px" title="تقرير PDF ملوّن بنفس التجميع: دواء + عبوة + الكمية بكل مستودع + الإجمالي">📊 تقرير مجمّع PDF</button>
-        <button class="btn bsm" onclick="exportStockPDF()" id="b-exp-all-pdf" style="background:#c0392b;color:#fff;border:none;font-size:11px;font-weight:700;border-radius:8px;padding:5px 10px">📄 PDF</button>
-        <button class="btn bsm" onclick="exportOutOfStockExcel()" id="b-exp-out-excel" style="background:#B71C1C;color:#fff;border:none;font-size:11px;font-weight:700;border-radius:8px;padding:5px 10px" title="قائمة بكل الأدوية التي كميتها الحالية صفر — تختفي تلقائياً من هذه القائمة بمجرد إضافة كمية جديدة">🚫 الأدوية المنتهية</button>
-        <button class="btn bsm" onclick="exportOutOfStockPDF()" id="b-exp-out-pdf" style="background:#D84315;color:#fff;border:none;font-size:11px;font-weight:700;border-radius:8px;padding:5px 10px" title="قائمة بكل الأدوية التي كميتها الحالية صفر — تختفي تلقائياً من هذه القائمة بمجرد إضافة كمية جديدة">🚫 الأدوية المنتهية PDF</button>
-        <button class="btn bsm" style="background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);font-size:11px" onclick="openQtyEditor(null)" id="b-qty-editor">✏️ تعديل الكميات</button>
-        <button class="btn bsm" id="b-all-hideout" style="background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);font-size:11px" onclick="toggleAllHideOut()">🙈</button>
+    <div class="ph all-head-layout" style="background:linear-gradient(135deg,#263f49,#546E7A)">
+      <div class="all-title-line">
+        <span class="pt" style="color:#fff" id="lbl-all-title" data-key="allDeps">🗂️ جميع المستودعات</span>
+        <span class="all-head-hint">ابحث عن الدواء بسرعة واختر المستودع أو التقرير</span>
+      </div>
+      <div class="all-search-row">
+        <label class="all-search-box" for="allSearch">
+          <span class="all-search-icon" aria-hidden="true">🔍</span>
+          <input id="allSearch" type="search" placeholder="ابحث باسم الدواء أو العبوة..." oninput="debouncedFilterAll()" aria-label="البحث في جميع المستودعات" autocomplete="off">
+          <span class="all-search-shortcut" aria-hidden="true">بحث</span>
+        </label>
+      </div>
+      <div class="all-filter-row" aria-label="تصفية المستودعات">
+        <button class="btn all-filter-btn all-filter-all" onclick="filterAllBy(0)" id="b-all-all" data-key="allDepsBtn">الكل</button>
+        <button class="btn all-filter-btn all-filter-one" onclick="filterAllBy(1)" id="b-d1">المستودع الأول</button>
+        <button class="btn all-filter-btn all-filter-two" onclick="filterAllBy(2)" id="b-d2">المستودع الثاني</button>
+        <button class="btn all-filter-btn all-filter-three" onclick="filterAllBy(3)" id="b-d3">المستودع الثالث</button>
+      </div>
+      <div class="all-actions-label">التقارير وإدارة الكميات</div>
+      <div class="all-actions-row">
+        <button class="btn bxl" onclick="exportStockExcel()" id="b-exp-all">📥 Excel</button>
+        <button class="btn" onclick="exportCombinedStockExcel()" id="b-exp-all-combined" title="ملف واحد: دواء + عبوة + الكمية بكل مستودع + الإجمالي">📊 تقرير مجمّع</button>
+        <button class="btn" onclick="exportCombinedStockPDF()" id="b-exp-all-combined-pdf" title="تقرير PDF ملوّن بنفس التجميع: دواء + عبوة + الكمية بكل مستودع + الإجمالي">📊 تقرير مجمّع PDF</button>
+        <button class="btn" onclick="exportStockPDF()" id="b-exp-all-pdf">📄 PDF</button>
+        <button class="btn" onclick="exportOutOfStockExcel()" id="b-exp-out-excel" title="قائمة بكل الأدوية التي كميتها الحالية صفر — تختفي تلقائياً من هذه القائمة بمجرد إضافة كمية جديدة">🚫 الأدوية المنتهية</button>
+        <button class="btn" onclick="exportOutOfStockPDF()" id="b-exp-out-pdf" title="قائمة بكل الأدوية التي كميتها الحالية صفر — تختفي تلقائياً من هذه القائمة بمجرد إضافة كمية جديدة">🚫 الأدوية المنتهية PDF</button>
+        <button class="btn" onclick="openQtyEditor(null)" id="b-qty-editor">✏️ تعديل الكميات</button>
+        <button class="btn" id="b-all-hideout" onclick="toggleAllHideOut()">🙈 إخفاء المنتهي</button>
       </div>
     </div>
 
@@ -4621,7 +4712,7 @@ var SCHEMA_VERSION = 6;
 // verify-version.js للتأكد من التطابق قبل التسليم.
 // sw.js يقرأ هذا الرقم تلقائياً عبر postMessage عند كل تحميل — لا حاجة
 // لتعديل CACHE_NAME في sw.js يدوياً.
-var APP_VERSION = '20.49';
+var APP_VERSION = '20.56';
 
 // Product identity: one stable logical product across warehouses, without merging stock rows.
 function _productNormPart(v){
@@ -4991,6 +5082,15 @@ function sanitizePrice(raw, opts) {
  * @param {string} operation     - 'بيع' | 'سحب' | 'نقل'
  * @returns {{ok:bool, err:string}}
  */
+// V20.54: حساب إضافة المخزون رقمياً مع رفض الرصيد/الكمية غير الصالحة.
+function _stockAddResult(currentQty, addQty) {
+  var before = Number(currentQty), delta = Number(addQty);
+  if (!Number.isFinite(before) || before < 0 || !Number.isFinite(delta) || delta <= 0) return null;
+  var after = before + delta;
+  if (!Number.isFinite(after) || after < before) return null;
+  return { before: before, after: after };
+}
+
 function guardStock(item, requestedQty, operation) {
   if (!item) return { ok: false, err: '❌ المنتج غير موجود في قاعدة البيانات' };
   if (typeof requestedQty !== 'number' || requestedQty < 1) {
@@ -6079,7 +6179,7 @@ const TX={
     dashboard:'لوحة التحكم',about:'من نحن',w1:'المستودع الأول',w2:'المستودع الثاني',w3:'المستودع الثالث',
     allDeps:'الكل مجتمعاً',addstock:'إضافة مخزون',withdraw:'سحب مخزون',returns:'المرتجعات',transfer:'نقل بين المستودعات',suppliers:'إدارة الموردين',purchases:'فواتير الشراء',
     invoice:'فاتورة عميل',sales:'جرد المبيعات',movements:'سجل الحركات',audit:'سجل التعديلات',reports:'التقارير',prices:'إدارة الأسعار',pricelist:'لائحة الأسعار',customers:'سجل العملاء',products:'إدارة المنتجات',whmgr:'إدارة المستودعات',
-    secMain:'الرئيسية',secDeps:'المستودعات',secOps:'العمليات',secSales:'المبيعات',secMgmt:'الإدارة',
+    secMain:'الرئيسية',secDeps:'المستودعات',secOps:'العمليات',secSales:'المبيعات',secMgmt:'الإدارة',secInventory:'المخزون',secPurchases:'المشتريات',secReports:'السجلات والتقارير',secAgri:'الأدوات الزراعية',secSettings:'الإعدادات والمعلومات',
     appmanage:'إدارة التطبيق',appmanageTitle:'⚙️ إدارة التطبيق',appViewSettings:'🖥️ إعدادات العرض',
     dep:'المستودع',med:'الدواء',qty:'الكمية',resp:'المسؤول',notes:'ملاحظات',purpose:'الغرض',supplier:'المورد',buyPrice:'سعر الشراء ₺',
     trFrom:'من المستودع',trTo:'إلى المستودع',trLog:'📋 سجل النقل',confirmTransfer:'🔀 تأكيد النقل',
@@ -6381,7 +6481,7 @@ const TX={
     dashboard:'Kontrol Paneli',about:'Hakkımızda',w1:'1. Depo',w2:'2. Depo',w3:'3. Depo',
     allDeps:'Tüm Depolar',addstock:'Stok Ekle',withdraw:'Stok Çek',returns:'İadeler',transfer:'Depolar Arası Transfer',suppliers:'Tedarikçi Yönetimi',purchases:'Alım Faturaları',
     invoice:'Müşteri Faturası',sales:'Satış Raporu',movements:'Hareket Kaydı',audit:'Düzenleme Kayıtları',reports:'Raporlar',prices:'Fiyat Yönetimi',pricelist:'Fiyat Listesi',customers:'Müşteri Kaydı',products:'Ürün Yönetimi',whmgr:'Depo Yönetimi',
-    secMain:'ANA SAYFA',secDeps:'DEPOLAR',secOps:'İŞLEMLER',secSales:'SATIŞLAR',secMgmt:'YÖNETİM',
+    secMain:'ANA SAYFA',secDeps:'DEPOLAR',secOps:'İŞLEMLER',secSales:'SATIŞLAR',secMgmt:'YÖNETİM',secInventory:'STOK YÖNETİMİ',secPurchases:'SATIN ALMA',secReports:'KAYITLAR VE RAPORLAR',secAgri:'TARIMSAL ARAÇLAR',secSettings:'AYARLAR VE BİLGİ',
     appmanage:'Uygulama Yönetimi',appmanageTitle:'⚙️ Uygulama Yönetimi',appViewSettings:'🖥️ Görüntü Ayarları',
     dep:'Depo',med:'İlaç',qty:'Miktar',resp:'Sorumlu',notes:'Notlar',purpose:'Amaç',supplier:'Tedarikçi',buyPrice:'Alış Fiyatı ₺',
     trFrom:'Kaynak Depo',trTo:'Hedef Depo',trLog:'📋 Transfer Kaydı',confirmTransfer:'🔀 Transferi Onayla',
@@ -6917,14 +7017,9 @@ function applyMobNavLang(lang) {
   const L = TX[lang] || TX.ar;
   const mn = {
     'mn-dashboard': L.mobNavDashboard || (lang==='tr'?'Ana Sayfa':'الرئيسية'),
-    'mn-w1': lang==='tr' ? (warehouses[0]?warehouses[0].nameTr:'1. Depo') : (warehouses[0]?warehouses[0].nameAr:'مستودع 1'),
-    'mn-w2': lang==='tr' ? (warehouses[1]?warehouses[1].nameTr:'2. Depo') : (warehouses[1]?warehouses[1].nameAr:'مستودع 2'),
-    'mn-invoice': lang==='tr'?'Fatura':'فاتورة',
-    'mn-addstock': lang==='tr'?'Stok Ekle':'إضافة',
-    'mn-dose': lang==='tr'?'Doz Hesap.':'جرعات',
-    'mn-drugtypes': lang==='tr'?'İlaç Türleri':'أنواع',
-    'mn-export': lang==='tr'?'Dışa Aktar':'تصدير',
-    'mn-actions': L.mobActionsTitle||'⚙️',
+    'mn-inventory': lang==='tr'?'Stok':'المخزون',
+    'mn-sales': lang==='tr'?'Satış':'المبيعات',
+    'mn-reports': lang==='tr'?'Raporlar':'التقارير',
     'mn-menu': lang==='tr'?'Menü':'القائمة',
   };
   Object.entries(mn).forEach(([id,txt])=>{const el=document.getElementById(id);if(el)el.textContent=txt;});
@@ -7744,7 +7839,17 @@ function showPage(p){
   const pg=document.getElementById('page-'+p);
   const nb=document.getElementById('nav-'+p);
   if(pg) pg.classList.remove('hidden');
-  if(nb) nb.classList.add('active');
+  if(nb){
+    nb.classList.add('active');
+    // افتح مجموعة الصفحة النشطة حتى تبقى وجهة المستخدم ظاهرة عند فتح القائمة مجدداً.
+    var activeGroup=nb.closest('.nav-group');
+    if(activeGroup&&!activeGroup.classList.contains('open')){
+      activeGroup.classList.add('open');
+      var groupToggle=activeGroup.querySelector('.nav-group-toggle');
+      if(groupToggle){groupToggle.setAttribute('aria-expanded','true');var caret=groupToggle.querySelector('.nav-group-caret');if(caret)caret.textContent='⌄';}
+      try{var navState=JSON.parse(localStorage.getItem('beydun_nav_groups')||'{}');navState[activeGroup.getAttribute('data-nav-group')]=true;localStorage.setItem('beydun_nav_groups',JSON.stringify(navState));}catch(e){}
+    }
+  }
   // تحديث شريط التنقل السفلي في الجوال
   if(typeof updateMobNav==='function') updateMobNav(p);
   // رسم الصفحة
@@ -8770,6 +8875,15 @@ function _transferDstItem(srcItem,toDep){
     dst.productId=srcPid;
   }
   return dst;
+}
+// V20.53: احسب رصيدي المصدر والوجهة رقمياً قبل تغيير أي سجل.
+// يمنع جمع النصوص (مثل '5' + 2 = '52') أو تمرير NaN إلى قاعدة المخزون.
+function _transferCalcBalances(srcQty,dstQty,qty){
+  var src=Number(srcQty),dst=Number(dstQty),q=Number(qty);
+  if(!Number.isFinite(src)||!Number.isFinite(dst)||!Number.isSafeInteger(q)||q<1||src<q)return null;
+  var srcAfter=src-q,dstAfter=dst+q;
+  if(!Number.isFinite(srcAfter)||!Number.isFinite(dstAfter))return null;
+  return {srcBefore:src,dstBefore:dst,qty:q,srcAfter:srcAfter,dstAfter:dstAfter};
 }   // دفعة النقل لا تندمج مع دفعة ذات صلاحية مختلفة
 // مفتاح موحد للعميل: يتجاهل الحالة والمسافات الزائدة وتشكيلات الحروف التركية
 function _custKey(n){return norm(String(n==null?'':n)).replace(/\s+/g,' ').trim();}
@@ -9066,21 +9180,24 @@ function submitWhBulkTransfer(fromDep){
   const by=document.getElementById('wb-by').value.trim()||'User';
   const sel=window['_whSel'+fromDep];
   if(!sel||!sel.size) return;
-  const items=db.filter(x=>sel.has(x.id));
+  if(!warehouses.some(w=>Number(w.id)===Number(fromDep))||!warehouses.some(w=>Number(w.id)===Number(toDep))||Number(fromDep)===Number(toDep)){
+    showToast(isAr?'❌ المستودع المصدر أو الهدف غير صالح':'❌ Kaynak veya hedef depo geçersiz','err');return;
+  }
+  const items=db.filter(x=>sel.has(x.id)&&Number(x.dep)===Number(fromDep));
   const ts=new Date();
-  let moved=0;
+  let moved=0, skipped=0;
   items.forEach(srcItem=>{
-    // لا ننقل السجلات النافدة أو ذات العجز في النقل الجماعي.
-    if(!(Number(srcItem.qty)>0)) return;
+    // النقل الجماعي ينقل كامل رصيد السجل؛ لا ينقل النافد أو العاجز أو القيم غير الرقمية.
+    const qty=Number(srcItem.qty);
+    if(!Number.isFinite(qty)||!Number.isSafeInteger(qty)||qty<=0){skipped++;return;}
     let dstItem=_transferDstItem(srcItem,toDep);
-    const srcBefore=srcItem.qty, dstBefore=dstItem.qty, qty=srcItem.qty;
-    // ── atomic: rollback srcItem إذا فشل dstItem ──
-    srcItem.qty=0;
-    let _bulkOk=false;
-    try { dstItem.qty+=qty; _bulkOk=true; }
-    catch(e){ srcItem.qty=srcBefore; console.error('BulkTransfer dst error:',e); return; }
-    if(!_bulkOk){ srcItem.qty=srcBefore; return; }
-    srcItem.outOfStock=Number(srcItem.qty)===0; dstItem.outOfStock=Number(dstItem.qty)===0;
+    const balances=_transferCalcBalances(srcItem.qty,dstItem.qty,qty);
+    if(!balances){skipped++;return;}
+    // اكتب القيم الرقمية المحسوبة فقط بعد نجاح التحقق من الطرفين.
+    srcItem.qty=balances.srcAfter;
+    dstItem.qty=balances.dstAfter;
+    const srcBefore=balances.srcBefore, dstBefore=balances.dstBefore;
+    srcItem.outOfStock=srcItem.qty===0; dstItem.outOfStock=dstItem.qty===0;
     transferLog.unshift({
       id:_maxId(transferLog)+1,
       date:todayStr(),time:ts.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),
@@ -9095,7 +9212,7 @@ function submitWhBulkTransfer(fromDep){
   window['_whSel'+fromDep]=new Set();
   saveAll();
   closeWhBulkModal();
-  showToast(isAr?`✅ تم نقل ${moved} منتج إلى ${depN(toDep)}`:`✅ ${moved} ürün ${depN(toDep)}'e taşındı`);
+  showToast(isAr?`✅ تم نقل ${moved} منتج إلى ${depN(toDep)}${skipped?' — تم تخطي '+skipped+' سجل غير صالح':''}`:`✅ ${moved} ürün ${depN(toDep)}'e taşındı${skipped?' — '+skipped+' geçersiz kayıt atlandı':''}`);
   renderWarehouse(fromDep);
   if(typeof renderTransferLog==='function') renderTransferLog();
 }
@@ -9605,7 +9722,9 @@ function submitAdd(){
 
   if(!pid||!by){showToast(T('reqFields'),'err');return;}
   const item=db.find(x=>x.id===pid);if(!item){showToast(T('itemNotFound')||'❌ المنتج غير موجود','err');return;}
-  const before=item.qty;item.qty+=qty;
+  const _addStock=_stockAddResult(item.qty,qty);
+  if(!_addStock){showToast(currentLang==='ar'?'❌ رصيد المخزون الحالي غير صالح؛ لم تتم الإضافة':'❌ Mevcut stok geçersiz; giriş yapılmadı','err');return;}
+  const before=_addStock.before;item.qty=_addStock.after;
   // إلغاء حالة "نفد" عند إضافة مخزون
   if(item.outOfStock) item.outOfStock = false;
   // Log purchase if supplier selected
@@ -9760,8 +9879,10 @@ function submitReturn(){
   }
 
   // ── تطبيق المرتجع ────────────────────────────────────────────────────────
-  const before=item.qty;
-  item.qty+=qty;
+  const _returnStock=_stockAddResult(item.qty,qty);
+  if(!_returnStock){showToast(currentLang==='ar'?'❌ رصيد المخزون الحالي غير صالح؛ لم يُسجّل المرتجع':'❌ Mevcut stok geçersiz; iade kaydedilmedi','err');return;}
+  const before=_returnStock.before;
+  item.qty=_returnStock.after;
   if(item.outOfStock) item.outOfStock = false;
   var _returnSale=_matchSaleForReturn({customer:customer,name:item.name,pkg:item.pkg,dep:dep,invRef:invRef,date:todayStr()});
   returnsLog.push({date:todayStr(),customer,itemId:pid,productId:item.productId||_productIdentityId(item.name,item.pkg),name:item.name,pkg:item.pkg,dep,qty,unitPrice:_returnSale?Number(_returnSale.price)||0:0,disc:_returnSale?Number(_returnSale.disc)||0:0,invRef,reason,
@@ -10192,15 +10313,26 @@ function _confirmInvoiceCore(){
   const invNo=document.getElementById('inv-no').value,region=document.getElementById('inv-region').value;
   const date=document.getElementById('inv-date').value||todayStr();
 
-  // ── حماية: تنظيف كميات الفاتورة قبل أي عملية ──
+  // ── حماية: تنظيف مدخلات الفاتورة قبل أي عملية ──
+  // لا نحوّل المدخل غير الصالح بصمت إلى صفر؛ فهذا قد يحوّل سعراً خاطئاً إلى بيع مجاني
+  // أو يتجاهل صفاً أدخله المستخدم. الصفوف الفارغة تماماً تبقى مسموحة كصفوف احتياطية.
+  var _invoiceInputErrors=[];
   invoiceRows.forEach(function(r) {
     var qRes = sanitizeQty(r.qty, {field:'كمية ' + (r.name||'—')});
-    r.qty = qRes.ok ? qRes.val : 0;
     var pRes = sanitizePrice(r.price, {field:'سعر ' + (r.name||'—')});
+    var dRes = sanitizePrice(r.disc, {field:'خصم ' + (r.name||'—')});
+    if(r.name && !qRes.ok)_invoiceInputErrors.push(qRes.err);
+    if(r.name && !pRes.ok)_invoiceInputErrors.push(pRes.err);
+    if(r.name && !dRes.ok)_invoiceInputErrors.push(dRes.err);
+    r.qty = qRes.ok ? qRes.val : 0;
     r.price = pRes.ok ? pRes.val : 0;
-    var dRes = sanitizePrice(r.disc, {field:'خصم'});
     r.disc = dRes.ok ? Math.min(100, Math.max(0, dRes.val)) : 0;
   });
+  if(_invoiceInputErrors.length){
+    showToast(_invoiceInputErrors[0],'err');
+    alert((currentLang==='ar'?'يرجى تصحيح مدخلات الفاتورة قبل الحفظ:\n':'Lütfen faturayı kaydetmeden önce girişleri düzeltin:\n')+_invoiceInputErrors.join('\n'));
+    return;
+  }
 
   const validRows=invoiceRows.filter(r=>r.name&&r.qty>0);
   if(!customer||!validRows.length){showToast(currentLang==='ar'?'⚠️ أدخل اسم العميل وأضف صنفاً واحداً على الأقل':'⚠️ Müşteri adı ve en az bir ürün giriniz','err');return;}
@@ -10833,40 +10965,28 @@ function submitTransfer(){
 
   if(fromDep===toDep){showToast(isAr?'❌ المستودع المصدر والهدف متطابقان':'❌ Kaynak ve hedef depo aynı','err');return;}
   if(!pid||!qty||!by){showToast(T('reqFields'),'err');return;}
+  if(!warehouses.some(function(w){return Number(w.id)===Number(fromDep);})||!warehouses.some(function(w){return Number(w.id)===Number(toDep);})){showToast(isAr?'المستودع المصدر أو الهدف غير صالح':'Kaynak veya hedef depo geçersiz','err');return;}
 
-  const srcItem=db.find(x=>x.id===pid);
+  const srcItem=db.find(x=>Number(x.id)===Number(pid));
   if(!srcItem){showToast('❌','err');return;}
   if(Number(srcItem.dep)!==Number(fromDep)){showToast(isAr?'الدواء المحدد لا يتبع المستودع المصدر المختار':'Seçilen ürün kaynak depoya ait değil','err');return;}
   if(!warehouses.some(function(w){return Number(w.id)===Number(toDep); })){showToast(isAr?'المستودع الهدف غير صالح':'Hedef depo geçersiz','err');return;}
-  if(srcItem.qty<qty){
-    const msg=isAr?`❌ الكمية المطلوبة (${qty}) أكبر من المخزون (${srcItem.qty})`:`❌ Stok yetersiz: ${srcItem.qty}`;
+  const srcQty=Number(srcItem.qty);
+  if(!Number.isFinite(srcQty)||!Number.isSafeInteger(srcQty)||srcQty<qty){
+    const msg=isAr?`❌ الكمية المطلوبة (${qty}) أكبر من المخزون الصالح (${srcItem.qty}) أو أن رصيد المصدر غير صالح`:`❌ İstenen miktar (${qty}) mevcut/geçerli stoktan (${srcItem.qty}) fazla veya kaynak stok geçersiz`;
     showToast(msg,'err');alert(msg);return;
   }
 
   // Find or create the same product in target warehouse
   let dstItem=_transferDstItem(srcItem,toDep);
+  const balances=_transferCalcBalances(srcItem.qty,dstItem.qty,qty);
+  if(!balances){showToast(isAr?'❌ رصيد المستودع الهدف غير صالح؛ لم يتم تنفيذ النقل':'❌ Hedef depo stoku geçersiz; transfer yapılmadı','err');return;}
 
-  // ── نقل atomic: كلا العمليتين في كتلة واحدة قبل أي حفظ ─────────────────
-  const srcBefore=srcItem.qty;
-  const dstBefore=dstItem.qty;
-
-  // [1] خصم من المصدر
-  srcItem.qty-=qty;
-  // [2] إضافة للهدف — إذا فشل هذا السطر لأي سبب سيرجع JS استثناء
-  //     وسنُعيد القيمة في catch
-  let _transferOk=false;
-  try {
-    dstItem.qty+=qty;
-    _transferOk=true;
-  } catch(e) {
-    // rollback المصدر
-    srcItem.qty=srcBefore;
-    showToast('❌ فشل النقل — تم الاسترجاع', 'err');
-    console.error('Transfer dst-update error:', e);
-    return;
-  }
-  if(!_transferOk){ srcItem.qty=srcBefore; return; }
-  srcItem.outOfStock=Number(srcItem.qty)===0; dstItem.outOfStock=Number(dstItem.qty)===0;
+  // حدّث الطرفين بالقيم الرقمية المحسوبة بعد التحقق الكامل.
+  const srcBefore=balances.srcBefore, dstBefore=balances.dstBefore;
+  srcItem.qty=balances.srcAfter;
+  dstItem.qty=balances.dstAfter;
+  srcItem.outOfStock=srcItem.qty===0; dstItem.outOfStock=dstItem.qty===0;
 
   const ts=new Date();
   transferLog.unshift({
@@ -12374,10 +12494,9 @@ function showToast(msg,type='ok'){
 
 // Mobile nav active state updater
 function updateMobNav(p){
-  document.querySelectorAll('.mob-nav-item').forEach(b=>{
-    const bid=b.id||'';
-    const isActive=bid==='mob-nav-'+p||b.getAttribute('onclick')==="showPage('"+p+"')";
-    b.classList.toggle('active',isActive);
+  document.querySelectorAll('.mob-nav-item[data-pages]').forEach(function(b){
+    var pages=(b.getAttribute('data-pages')||'').split(',').filter(Boolean);
+    b.classList.toggle('active',pages.indexOf(p)>=0);
   });
 }
 
@@ -13199,10 +13318,11 @@ function deleteSelectedCustomerInvoices(){
   if(!confirm(msg)) return;
   if(!_confirmMissingForInvoices(valid)) return;
 
-  valid.forEach(function(no){
-    _restoreStockForInvoice(no);
+  for(var vi=0;vi<valid.length;vi++){
+    var no=valid[vi];
+    if(!_restoreStockForInvoice(no)) return;
     salesLog = salesLog.filter(function(r){ return r.invNo!==no; });
-  });
+  }
   saveAll();
   renderCustomerStats();
   renderCustomersList();
@@ -14541,6 +14661,10 @@ function savePurchaseInvoice() {
     movements=movements.filter(function(m){return !(String(m.notes)===String(_editingPurchaseNo)&&/^(شراء|Alım)$/.test(String(m.type||'')));});}
   resolved.forEach(function(x){
     var r=x.row,dep=x.dep,item=x.item;
+    // قد تتضمن فاتورة الشراء أكثر من صف للصنف الجديد نفسه.
+    // أعِد البحث لحظة التطبيق لأن صفاً سابقاً في الفاتورة ربما أنشأ الصنف للتو؛
+    // وإلا سينشأ سجل مخزون مكرر لكل صف (اسم/عبوة/مستودع متطابق).
+    if(!item)item=db.find(function(d){return _productIdentityKey(d.name,d.pkg)===_productIdentityKey(r.name,r.pkg)&&Number(d.dep)===dep;});
     if(!item){item={id:_maxId(db,'id')+1,name:r.name,pkg:r.pkg,dep:dep,qty:0,price:0,custom:true,productId:_productIdentityId(r.name,r.pkg)};db.push(item);}
     var before=Number(item.qty||0);item.qty=before+Number(r.qty);item.outOfStock=Number(item.qty)===0;item.productId=item.productId||_productIdentityId(item.name,item.pkg);
     addAudit(ACT.IN,item.name,item.pkg,dep,before,item.qty,r.buyPrice,r.buyPrice,byVal||'purchase',invNo+'|'+supName);
@@ -14926,43 +15050,50 @@ setInterval(_updateAlertsBadge, 60000);
   </button>
 </div>
 
-<!-- Mobile Bottom Navigation -->
-<nav class="mob-bottom-nav" id="mob-bottom-nav">
+<!-- Mobile Bottom Navigation: main sections only -->
+<nav class="mob-bottom-nav" id="mob-bottom-nav" aria-label="Quick navigation">
   <div class="mob-bottom-nav-inner">
-    <button class="mob-nav-item active" onclick="showPage('dashboard')" id="mob-nav-dashboard">
+    <button class="mob-nav-item active" onclick="showPage('dashboard')" id="mob-nav-dashboard" data-pages="dashboard" aria-label="Home">
       <span class="mob-ni">📊</span><span id="mn-dashboard">الرئيسية</span>
     </button>
-    <button class="mob-nav-item" onclick="showPage('w1')" id="mob-nav-w1">
-      <span class="mob-ni">🏭</span><span id="mn-w1">مستودع 1</span>
+    <button class="mob-nav-item" onclick="showPage('all')" id="mob-nav-inventory" data-pages="all,w1,w2,w3,addstock,withdraw,transfer,products,prices,pricelist" aria-label="Inventory">
+      <span class="mob-ni">📦</span><span id="mn-inventory">المخزون</span>
     </button>
-    <button class="mob-nav-item" onclick="showPage('w2')" id="mob-nav-w2">
-      <span class="mob-ni">🏪</span><span id="mn-w2">مستودع 2</span>
+    <button class="mob-nav-item" onclick="showPage('invoice')" id="mob-nav-sales" data-pages="invoice,sales,customers,returns" aria-label="Sales">
+      <span class="mob-ni">🧾</span><span id="mn-sales">المبيعات</span>
     </button>
-    <button class="mob-nav-item" onclick="showPage('invoice')" id="mob-nav-invoice">
-      <span class="mob-ni">🧾</span><span id="mn-invoice">فاتورة</span>
+    <button class="mob-nav-item" onclick="showPage('reports')" id="mob-nav-reports" data-pages="reports,movements,audit" aria-label="Reports">
+      <span class="mob-ni">📋</span><span id="mn-reports">التقارير</span>
     </button>
-    <button class="mob-nav-item" onclick="showPage('addstock')" id="mob-nav-addstock">
-      <span class="mob-ni">➕</span><span id="mn-addstock">إضافة</span>
-    </button>
-    <button class="mob-nav-item" onclick="showPage('dose')" id="mob-nav-dose">
-      <span class="mob-ni">🧪</span><span id="mn-dose">جرعات</span>
-    </button>
-    <button class="mob-nav-item" onclick="showPage('drugtypes')" id="mob-nav-drugtypes">
-      <span class="mob-ni">💊</span><span id="mn-drugtypes">أنواع</span>
-    </button>
-    <button class="mob-nav-item" onclick="exportBackup()" id="mob-nav-export" title="تصدير سريع">
-      <span class="mob-ni">📤</span><span id="mn-export">تصدير</span>
-    </button>
-    <button class="mob-nav-item" onclick="openMobActions()" id="mob-nav-more">
-      <span class="mob-ni">⚙️</span><span id="mn-actions">إجراءات</span>
-    </button>
-    <button class="mob-nav-item" onclick="toggleMobMenu()" id="mob-nav-menu">
+    <button class="mob-nav-item" onclick="toggleMobMenu()" id="mob-nav-menu" aria-label="Open menu">
       <span class="mob-ni">☰</span><span id="mn-menu">القائمة</span>
     </button>
   </div>
 </nav>
 
 <script>
+
+// Collapsible main navigation groups. State is UI-only and does not touch business data.
+function toggleNavGroup(id){
+  var group=document.querySelector('.nav-group[data-nav-group="'+id+'"]');
+  if(!group)return;
+  group.classList.toggle('open');
+  var btn=group.querySelector('.nav-group-toggle');
+  var isOpen=group.classList.contains('open');
+  if(btn){btn.setAttribute('aria-expanded',isOpen?'true':'false');var caret=btn.querySelector('.nav-group-caret');if(caret)caret.textContent=isOpen?'⌄':'›';}
+  try{var state=JSON.parse(localStorage.getItem('beydun_nav_groups')||'{}');state[id]=isOpen;localStorage.setItem('beydun_nav_groups',JSON.stringify(state));}catch(e){}
+}
+function initNavGroups(){
+  try{
+    var state=JSON.parse(localStorage.getItem('beydun_nav_groups')||'{}');
+    document.querySelectorAll('.nav-group[data-nav-group]').forEach(function(group){
+      var id=group.getAttribute('data-nav-group');
+      if(Object.prototype.hasOwnProperty.call(state,id))group.classList.toggle('open',!!state[id]);
+      var btn=group.querySelector('.nav-group-toggle');
+      if(btn){var isOpen=group.classList.contains('open');btn.setAttribute('aria-expanded',isOpen?'true':'false');var caret=btn.querySelector('.nav-group-caret');if(caret)caret.textContent=isOpen?'⌄':'›';}
+    });
+  }catch(e){}
+}
 
 // App management preferences: persisted locally, without touching business records.
 var _appSortEnabled=false, _appDragged=null;
@@ -14983,6 +15114,7 @@ document.addEventListener('dragleave',function(e){var b=e.target.closest('.sideb
 document.addEventListener('drop',function(e){var b=e.target.closest('.sidebar .nav-btn');if(!_appSortEnabled||!b||!_appDragged||b===_appDragged)return;e.preventDefault();b.classList.remove('app-drop-target');if(b.parentElement===_appDragged.parentElement)b.parentElement.insertBefore(_appDragged,b);var order={};document.querySelectorAll('.sidebar .nav-btn').forEach(function(x,i){var n=x.nextElementSibling;while(n&& !n.classList.contains('nav-btn'))n=n.nextElementSibling;order[x.id]=n?n.id:null;});localStorage.setItem('beydun_nav_order',JSON.stringify(order));_appDragged=null;});
 document.addEventListener('dragend',function(){document.querySelectorAll('.app-drop-target').forEach(x=>x.classList.remove('app-drop-target'));_appDragged=null;});
 (function(){var f=localStorage.getItem('beydun_app_font')||'100';if(f!=='100')document.body.classList.add('app-font-'+f);})();
+initNavGroups();
 
 // ── Desktop / Mobile Toggle ─────────────────────
 (function(){
@@ -15126,41 +15258,64 @@ function _restoreStockForInvoice(invNo, options) {
   options = options || {};
   var silent = options.silent === true;
   var rows = salesLog.filter(function(s){ return s.invNo === invNo; });
-  rows.forEach(function(r) {
-    var item = _findDbItem(r.name, r.pkg, r.dep);
-    if (item) {
-      var before = item.qty;
-      item.qty += r.qty;
-      item.outOfStock = Number(item.qty) === 0;
-      if (!silent) {
-        // حركة عكسية تُضاف إلى حركة البيع الأصلية (تبقى مسجّلة) فيتطابق سجل الحركات مع المخزون
-        movements.push({
-          date: todayStr(),
-          name: r.name,
-          pkg: r.pkg,
-          productId: item.productId || r.productId,
-          type: currentLang === 'ar' ? 'إدخال' : 'Giriş',
-          qty: r.qty,
-          loc: 'RestoreInv→' + invNo,
-          by: 'System',
-          notes: '↩️ ' + invNo
-        });
-        addAudit('VOID_RESTORE', r.name, r.pkg, r.dep, before, item.qty,
-                 r.price, r.price, 'System', 'إعادة مخزون: ' + invNo);
-      }
-    } else if (!silent) {
-      addAudit('VOID_RESTORE', r.name, r.pkg, r.dep, null, null,
-               r.price, r.price, 'System', '⚠️ ' + invNo + ': الصنف غير موجود في المخزون — لم تُعَد ' + r.qty + ' وحدة');
+  // افحص كل صفوف الفاتورة أولاً؛ لا نعيد جزءاً من المخزون ثم نتوقف في منتصف العملية.
+  var planned=[], running={};
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i], item=_findDbItem(r.name,r.pkg,r.dep);
+    if(!item) continue; // يعالج مسار الصنف المفقود أدناه كما كان سابقاً.
+    var key=String(item.id), current=Object.prototype.hasOwnProperty.call(running,key)?running[key]:item.qty;
+    var added=_stockAddResult(current,r.qty);
+    if(!added){
+      showToast(currentLang==='ar'?'❌ تعذر إعادة المخزون: رصيد أو كمية غير صالحة في الفاتورة '+invNo:'❌ Stok iade edilemedi: faturada geçersiz stok/miktar '+invNo,'err');
+      return false;
     }
+    running[key]=added.after; planned.push({row:r,item:item,before:added.before,after:added.after});
+  }
+  planned.forEach(function(x) {
+    var r=x.row,item=x.item;
+    item.qty=x.after;
+    item.outOfStock = Number(item.qty) === 0;
+    if (!silent) {
+      // حركة عكسية تُضاف إلى حركة البيع الأصلية (تبقى مسجّلة) فيتطابق سجل الحركات مع المخزون
+      movements.push({
+        date: todayStr(), name: r.name, pkg: r.pkg,
+        productId: item.productId || r.productId,
+        type: currentLang === 'ar' ? 'إدخال' : 'Giriş',
+        qty: r.qty, loc: 'RestoreInv→' + invNo, by: 'System', notes: '↩️ ' + invNo
+      });
+      addAudit('VOID_RESTORE', r.name, r.pkg, r.dep, x.before, item.qty,
+               r.price, r.price, 'System', 'إعادة مخزون: ' + invNo);
+    }
+  });
+  if (!silent) rows.forEach(function(r){
+    if(!_findDbItem(r.name,r.pkg,r.dep)) addAudit('VOID_RESTORE', r.name, r.pkg, r.dep, null, null,
+      r.price, r.price, 'System', '⚠️ ' + invNo + ': الصنف غير موجود في المخزون — لم تُعَد ' + r.qty + ' وحدة');
+  });
+  return true;
+}
+
+// ── فحص ارتباط المرتجعات بالفاتورة قبل تعديلها أو إلغائها ────────────────
+// بعض المرتجعات القديمة قد لا تحمل invRef؛ نطابقها تحفظياً بالعميل والمنتج والمستودع.
+// هذا يمنع إعادة كمية البيع كاملة إلى المخزون بينما سبق أن أُعيد جزء منها كمرتجع.
+function _invoiceReturnConflicts(invNo, rows) {
+  rows = rows || salesLog.filter(function(s){ return String(s.invNo)===String(invNo); });
+  var invoiceRows = rows || [];
+  return (returnsLog || []).filter(function(ret){
+    if (String(ret.invRef || '') === String(invNo)) return true;
+    return invoiceRows.some(function(sale){
+      if (!_sameCust(ret.customer, sale.customer)) return false;
+      if (_productIdentityKey(ret.name, ret.pkg || '') !== _productIdentityKey(sale.name, sale.pkg || '')) return false;
+      return ret.dep == null || ret.dep === '' || Number(ret.dep) === Number(sale.dep);
+    });
   });
 }
 
 // ── إلغاء فاتورة: يُعيد المخزون ويحذف السجلات ──────────────────────────
 function cancelInvoice(invNo) {
-  var rows = salesLog.filter(function(s){ return s.invNo === invNo; });
+  var rows = salesLog.filter(function(s){ return String(s.invNo) === String(invNo); });
   if (!rows.length) { showToast('⚠️ الفاتورة غير موجودة', 'err'); return; }
-  var linkedReturns=(returnsLog||[]).filter(function(r){return String(r.invRef||'')===String(invNo);});
-  if(linkedReturns.length){showToast(currentLang==='ar'?'لا يمكن إلغاء الفاتورة لأنها مرتبطة بمرتجعات. عالج المرتجعات أولاً.':'Bu faturaya bağlı iadeler var. Önce iadeleri çözümleyin.','err');return;}
+  var linkedReturns=_invoiceReturnConflicts(invNo, rows);
+  if(linkedReturns.length){showToast(currentLang==='ar'?'لا يمكن إلغاء الفاتورة: توجد مرتجعات مرتبطة بها أو قد تخص أصنافها. راجع سجل المرتجعات أولاً.':'Fatura iptal edilemez: faturaya bağlı veya ürünleriyle eşleşen iadeler var. Önce iade kayıtlarını kontrol edin.','err');return;}
 
   var customer = rows[0].customer;
   var totalItems = rows.length;
@@ -15176,7 +15331,7 @@ function cancelInvoice(invNo) {
   if (!_confirmMissingForInvoices([invNo])) return;
 
   // إعادة المخزون (مع حركة عكسية؛ لا تُحذف حركات البيع الأصلية)
-  _restoreStockForInvoice(invNo);
+  if(!_restoreStockForInvoice(invNo)) return;
 
   // حذف من salesLog (يشمل حذف سجلات الرش المرتبطة تلقائياً)
   salesLog = salesLog.filter(function(s){ return s.invNo !== invNo; });
@@ -15552,8 +15707,8 @@ function _buildInvoiceEditChanges(oldRows, newRows, metaBefore, metaAfter) {
 function saveEditedInvoice() {
   if (!_editInvNo) return;
   var invNo=_editInvNo;
-  if((returnsLog||[]).some(function(r){return String(r.invRef||'')===String(invNo);})){showToast(currentLang==='ar'?'لا يمكن تعديل هذه الفاتورة لوجود مرتجعات مرتبطة بها. عالج المرتجعات أولاً.':'Bu faturaya bağlı iadeler var. Önce iadeleri çözümleyin.','err');return;}
   var oldRows=salesLog.filter(function(s){return String(s.invNo)===String(invNo);}).map(function(r){return Object.assign({},r);});
+  if(_invoiceReturnConflicts(invNo,oldRows).length){showToast(currentLang==='ar'?'لا يمكن تعديل الفاتورة: توجد مرتجعات مرتبطة بها أو قد تخص أصنافها. راجع سجل المرتجعات أولاً.':'Fatura düzenlenemez: faturaya bağlı veya ürünleriyle eşleşen iadeler var. Önce iade kayıtlarını kontrol edin.','err');return;}
   if(!oldRows.length){showToast('⚠️ '+(currentLang==='ar'?'الفاتورة غير موجودة':'Fatura bulunamadı'),'err');return;}
   var newCustomer=(document.getElementById('ei-customer').value||'').trim();
   var newRegion=(document.getElementById('ei-region').value||'').trim();
