@@ -2283,7 +2283,7 @@ body.app-font-90{font-size:90%}body.app-font-110{font-size:110%}body.app-font-12
     <div class="ph">
       <span class="pt" id="lbl-mov-t" data-key="movements">🔄 سجل الحركات</span>
       <div style="display:flex;gap:6px">
-        <input id="movSearch" type="search" placeholder="🔍 بحث في الحركات: الدواء، الموقع، النوع..." oninput="renderMovements()" style="min-width:190px;padding:6px 10px;border:1.5px solid var(--gy2);border-radius:7px;font-family:inherit;font-size:12px">
+        <input id="movSearch" type="search" placeholder="🔍 بحث في الحركات: الدواء، الموقع، النوع..." oninput="debouncedRenderMovements()" style="min-width:190px;padding:6px 10px;border:1.5px solid var(--gy2);border-radius:7px;font-family:inherit;font-size:12px">
         <select id="movFilter" onchange="renderMovements()" style="padding:6px 10px;border:1.5px solid var(--gy2);border-radius:7px;font-family:inherit;font-size:12px"></select>
         <button class="btn bxl bsm" onclick="exportMovementsExcel()">📥 Excel</button>
       </div>
@@ -2400,6 +2400,7 @@ body.app-font-90{font-size:90%}body.app-font-110{font-size:110%}body.app-font-12
       <button class="tb" id="rtab-sales" onclick="setRptTab('sales')">💰 ملخص المبيعات</button>
       <button class="tb" id="rtab-movement" onclick="setRptTab('movement')">🔄 حركة المخزون</button>
       <button class="tb" id="rtab-history" onclick="setRptTab('history')">📜 التاريخ الكامل للدواء</button>
+      <button class="tb" id="rtab-season" onclick="setRptTab('season')">🌾 <span id="rpt-season-tab-label">تحليل المواسم</span></button>
     </div>
     <button class="btn bp bsm" onclick="printStockReport()" style="display:flex;align-items:center;gap:5px">🖨️ <span id="btn-print-lbl">طباعة التقرير</span></button>
     <button class="btn bxl bsm" onclick="exportReportExcel()">📥 Excel</button>
@@ -2480,6 +2481,29 @@ body.app-font-90{font-size:90%}body.app-font-110{font-size:110%}body.app-font-12
       </div>
       <div class="tw" id="repStagnant"></div>
     </div>
+  </div>
+
+  <!-- SEASONAL SALES ANALYSIS: optional report, no effect on daily workflow -->
+  <div id="rpt-tab-season" style="display:none">
+    <div class="panel" style="margin-bottom:14px">
+      <div class="ph" style="background:linear-gradient(to left,#1B5E20,#43A047)"><span class="pt" id="rpt-season-title" style="color:#fff">🌾 تحليل المبيعات حسب الموسم الزراعي</span></div>
+      <div class="pb">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
+          <div class="fgr" style="min-width:190px;flex:1"><label id="season-report-filter-label">الموسم الزراعي</label><select id="rpt-season-filter" onchange="renderSeasonSalesReport()" style="width:100%;min-height:42px;padding:8px;border:1px solid var(--gy2);border-radius:8px;font-family:inherit"><option value="">كل المواسم</option></select></div>
+          <button class="btn bxl bsm" type="button" onclick="exportSeasonSalesExcel()">📥 Excel</button>
+        </div>
+        <div id="rpt-season-kpis" class="sg" style="margin-top:14px"></div>
+      </div>
+    </div>
+    <div class="panel" style="margin-bottom:14px">
+      <div class="ph"><span class="pt" id="rpt-season-summary-title">📊 ملخص كل موسم</span></div>
+      <div class="tw"><table><thead><tr id="rpt-season-head"></tr></thead><tbody id="rpt-season-body"></tbody></table></div>
+    </div>
+    <div class="panel">
+      <div class="ph"><span class="pt" id="rpt-season-products-title">🏆 أكثر الأدوية مبيعاً في الموسم المحدد</span></div>
+      <div class="tw"><table><thead><tr id="rpt-season-products-head"></tr></thead><tbody id="rpt-season-products-body"></tbody></table></div>
+    </div>
+    <p id="rpt-season-note" style="font-size:11px;color:var(--gy5);margin:8px 4px">يعتمد التحليل على الموسم المحفوظ في الفاتورة، أو يستنتجه من تاريخها عند غياب الموسم. لا يغيّر الفواتير أو المخزون.</p>
   </div>
 
   <!-- PRODUCT LIFETIME HISTORY -->
@@ -2663,7 +2687,7 @@ body.app-font-90{font-size:90%}body.app-font-110{font-size:110%}body.app-font-12
     <div class="ph" style="background:linear-gradient(to left,#00695C,#00796B)">
       <span class="pt" style="color:#fff" id="lbl-cust-list">📋 قائمة العملاء</span>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <div class="sb"><span>🔍</span><input id="custSearch" placeholder="..." oninput="renderCustomersList()"></div>
+        <div class="sb"><span>🔍</span><input id="custSearch" placeholder="..." oninput="debouncedRenderCustomersList()"></div>
         <button class="btn bxl bsm" onclick="exportCustomersExcel()">📥 Excel</button>
         <span id="cust-count" style="font-size:11px;color:var(--gy5)"></span>
       </div>
@@ -4611,8 +4635,10 @@ function _idbClear() {
 
 // ── حفظ/تحميل الجرعات من IDB مباشرة ─────────
 function _idbSaveDoses(dosesArr, histArr) {
-  _idbPut('doses', 'dosesDB', JSON.stringify(dosesArr));
-  if (histArr !== undefined) _idbPut('doses', 'doseHistory', JSON.stringify(histArr));
+  // انتظر اكتمال كتابة سجلات الجرعات بدلاً من ترك عمليات IndexedDB معلّقة بالخلفية.
+  var writes = [_idbPut('doses', 'dosesDB', JSON.stringify(dosesArr))];
+  if (histArr !== undefined) writes.push(_idbPut('doses', 'doseHistory', JSON.stringify(histArr)));
+  return Promise.all(writes).then(function(results) { return results.every(Boolean); });
 }
 function _idbLoadDoses() {
   return Promise.all([
@@ -4712,7 +4738,7 @@ var SCHEMA_VERSION = 6;
 // verify-version.js للتأكد من التطابق قبل التسليم.
 // sw.js يقرأ هذا الرقم تلقائياً عبر postMessage عند كل تحميل — لا حاجة
 // لتعديل CACHE_NAME في sw.js يدوياً.
-var APP_VERSION = '20.56';
+var APP_VERSION = '20.66';
 
 // Product identity: one stable logical product across warehouses, without merging stock rows.
 function _productNormPart(v){
@@ -4830,7 +4856,7 @@ function _migrateSnap(s) {
 }
 
 function _applySnap(s) {
-  if (!s) return;
+  if (!s || !Array.isArray(s.db)) return false;
   // ── ترقية البنية قبل التطبيق ──
   s = _migrateSnap(s);
 
@@ -4856,11 +4882,11 @@ function _applySnap(s) {
         '📦 Yedek tarihi:\n' + bkDate + '\n\n' +
         '⛔ Devam ederseniz daha yeni tüm veriler kalıcı olarak silinir!\n\n' +
         'Geri yüklemek ve yeni verileri kaybetmek istediğinizden emin misiniz?';
-    if (!confirm(warnMsg)) return;
+    if (!confirm(warnMsg)) return false;
   }
-  // استبدال db بالكامل من الـ snapshot
-  if (s.db && s.db.length > 0) {
-    db.length = 0;
+  // استبدال db بالكامل من الـ snapshot؛ المصفوفة الفارغة تعني مخزوناً فارغاً مقصوداً.
+  db.length = 0;
+  if (Array.isArray(s.db)) {
     s.db.forEach(function(saved) {
       db.push({
         id:    saved.id,
@@ -4913,6 +4939,7 @@ function _applySnap(s) {
     }
     try { localStorage.setItem('agro_backup_settings', JSON.stringify(s.backupSettings)); } catch(e) {}
   }
+  return true;
 }
 
 // ── Save indicator ────────────────────────────
@@ -5144,10 +5171,7 @@ function guardImport(raw) {
     errors.push('مفتاح "db" مفقود أو ليس مصفوفة');
     return { ok: false, snap: null, errors: errors };
   }
-  if (snap.db.length === 0) {
-    errors.push('مصفوفة "db" فارغة — لا توجد منتجات');
-    return { ok: false, snap: null, errors: errors };
-  }
+  // مصفوفة db الفارغة حالة صحيحة: قد تكون النسخة الاحتياطية مقصودة لمخزون فارغ.
 
   // ── فحص كل عنصر ──
   var badItems = [];
@@ -5408,7 +5432,7 @@ function showValidationReport(result, snap, onConfirm, onCancel) {
     return items.map(function(item) {
       return '<div style="display:flex;align-items:flex-start;gap:8px;padding:6px 8px;background:' + bgColor + ';border-radius:6px;margin-bottom:4px">' +
         '<span style="font-size:13px;flex-shrink:0;margin-top:1px">' + icon + '</span>' +
-        '<span style="font-size:11px;color:' + textColor + ';line-height:1.5">' + item.msg + '</span>' +
+        '<span style="font-size:11px;color:' + textColor + ';line-height:1.5">' + h(item.msg) + '</span>' +
         '</div>';
     }).join('');
   }
@@ -5943,48 +5967,67 @@ function _doApplyImport(s, fileName) {
   var fmtTime = function(ts) {
     if (!ts) return '—';
     var d = new Date(ts);
+    if (isNaN(d.getTime())) return '—';
     return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+' '+pad(d.getHours())+':'+pad(d.getMinutes());
   };
   var importedTime = s.savedAt ? new Date(s.savedAt).getTime() : 0;
 
-  s.savedAt = new Date().toISOString();
-  _applySnap(s);
-
+  // لا نغيّر savedAt قبل فحصه؛ وإلا نفقد تحذير استعادة نسخة أقدم.
+  if (!_applySnap(s)) {
+    showToast('🚫 '+T('importCancelled').replace('🚫 ',''));
+    return Promise.resolve(false);
+  }
   try { mergeBuiltinClassifications(false); } catch(e) {}
 
-  var newRaw = JSON.stringify(_buildSnap());
-  // حفظ مع معالجة localStorage ممتلئ
-  try {
-    localStorage.setItem(STORE_KEY, newRaw);
-  } catch(lsErr) {
-    console.warn('localStorage ممتلئ — يُحفظ في IDB فقط');
-    _lsCleanup();
-    try { localStorage.setItem(STORE_KEY, newRaw); } catch(e2) {
-      showToast('⚠️ localStorage ممتلئ — البيانات في IDB فقط', 'warn');
-    }
+  // بعد نجاح تطبيق النسخة فقط نحدّث وقت الحفظ إلى وقت الاستعادة.
+  s.savedAt = new Date().toISOString();
+  var newRaw;
+  try { newRaw = JSON.stringify(_buildSnap()); }
+  catch(buildErr) {
+    showToast('❌ تعذر تجهيز البيانات بعد الاستعادة: '+buildErr.message, 'err');
+    return Promise.resolve(false);
   }
-  // حفظ IDB مع معالجة الفشل
-  _idbSave(newRaw).catch(function(idbErr) {
-    console.error('IDB فشل أثناء الاستيراد:', idbErr);
-    showToast('⚠️ فشل حفظ IDB — البيانات في localStorage فقط', 'warn');
-  });
 
-  try { loadWarehouses(); } catch(e) {}
-  try { refreshDepMaps(); } catch(e) {}
-  try { rebuildWarehouseNav(); } catch(e) {}
-  try { rebuildDepSelects(); } catch(e) {}
-  try { rebuildMovFilter(); } catch(e) {}
-  try { rebuildAuditFilters(); } catch(e) {}
-  try {
-    var rr = document.getElementById('ret-reason');
-    if (rr) { var rs = T('retReasons'); rr.innerHTML = rs.map(function(rt){ return '<option>'+rt+'</option>'; }).join(''); }
-  } catch(e) {}
-  try { _updateIndicator(); } catch(e) {}
-  var activeNav = document.querySelector('.nav-btn.active');
-  var activePage = activeNav ? (activeNav.id||'').replace('nav-','') : 'dashboard';
-  showPage(activePage || 'dashboard');
-  try { if (typeof renderDosePage === 'function') renderDosePage(); } catch(e) {}
-  showToast('✅ '+T('importSuccess').replace('✅ ','') + ' — ' + s.db.length + ' ' + T('unitCount') + ' | ' + fmtTime(importedTime));
+  var localSaved = false;
+  try { localStorage.setItem(STORE_KEY, newRaw); localSaved = true; }
+  catch(lsErr) {
+    console.warn('localStorage ممتلئ — محاولة تنظيف ثم الحفظ');
+    _lsCleanup();
+    try { localStorage.setItem(STORE_KEY, newRaw); localSaved = true; } catch(e2) {}
+  }
+
+  // انتظر تأكيد IndexedDB قبل إعلان نجاح الاستعادة.
+  return _idbSave(newRaw).then(function(idbOk) {
+    try { loadWarehouses(); } catch(e) {}
+    try { refreshDepMaps(); } catch(e) {}
+    try { rebuildWarehouseNav(); } catch(e) {}
+    try { rebuildDepSelects(); } catch(e) {}
+    try { rebuildMovFilter(); } catch(e) {}
+    try { rebuildAuditFilters(); } catch(e) {}
+    try {
+      var rr = document.getElementById('ret-reason');
+      if (rr) { var rs = T('retReasons'); rr.innerHTML = rs.map(function(rt){ return '<option>'+rt+'</option>'; }).join(''); }
+    } catch(e) {}
+    try { _updateIndicator(); } catch(e) {}
+    var activeNav = document.querySelector('.nav-btn.active');
+    var activePage = activeNav ? (activeNav.id||'').replace('nav-','') : 'dashboard';
+    showPage(activePage || 'dashboard');
+    try { if (typeof renderDosePage === 'function') renderDosePage(); } catch(e) {}
+
+    if (idbOk) {
+      showToast('✅ '+T('importSuccess').replace('✅ ','') + ' — ' + s.db.length + ' ' + T('unitCount') + ' | ' + fmtTime(importedTime));
+    } else if (localSaved) {
+      showToast('⚠️ استُعيدت البيانات في التخزين المحلي، لكن تعذّر تأكيد حفظ IndexedDB. صدّر نسخة احتياطية فوراً.', 'warn');
+    } else {
+      showToast('⛔ تعذّر تأكيد حفظ النسخة في التخزين المحلي وIndexedDB. صدّر نسخة احتياطية وتحقق من البيانات.', 'err');
+    }
+    return !!idbOk;
+  }).catch(function(idbErr) {
+    console.error('IDB فشل أثناء الاستيراد:', idbErr);
+    if (localSaved) showToast('⚠️ استُعيدت البيانات في التخزين المحلي فقط؛ فشل IndexedDB. صدّر نسخة احتياطية فوراً.', 'warn');
+    else showToast('⛔ فشل حفظ النسخة المستعادة في التخزين المحلي وIndexedDB.', 'err');
+    return false;
+  });
 }
 
 function resetAllData() {
@@ -6120,6 +6163,10 @@ function debounce(fn, delay) {
     t = setTimeout(function() { fn.apply(c, a); }, delay);
   };
 }
+
+// تأخير قصير للبحث في الجداول الكبيرة لتجنب إعادة البناء مع كل ضغطة مفتاح.
+var debouncedRenderMovements = debounce(renderMovements, 180);
+var debouncedRenderCustomersList = debounce(renderCustomersList, 180);
 
 // ── maxId آمن بدلاً من Math.max(...array.map()) ──────────
 
@@ -7776,8 +7823,12 @@ function rebuildAuditFilters(){
 
 // ── SEARCH NORMALIZATION (Turkish/Arabic chars) ──────────────────
 function norm(s){
-  if(!s) return '';
-  return s
+  if(s==null) return '';
+  // Normalize both Turkish Latin variants and common Arabic spelling variants
+  // so the same customer/medicine can be found with or without diacritics.
+  return String(s).normalize('NFKC')
+    .replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+    .replace(/[ً-ٰٟۖ-ۭ]/g,'')
     .replace(/İ/g,'I').replace(/ı/g,'i')
     .replace(/Ğ/g,'G').replace(/ğ/g,'g')
     .replace(/Ş/g,'S').replace(/ş/g,'s')
@@ -10599,9 +10650,9 @@ function renderSales(){
       <td>${numFmt(r.price)}</td><td>${r.disc?h(r.disc)+'%':'—'}</td>
       <td style="font-weight:700;color:var(--g8)">${numFmt(r.qty*r.price*(1-r.disc/100))}</td>
       <td style="white-space:nowrap">
-        <button class="btn bsm" style="padding:3px 8px;font-size:11px;background:#25D366;color:#fff;border:none;border-radius:5px;cursor:pointer;margin-left:3px" onclick="sendInvoiceWhatsApp('${r.invNo}')" title="WhatsApp ile gönder">📱</button>
-        <button class="btn bsm" style="padding:3px 8px;font-size:11px;background:#1565C0;color:#fff;border:none;border-radius:5px;cursor:pointer;margin-left:3px" onclick="openEditInvoiceModal('${h(r.invNo)}')" title="تعديل الفاتورة">✏️</button>
-        <button class="btn bsm" style="padding:3px 8px;font-size:11px;background:#c62828;color:#fff;border:none;border-radius:5px;cursor:pointer" onclick="cancelInvoice('${h(r.invNo)}')" title="إلغاء الفاتورة وإعادة المخزون">🗑️</button>
+        <button class="btn bsm" style="padding:3px 8px;font-size:11px;background:#25D366;color:#fff;border:none;border-radius:5px;cursor:pointer;margin-left:3px" data-inv="${h(r.invNo)}" onclick="sendInvoiceWhatsApp(this.dataset.inv)" title="WhatsApp ile gönder">📱</button>
+        <button class="btn bsm" style="padding:3px 8px;font-size:11px;background:#1565C0;color:#fff;border:none;border-radius:5px;cursor:pointer;margin-left:3px" data-inv="${h(r.invNo)}" onclick="openEditInvoiceModal(this.dataset.inv)" title="تعديل الفاتورة">✏️</button>
+        <button class="btn bsm" style="padding:3px 8px;font-size:11px;background:#c62828;color:#fff;border:none;border-radius:5px;cursor:pointer" data-inv="${h(r.invNo)}" onclick="cancelInvoice(this.dataset.inv)" title="إلغاء الفاتورة وإعادة المخزون">🗑️</button>
       </td></tr>`;}
   var salesBodyEl=document.getElementById('salesBody');
   if(!_salesList.length){
@@ -10703,6 +10754,8 @@ function renderMovements(){
   // اجمع حركات البيع التابعة للفاتورة في صف واحد قابل للفتح (منسدلة)،
   // مع إبقاء بقية أنواع الحركات كسطور مستقلة داخل الجدول.
   var entries=[], groups=new Map();
+  // فهرس سريع لأرقام الفواتير الموجودة لتجنب البحث المتكرر داخل salesLog لكل حركة.
+  var _activeInvoiceNos=new Set((Array.isArray(salesLog)?salesLog:[]).map(function(r){return String(r.invNo||'');}));
   var _trKeys=new Set();movements.forEach(function(m){if(m.transfer)_trKeys.add([m.date,m.name,Number(m.qty),m.fromDep,m.toDep].join('|'));});
   var _movView=movements.slice();
   (transferLog||[]).forEach(function(t){
@@ -10719,7 +10772,7 @@ function renderMovements(){
     // أخفِ أسطر الاسترجاع القديمة الناتجة عن تعديل فاتورة ما زالت موجودة؛
     // تبقى استرجاعات الفواتير الملغاة ظاهرة كسجل مخزون حقيقي.
     var restoreMatch=loc.match(/^RestoreInv→(.+)$/);
-    if(restoreMatch && salesLog.some(function(r){return String(r.invNo||'')===restoreMatch[1];})) return;
+    if(restoreMatch && _activeInvoiceNos.has(restoreMatch[1])) return;
     var isSale=/^Sale\s*→/.test(loc) && (m.type==='إخراج'||m.type==='Çıkış') && String(m.notes||'').trim();
     if(!isSale){entries.push({kind:'single',m:m,index:index});return;}
     var customer=String(m.by||String(m.loc||'').replace(/^Sale\s*→\s*/,''));
@@ -10774,7 +10827,7 @@ function renderMovements(){
 
   function _movRow(m){
     const tc=_movBadge(m.type);
-    return `<tr><td>${fmtDate(m.date)}</td><td><strong class="mov-drug-link" onclick="showDrugMovHistory('${h(m.name)}')" style="cursor:pointer;color:var(--b7);text-decoration:underline" title="${currentLang==='ar'?'عرض سجل الدواء':'İlaç geçmişini gör'}">${h(m.name)}</strong></td><td><span class="bdg ${tc}">${h(movTypeLabel(m.type))}</span></td><td><strong>${h(m.qty)}</strong></td><td>${h(m.loc)}</td><td>${h(m.by)}</td><td style="font-size:11px">${h(m.notes||'—')}</td></tr>`;
+    return `<tr><td>${fmtDate(m.date)}</td><td><strong class="mov-drug-link" data-drug="${h(m.name)}" onclick="showDrugMovHistory(this.dataset.drug)" style="cursor:pointer;color:var(--b7);text-decoration:underline" title="${currentLang==='ar'?'عرض سجل الدواء':'İlaç geçmişini gör'}">${h(m.name)}</strong></td><td><span class="bdg ${tc}">${h(movTypeLabel(m.type))}</span></td><td><strong>${h(m.qty)}</strong></td><td>${h(m.loc)}</td><td>${h(m.by)}</td><td style="font-size:11px">${h(m.notes||'—')}</td></tr>`;
   }
   function _entryRow(e){
     if(e.kind==='edit'){
@@ -11233,7 +11286,7 @@ function populateRptDepFilter(){
 
 function setRptTab(tab){
   currentRptTab=tab;
-  ['stock','sales','movement','history'].forEach(t=>{
+  ['stock','sales','movement','history','season'].forEach(t=>{
     const el=document.getElementById('rpt-tab-'+t);
     const btn=document.getElementById('rtab-'+t);
     if(el) el.style.display=t===tab?'':'none';
@@ -11243,6 +11296,7 @@ function setRptTab(tab){
   if(tab==='sales') renderSalesReport();
   if(tab==='movement') renderMovementReport();
   if(tab==='history') populateDrugHistoryOptions();
+  if(tab==='season') renderSeasonSalesReport();
 }
 
 function renderStockReport(){
@@ -11372,6 +11426,55 @@ function renderSalesReport(){
   </tr>`).join(''):`<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--gy5)">—</td></tr>`;
 }
 
+function _seasonSalesRows(){
+  return (salesLog||[]).filter(function(r){return r&&r.date;}).map(function(r){
+    var season=_seasonForSale(r)||'غير محدد';
+    var qty=Number(r.qty)||0, price=Number(r.price)||0, disc=Number(r.disc)||0;
+    return {raw:r,season:season,qty:qty,value:qty*price*(1-disc/100),name:r.name||'',pkg:r.pkg||'',invoice:String(r.invNo||'')};
+  });
+}
+function renderSeasonSalesReport(){
+  var isAr=currentLang==='ar', rows=_seasonSalesRows(), sel=document.getElementById('rpt-season-filter');
+  if(!sel)return;
+  var labels={
+    'rpt-season-tab-label':isAr?'تحليل المواسم':'Sezon analizi',
+    'rpt-season-title':isAr?'🌾 تحليل المبيعات حسب الموسم الزراعي':'🌾 Tarımsal sezona göre satış analizi',
+    'rpt-season-summary-title':isAr?'📊 ملخص كل موسم':'📊 Sezon özeti',
+    'rpt-season-products-title':isAr?'🏆 أكثر الأدوية مبيعاً في الموسم المحدد':'🏆 Seçili sezonda en çok satılan ürünler',
+    'season-report-filter-label':isAr?'الموسم الزراعي':'Tarım sezonu',
+    'rpt-season-note':isAr?'يعتمد التحليل على الموسم المحفوظ في الفاتورة، أو يستنتجه من تاريخها عند غياب الموسم. لا يغيّر الفواتير أو المخزون.':'Analiz, faturada kayıtlı sezonu kullanır; sezon yoksa tarihten tahmin eder. Faturaları veya stoğu değiştirmez.'
+  };
+  Object.keys(labels).forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=labels[id];});
+  var current=sel.value||'';
+  var seasons=Array.from(new Set(rows.map(function(x){return x.season;}))).sort(function(a,b){return b.localeCompare(a,'en',{numeric:true});});
+  sel.innerHTML='<option value="">'+(isAr?'كل المواسم':'Tüm sezonlar')+'</option>'+seasons.map(function(x){return '<option value="'+h(x)+'">'+h(x)+'</option>';}).join('');
+  if(seasons.indexOf(current)>=0)sel.value=current;else sel.value='';
+  var chosen=sel.value, filtered=chosen?rows.filter(function(x){return x.season===chosen;}):rows;
+  var qty=filtered.reduce(function(a,x){return a+x.qty;},0), value=filtered.reduce(function(a,x){return a+x.value;},0);
+  var invoices=new Set(filtered.map(function(x){return x.invoice;}).filter(Boolean)).size;
+  var k=document.getElementById('rpt-season-kpis');
+  if(k)k.innerHTML=[['🌿',qty,isAr?'الكمية المباعة':'Satış miktarı'],['🧾',invoices,isAr?'عدد الفواتير':'Fatura sayısı'],['💰',numFmt(value)+' ₺',isAr?'إجمالي المبيعات':'Toplam satış']].map(function(x){return '<div class="sc green"><div class="si g">'+x[0]+'</div><div class="si-info"><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div></div>';}).join('');
+  var bySeason={};rows.forEach(function(x){if(!bySeason[x.season])bySeason[x.season]={season:x.season,qty:0,value:0,invoices:new Set()};var b=bySeason[x.season];b.qty+=x.qty;b.value+=x.value;if(x.invoice)b.invoices.add(x.invoice);});
+  var sums=Object.values(bySeason).sort(function(a,b){return b.season.localeCompare(a.season,'en',{numeric:true});});
+  var sh=document.getElementById('rpt-season-head'), sb=document.getElementById('rpt-season-body');
+  if(sh)sh.innerHTML=(isAr?['الموسم','عدد الفواتير','الكمية المباعة','إجمالي المبيعات ₺']:['Sezon','Fatura sayısı','Satış miktarı','Toplam satış ₺']).map(function(x){return '<th>'+x+'</th>';}).join('');
+  if(sb)sb.innerHTML=sums.length?sums.map(function(x){return '<tr><td><strong>'+h(x.season)+'</strong></td><td>'+x.invoices.size+'</td><td>'+numFmt(x.qty)+'</td><td><strong>'+numFmt(x.value)+' ₺</strong></td></tr>';}).join(''):'<tr><td colspan="4" style="text-align:center;padding:20px">'+(isAr?'لا توجد بيانات مبيعات':'Satış verisi yok')+'</td></tr>';
+  var prod={};filtered.forEach(function(x){var key=x.name+'|'+x.pkg;if(!prod[key])prod[key]={name:x.name,pkg:x.pkg,qty:0,value:0};prod[key].qty+=x.qty;prod[key].value+=x.value;});
+  var top=Object.values(prod).sort(function(a,b){return b.value-a.value;}).slice(0,30);
+  var ph=document.getElementById('rpt-season-products-head'), pb=document.getElementById('rpt-season-products-body');
+  if(ph)ph.innerHTML=(isAr?['#','الدواء','العبوة','الكمية','المبيعات ₺']:['#','Ürün','Ambalaj','Miktar','Satış ₺']).map(function(x){return '<th>'+x+'</th>';}).join('');
+  if(pb)pb.innerHTML=top.length?top.map(function(x,i){return '<tr><td>'+(i+1)+'</td><td><strong>'+h(x.name)+'</strong></td><td>'+h(x.pkg)+'</td><td>'+numFmt(x.qty)+'</td><td><strong>'+numFmt(x.value)+' ₺</strong></td></tr>';}).join(''):'<tr><td colspan="5" style="text-align:center;padding:20px">'+(isAr?'لا توجد بيانات مبيعات':'Satış verisi yok')+'</td></tr>';
+  window._seasonReportExport={rows:filtered,seasons:sums};
+}
+function exportSeasonSalesExcel(){
+  renderSeasonSalesReport();var data=window._seasonReportExport;if(!data)return;
+  var isAr=currentLang==='ar',sel=document.getElementById('rpt-season-filter'),season=sel&&sel.value;
+  var summary=[[isAr?'الموسم':'Sezon',isAr?'عدد الفواتير':'Fatura sayısı',isAr?'الكمية':'Miktar',isAr?'إجمالي المبيعات':'Toplam satış'],...data.seasons.map(function(x){return [x.season,x.invoices.size,x.qty,x.value];})];
+  var details=[[isAr?'الموسم':'Sezon',isAr?'التاريخ':'Tarih',isAr?'رقم الفاتورة':'Fatura',isAr?'العميل':'Müşteri',isAr?'الدواء':'Ürün',isAr?'العبوة':'Ambalaj',isAr?'الكمية':'Miktar',isAr?'السعر':'Fiyat',isAr?'الخصم %':'İndirim %',isAr?'الإجمالي':'Toplam'],...data.rows.map(function(x){var r=x.raw;return [x.season,r.date||'',r.invNo||'',r.customer||'',x.name,x.pkg,x.qty,Number(r.price)||0,Number(r.disc)||0,x.value];})];
+  var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(summary),isAr?'ملخص المواسم':'Sezon özeti');XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(details),isAr?'تفاصيل المبيعات':'Satış detayları');
+  dlXlsx(wb,(isAr?'تحليل_المواسم_':'sezon_analizi_')+(season||'all')+'_'+todayStr()+'.xlsx');showToast('📥');
+}
+
 function renderMovementReport(){
   const isAr=currentLang==='ar';
   // Monthly sales chart (text-based)
@@ -11406,24 +11509,27 @@ function renderMovementReport(){
     </div>
   </div>`).join(''):`<div style="text-align:center;padding:24px;color:var(--tl)">✅ ${isAr?'كل المنتجات بمستوى جيد':'Tüm ürünler yeterli stokta'}</div>`;
 
-  // Stagnant: sold nothing in last 30 days
+  // Stagnant stock: use all recorded stock-affecting ledgers, not sales alone.
+  // Product identity includes package, preventing similarly named packages from masking inactivity.
   const cutoff=new Date();cutoff.setDate(cutoff.getDate()-30);
-  const cutStr=_localDateStr(cutoff);
-  const recentSold=new Set(salesLog.filter(r=>r.date>=cutStr).map(r=>r.name));
-  const stagnant=db.filter(x=>x.qty>0&&!recentSold.has(x.name)).sort((a,b)=>b.qty-a.qty);
+  const cutStr=_localDateStr(cutoff), lastActivity=new Map();
+  function _stKey(r){var nm=r&&(r.name||r.itemName)||'',pk=r&&r.pkg||'';return nm&&pk?_productIdentityKey(nm,pk):'';}
+  function _stDate(r){var d=String(r&&r.date||'');var m=d.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);if(m)return m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');return /^\d{4}-\d{2}-\d{2}/.test(d)?d.slice(0,10):'';}
+  [salesLog,purchaseLog,returnsLog,movements,transferLog].forEach(function(arr){(arr||[]).forEach(function(r){var key=_stKey(r),date=_stDate(r);if(key&&date&&(!lastActivity.has(key)||date>lastActivity.get(key)))lastActivity.set(key,date);});});
+  const stagnant=db.filter(function(x){if(!(Number(x.qty)>0))return false;var key=_productIdentityKey(x.name,x.pkg),last=lastActivity.get(key);return !last||last<cutStr;}).sort((a,b)=>Number(b.qty)-Number(a.qty));
   const stagEl=document.getElementById('repStagnant');
   if(stagEl) stagEl.innerHTML=stagnant.length?`<table style="width:100%">
     <thead><tr style="background:linear-gradient(to left,#4A148C,#7B1FA2)">
-      ${(isAr?['#','الدواء','العبوة','المستودع','الكمية','ملاحظة']:['#','İlaç','Ambalaj','Depo','Miktar','Not']).map(hdr=>`<th style="color:#fff">${hdr}</th>`).join('')}
+      ${(isAr?['#','الدواء','العبوة','المستودع','الكمية','آخر حركة مسجلة']:['#','İlaç','Ambalaj','Depo','Miktar','Son kayıtlı hareket']).map(hdr=>`<th style="color:#fff">${hdr}</th>`).join('')}
     </tr></thead>
-    <tbody>${stagnant.map((x,i)=>`<tr>
+    <tbody>${stagnant.map((x,i)=>{var last=lastActivity.get(_productIdentityKey(x.name,x.pkg));return `<tr>
       <td style="color:var(--gy5)">${i+1}</td>
       <td><strong>${h(x.name)}</strong></td>
       <td><span class="bdg bb2">${h(x.pkg)}</span></td>
       <td><span class="bdg ${depBdg[x.dep]||'bg'}">${h(depN(x.dep))}</span></td>
       <td><strong>${h(x.qty)}</strong></td>
-      <td style="font-size:10px;color:var(--p7)">${isAr?'لم يُبع خلال 30 يوم':'30 gündür satış yok'}</td>
-    </tr>`).join('')}</tbody>
+      <td style="font-size:10px;color:var(--p7)">${last?h(last):(isAr?'لا توجد حركة مسجلة':'Kayıtlı hareket yok')}</td>
+    </tr>`;}).join('')}</tbody>
   </table>`:`<div style="text-align:center;padding:24px;color:var(--tl)">✅ ${isAr?'لا توجد منتجات راكدة':'Durağan ürün yok'}</div>`;
 }
 
@@ -12565,13 +12671,13 @@ function openCompanyInfoModal() {
         <div style="display:flex;flex-direction:column;gap:12px">
           <div style="font-size:11px;color:#666">${isAr?'هذه البيانات تظهر في فاتورة الواتساب والفاتورة المطبوعة/PDF. اتركها فارغة لاستخدام القيم الافتراضية.':'Bu bilgiler WhatsApp faturasında ve yazdırılan/PDF faturada görünür. Varsayılanları kullanmak için boş bırakın.'}</div>
           <label style="font-size:12px;font-weight:700">${isAr?'اسم الشركة':'Şirket Adı'}
-            <input type="text" id="ci-name" value="${(companyInfo.name||'').replace(/"/g,'&quot;')}" placeholder="BAYDOUN AGRO" style="width:100%;margin-top:4px;padding:9px 10px;border:1px solid #ddd;border-radius:6px;font-size:13px">
+            <input type="text" id="ci-name" value="${h(companyInfo.name||'')}" placeholder="BAYDOUN AGRO" style="width:100%;margin-top:4px;padding:9px 10px;border:1px solid #ddd;border-radius:6px;font-size:13px">
           </label>
           <label style="font-size:12px;font-weight:700">${isAr?'رقم الهاتف':'Telefon'}
-            <input type="text" id="ci-phone" value="${(companyInfo.phone||'').replace(/"/g,'&quot;')}" placeholder="0553 674 71 47" style="width:100%;margin-top:4px;padding:9px 10px;border:1px solid #ddd;border-radius:6px;font-size:13px">
+            <input type="text" id="ci-phone" value="${h(companyInfo.phone||'')}" placeholder="0553 674 71 47" style="width:100%;margin-top:4px;padding:9px 10px;border:1px solid #ddd;border-radius:6px;font-size:13px">
           </label>
           <label style="font-size:12px;font-weight:700">${isAr?'البريد الإلكتروني':'E-posta'}
-            <input type="text" id="ci-email" value="${(companyInfo.email||'').replace(/"/g,'&quot;')}" placeholder="mail@example.com" style="width:100%;margin-top:4px;padding:9px 10px;border:1px solid #ddd;border-radius:6px;font-size:13px">
+            <input type="text" id="ci-email" value="${h(companyInfo.email||'')}" placeholder="mail@example.com" style="width:100%;margin-top:4px;padding:9px 10px;border:1px solid #ddd;border-radius:6px;font-size:13px">
           </label>
         </div>
         <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
@@ -13305,24 +13411,23 @@ function deleteSelectedCustomerInvoices(){
   if(!invNos.length){ showToast(isAr?'حدد فاتورة واحدة على الأقل':'En az bir fatura seçin','err'); return; }
   var customer = _custHistCurrentName;
   var valid = invNos.filter(function(no){
-    var rows = salesLog.filter(function(r){ return r.invNo===no; });
+    var rows = salesLog.filter(function(r){ return String(r.invNo)===String(no); });
     return rows.length && rows.every(function(r){ return _sameCust(r.customer,customer); });
   });
   if(!valid.length){ showToast(isAr?'لم يتم العثور على فواتير صالحة للحذف':'Silinecek geçerli fatura bulunamadı','err'); return; }
-  var withReturns=valid.filter(function(no){return (returnsLog||[]).some(function(r){return String(r.invRef||'')===String(no);});});
+  var withReturns=valid.filter(function(no){return _invoiceReturnConflicts(no, salesLog.filter(function(s){return String(s.invNo)===String(no);})).length>0;});
   if(withReturns.length){showToast(isAr?'تعذر الحذف: توجد مرتجعات مرتبطة بالفواتير التالية: '+withReturns.join('، ')+' . عالج المرتجعات أولاً.':'İadeli faturalar silinemez: '+withReturns.join(', '),'err');return;}
-  var totalRows = valid.reduce(function(n,no){ return n + salesLog.filter(function(r){return r.invNo===no;}).length; },0);
+  var totalRows = valid.reduce(function(n,no){ return n + salesLog.filter(function(r){return String(r.invNo)===String(no);}).length; },0);
   var msg = isAr
     ? 'هل تريد حذف '+valid.length+' فاتورة للعميل '+customer+'؟\n'+valid.join('، ')+'\n\nسيتم إعادة كميات هذه الفواتير إلى مستودعاتها وحذفها من سجل المبيعات (تبقى الحركات مسجّلة مع حركة عكسية). لا يمكن التراجع عن العملية إلا باستعادة نسخة احتياطية.'
     : customer+' müşterisinin '+valid.length+' faturası silinsin mi?\n'+valid.join(', ')+'\n\nBu faturaların miktarları ilgili depolara geri eklenecek ve satış/hareket kayıtları silinecek. İşlem yedek geri yüklenmeden geri alınamaz.';
   if(!confirm(msg)) return;
   if(!_confirmMissingForInvoices(valid)) return;
 
-  for(var vi=0;vi<valid.length;vi++){
-    var no=valid[vi];
-    if(!_restoreStockForInvoice(no)) return;
-    salesLog = salesLog.filter(function(r){ return r.invNo!==no; });
-  }
+  // استعد كل الفواتير دفعة واحدة بعد فحص كل الصفوف؛ لا تسمح بحذف جزئي.
+  if(!_restoreStockForInvoices(valid)) return;
+  var validSet=new Set(valid.map(function(no){return String(no);}));
+  salesLog = salesLog.filter(function(r){ return !validSet.has(String(r.invNo)); });
   saveAll();
   renderCustomerStats();
   renderCustomersList();
@@ -13762,12 +13867,16 @@ function loadDosesDB(){
   }
 }
 function saveDosesDB(){
-  localStorage.setItem('agro_doses_v2',JSON.stringify(dosesDB));
-  _idbPut('doses','dosesDB',JSON.stringify(dosesDB));
+  var payload=JSON.stringify(dosesDB);
+  var localOK=true;
+  try { localStorage.setItem('agro_doses_v2',payload); } catch(e) { localOK=false; console.warn('Dose local save failed:',e); }
+  return _idbPut('doses','dosesDB',payload).then(function(idbOK){ return !!localOK && !!idbOK; });
 }
 function saveDoseHistoryDB(){
-  localStorage.setItem('agro_dose_history',JSON.stringify(doseHistory));
-  _idbPut('doses','doseHistory',JSON.stringify(doseHistory));
+  var payload=JSON.stringify(doseHistory);
+  var localOK=true;
+  try { localStorage.setItem('agro_dose_history',payload); } catch(e) { localOK=false; console.warn('Dose history local save failed:',e); }
+  return _idbPut('doses','doseHistory',payload).then(function(idbOK){ return !!localOK && !!idbOK; });
 }
 
 // ── Helpers ───────────────────────────────────
@@ -15254,44 +15363,43 @@ function _confirmMissingForInvoices(invNos){
   var ar=currentLang==='ar';
   return confirm((ar?'⚠️ الأصناف التالية لم تعد موجودة في المخزون، ولن يُعاد مخزونها (سيُسجَّل ذلك في سجل التعديلات):\n':'⚠️ Bu ürünler stokta yok, stokları geri eklenmeyecek (işlem kaydına yazılır):\n')+miss.join('\n')+(ar?'\n\nهل تريد المتابعة؟':'\n\nDevam edilsin mi?'));
 }
-function _restoreStockForInvoice(invNo, options) {
+function _restoreStockForInvoices(invNos, options) {
   options = options || {};
   var silent = options.silent === true;
-  var rows = salesLog.filter(function(s){ return s.invNo === invNo; });
-  // افحص كل صفوف الفاتورة أولاً؛ لا نعيد جزءاً من المخزون ثم نتوقف في منتصف العملية.
-  var planned=[], running={};
+  var wanted = new Set((invNos || []).map(function(x){ return String(x); }));
+  var rows = salesLog.filter(function(s){ return wanted.has(String(s.invNo)); });
+  var planned=[], running=Object.create(null), missing=[];
+  // فحص موحّد لكل الفواتير قبل تغيير أي رصيد؛ يمنع الحذف الجزئي عند فشل فاتورة لاحقة.
   for(var i=0;i<rows.length;i++){
     var r=rows[i], item=_findDbItem(r.name,r.pkg,r.dep);
-    if(!item) continue; // يعالج مسار الصنف المفقود أدناه كما كان سابقاً.
+    if(!item){ missing.push(r); continue; }
     var key=String(item.id), current=Object.prototype.hasOwnProperty.call(running,key)?running[key]:item.qty;
     var added=_stockAddResult(current,r.qty);
     if(!added){
-      showToast(currentLang==='ar'?'❌ تعذر إعادة المخزون: رصيد أو كمية غير صالحة في الفاتورة '+invNo:'❌ Stok iade edilemedi: faturada geçersiz stok/miktar '+invNo,'err');
+      showToast(currentLang==='ar'?'❌ تعذر إعادة المخزون: رصيد أو كمية غير صالحة. لم تُنفذ أي إعادة.':'❌ Stok iade edilemedi: geçersiz stok/miktar. Hiçbir iade uygulanmadı.','err');
       return false;
     }
-    running[key]=added.after; planned.push({row:r,item:item,before:added.before,after:added.after});
+    running[key]=added.after;
+    planned.push({row:r,item:item,before:added.before,after:added.after});
   }
-  planned.forEach(function(x) {
+  // لا تبدأ مرحلة التطبيق إلا بعد نجاح فحص جميع الصفوف.
+  planned.forEach(function(x){
     var r=x.row,item=x.item;
     item.qty=x.after;
-    item.outOfStock = Number(item.qty) === 0;
-    if (!silent) {
-      // حركة عكسية تُضاف إلى حركة البيع الأصلية (تبقى مسجّلة) فيتطابق سجل الحركات مع المخزون
-      movements.push({
-        date: todayStr(), name: r.name, pkg: r.pkg,
-        productId: item.productId || r.productId,
-        type: currentLang === 'ar' ? 'إدخال' : 'Giriş',
-        qty: r.qty, loc: 'RestoreInv→' + invNo, by: 'System', notes: '↩️ ' + invNo
-      });
-      addAudit('VOID_RESTORE', r.name, r.pkg, r.dep, x.before, item.qty,
-               r.price, r.price, 'System', 'إعادة مخزون: ' + invNo);
+    item.outOfStock=Number(item.qty)===0;
+    if(!silent){
+      movements.push({date:todayStr(),name:r.name,pkg:r.pkg,productId:item.productId||r.productId,
+        type:currentLang==='ar'?'إدخال':'Giriş',qty:r.qty,loc:'RestoreInv→'+r.invNo,by:'System',notes:'↩️ '+r.invNo});
+      addAudit('VOID_RESTORE',r.name,r.pkg,r.dep,x.before,item.qty,r.price,r.price,'System','إعادة مخزون: '+r.invNo);
     }
   });
-  if (!silent) rows.forEach(function(r){
-    if(!_findDbItem(r.name,r.pkg,r.dep)) addAudit('VOID_RESTORE', r.name, r.pkg, r.dep, null, null,
-      r.price, r.price, 'System', '⚠️ ' + invNo + ': الصنف غير موجود في المخزون — لم تُعَد ' + r.qty + ' وحدة');
+  if(!silent) missing.forEach(function(r){
+    addAudit('VOID_RESTORE',r.name,r.pkg,r.dep,null,null,r.price,r.price,'System','⚠️ '+r.invNo+': الصنف غير موجود في المخزون — لم تُعَد '+r.qty+' وحدة');
   });
   return true;
+}
+function _restoreStockForInvoice(invNo, options) {
+  return _restoreStockForInvoices([invNo], options);
 }
 
 // ── فحص ارتباط المرتجعات بالفاتورة قبل تعديلها أو إلغائها ────────────────
@@ -15334,7 +15442,7 @@ function cancelInvoice(invNo) {
   if(!_restoreStockForInvoice(invNo)) return;
 
   // حذف من salesLog (يشمل حذف سجلات الرش المرتبطة تلقائياً)
-  salesLog = salesLog.filter(function(s){ return s.invNo !== invNo; });
+  salesLog = salesLog.filter(function(s){ return String(s.invNo) !== String(invNo); });
 
   // V20.45: حركات البيع الأصلية تبقى في السجل؛ الحركة العكسية RestoreInv تعادلها
 
@@ -16082,7 +16190,7 @@ function filterSprayReminders() {
           ? '<span style="color:#C62828;font-weight:700">'+fmtDate(r.nextDate)+'<br><small>('+Math.abs(r.daysUntil)+' '+T('sprayDaysAgo2')+')</small></span>'
           : r.daysUntil === 0
             ? '<span style="color:#E65100;font-weight:700">'+T('sprayToday')+'</span>'
-            : '<span style="font-weight:700;color:'+sc.color+'">'+fmtDate(r.nextDate)+'<br><small>('+T('sprayDaysLeft2')+' '+r.daysUntil+' '+T('sprayDaysUnit')+')</small></span>'
+            : '<span style="font-weight:700;color:'+sc.color+'">'+fmtDate(r.nextDate)+'<br><small>('+(currentLang==='tr'?r.daysUntil+' '+T('sprayDaysUnit'):T('sprayDaysLeft2')+' '+r.daysUntil+' '+T('sprayDaysUnit'))+')</small></span>'
         )
       : '<span style="color:#9CA3AF;font-size:11px">—</span>';
     var usageBgMap = {};

@@ -101,7 +101,7 @@ Service Worker) لأي بيانات تم تحميلها وتخزينها مسب�
 في كل مرة تعدّل فيها `index.html` وترفع نسخة جديدة، **غيّر `APP_VERSION` في `index.html` ونفس الرقم في أول `sw.js`** و`manifest.json` وعنوان `CHANGELOG.md`:
 
 ```js
-let CACHE_NAME = 'baydoun-agro-v20.52';   // يتبع APP_VERSION في index.html
+let CACHE_NAME = 'baydoun-agro-v20.66';   // يتبع APP_VERSION في index.html
 ```
 
 هذا يجبر المتصفح على تحميل أحدث نسخة بدلًا من الاحتفاظ بنسخة قديمة مخزّنة.
@@ -131,3 +131,22 @@ Use Reports → “التاريخ الكامل للدواء” to select a produ
 
 ### V20.56
 - تم نقل زر «سجل العملاء» إلى مجموعة المخزون مباشرةً أسفل زر «جميع المستودعات / الكل مجتمعاً» لتسهيل الوصول إليه. لم تتغير وظائف الصفحة أو البيانات.
+
+### V20.57
+- Added an optional seasonal sales analysis report with season filtering and Excel export.
+- Improved stagnant-stock detection to consider purchases, sales, returns, manual stock movements, and transfers, matching product name and package.
+- Existing stock reports and operational data remain unchanged.
+
+### V20.59
+- Fixed restoration of intentionally empty inventory backups.
+- Preserved the original backup timestamp until older-backup protection has been checked; cancelling now stops the restore.
+- Waited for IndexedDB save confirmation before reporting a successful restore, with a warning when only local storage is confirmed.
+
+### V20.60
+- Debounced customer and movement search input to reduce repeated table renders while typing.
+- Indexed active invoice numbers once per movement render to avoid repeated linear scans when filtering legacy restore rows.
+- No data schema or operational records changed.
+
+
+### V20.62
+تحسين تطبيع البحث العربي والتركي، بما في ذلك أشكال الألف والياء والتاء المربوطة والتشكيل، دون تعديل البيانات المخزنة.
