@@ -1713,12 +1713,18 @@ body.app-font-90{font-size:90%}body.app-font-110{font-size:110%}body.app-font-12
 #page-movements #movFilter{min-width:0;flex:1 1 130px}
 #page-movements .ph .btn{flex:0 0 auto;min-height:36px}
 /* Price-management toolbar: never print a literal template expression; wrap all controls. */
-#page-prices .ph{gap:10px;flex-wrap:wrap}
-#page-prices .ph>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;max-width:100%}
-#page-prices .ph .sb{min-width:120px;max-width:220px;flex:1 1 140px}
-#page-prices #btn-unpriced{background:#e8f5e9!important;color:#175b37!important;border:1px solid #a5d6a7!important;font-weight:800!important;min-height:36px}
-#page-prices #btn-bulk-edit{background:#fff3bf!important;color:#704600!important;border:1px solid #f2d46f!important;font-weight:800!important;min-height:36px}
-#page-prices #btn-save-prices{background:#176b45!important;color:#fff!important;border:1px solid #176b45!important;font-weight:800!important;min-height:36px}
+#page-pricelist .ph{gap:10px;flex-wrap:wrap}
+#page-pricelist .ph>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;max-width:100%}
+#all-product-tools summary{list-style:none}
+#all-product-tools summary::-webkit-details-marker{display:none}
+#all-product-tools[open] summary{border-bottom:1px solid var(--gy2)}
+
+#page-pricelist .ph{gap:10px;flex-wrap:wrap}
+#page-pricelist .ph>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;max-width:100%}
+#page-pricelist .ph .sb{min-width:120px;max-width:220px;flex:1 1 140px}
+#page-pricelist #btn-unpriced{background:#e8f5e9!important;color:#175b37!important;border:1px solid #a5d6a7!important;font-weight:800!important;min-height:36px}
+#page-pricelist #btn-bulk-edit{background:#fff3bf!important;color:#704600!important;border:1px solid #f2d46f!important;font-weight:800!important;min-height:36px}
+#page-pricelist #btn-save-prices{background:#176b45!important;color:#fff!important;border:1px solid #176b45!important;font-weight:800!important;min-height:36px}
 /* Customer form and summary cards must fit the phone viewport and clear the bottom nav. */
 #page-customers{min-width:0;width:100%}
 #page-customers .panel{min-width:0;max-width:100%}
@@ -1736,13 +1742,12 @@ body.app-font-90{font-size:90%}body.app-font-110{font-size:110%}body.app-font-12
   #page-movements #movSearch{grid-column:1/-1;width:100%;min-height:40px}
   #page-movements #movFilter{width:100%;min-height:40px}
   #page-movements .ph .btn{width:100%;justify-content:center;min-height:40px}
-  #page-prices .ph{align-items:stretch;flex-direction:column;padding:12px}
-  #page-prices .ph .pt{width:100%}
-  #page-prices .ph>div{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  #page-prices .ph .sb{grid-column:1/-1;width:100%;max-width:none}
-  #page-prices #priceSearch{width:100%;min-height:40px}
-  #page-prices #btn-unpriced,#page-prices #btn-bulk-edit,#page-prices #btn-save-prices{width:100%;justify-content:center;white-space:normal;min-height:42px;padding:7px 5px}
-  #page-prices #unpriced-count{align-self:center}
+  #page-pricelist .ph{align-items:stretch;flex-direction:column;padding:12px}
+  #page-pricelist .ph .pt{width:100%}
+  #page-pricelist .ph>div{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #page-pricelist .ph .sb{grid-column:1/-1;width:100%;max-width:none}
+  #page-pricelist #btn-unpriced,#page-pricelist #btn-bulk-edit,#page-pricelist #btn-save-prices{width:100%;justify-content:center;white-space:normal;min-height:42px;padding:7px 5px}
+  #page-pricelist #unpriced-count{align-self:center}
   #page-customers #cust-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin-bottom:14px!important}
   #page-customers #cust-stats>.sc{padding:10px 8px;gap:8px;border-radius:10px}
   #page-customers #cust-stats .si{width:36px;height:36px;font-size:18px;flex:0 0 36px}
@@ -1853,6 +1858,47 @@ body.app-font-90{font-size:90%}body.app-font-110{font-size:110%}body.app-font-12
  #page-all .all-search-shortcut{display:none}
 }
 </style>
+<style id="v2071-quick-access">
+.quick-access{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px;padding:4px 0}
+.quick-access-btn{min-width:0;min-height:66px;border:1px solid rgba(255,255,255,.45);border-radius:14px;padding:9px 8px;display:flex;align-items:center;justify-content:center;gap:7px;flex-direction:column;color:#fff;font-family:inherit;font-size:12px;font-weight:800;line-height:1.3;box-shadow:0 4px 12px rgba(25,45,55,.13);cursor:pointer;transition:transform .15s,filter .15s}
+.quick-access-btn:active{transform:scale(.97);filter:brightness(.95)}
+.quick-access-btn .qa-icon{font-size:21px;line-height:1}
+.qa-all{background:linear-gradient(135deg,#245b66,#397f88)}.qa-invoice{background:linear-gradient(135deg,#176b4c,#23966a)}.qa-movements{background:linear-gradient(135deg,#385b91,#527fc0)}.qa-prices{background:linear-gradient(135deg,#8a6420,#c18d32)}
+@media(min-width:769px){.quick-access{max-width:920px}.quick-access-btn{flex-direction:row;min-height:54px;font-size:13px}.quick-access-btn .qa-icon{font-size:22px}}
+@media(max-width:420px){.quick-access{gap:6px}.quick-access-btn{min-height:62px;padding:7px 3px;font-size:10px;border-radius:11px}.quick-access-btn .qa-icon{font-size:19px}}
+</style>
+<style id="v2078-mobile-layout-hardening">
+/* Keep the application shell inside narrow viewports without shrinking data tables. */
+html,body{max-width:100%;overflow-x:hidden}
+.layout,.main,.main>*{min-width:0;max-width:100%}
+.main{width:100%;}
+.panel,.ph,.pb,.tw,.sb,.fg,.fgr{min-width:0;max-width:100%}
+.panel{overflow-wrap:anywhere}
+input,select,textarea,button{max-width:100%;}
+input,select,textarea{min-width:0}
+button{overflow-wrap:anywhere}
+.tw,.table-wrap,.tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-inline:contain}
+.tw table,.table-wrap table,.tbl-wrap table{max-width:none}
+img,svg,canvas,video{max-width:100%}
+@media(max-width:600px){
+  .main{padding-left:10px!important;padding-right:10px!important}
+  .ph{gap:8px;flex-wrap:wrap}
+  .ph>*,.pb>*{min-width:0;max-width:100%}
+  .ph .pt{overflow-wrap:anywhere;line-height:1.35}
+  .panel{border-radius:10px}
+  .pb{padding:12px}
+  .quick-access{width:100%;gap:7px}
+  .quick-access-btn{min-width:0;white-space:normal;text-align:center;overflow-wrap:anywhere}
+  .main .btn{min-height:36px;max-width:100%;white-space:normal}
+  .main .sb{width:100%;max-width:100%}
+}
+@media(max-width:380px){
+  .quick-access{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quick-access-btn{min-height:56px;flex-direction:row;font-size:11px;padding:8px}
+  .quick-access-btn .qa-icon{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){.quick-access-btn{transition:none}}
+</style>
 
 </head>
 <body>
@@ -1914,12 +1960,11 @@ body.app-font-90{font-size:90%}body.app-font-110{font-size:110%}body.app-font-12
       <button class="nav-btn" onclick="showPage('w3')" id="nav-w3"><span class="ni">📚</span><span data-key="w3">المستودع الثالث</span></button>
       <button class="nav-btn" onclick="showPage('all')" id="nav-all"><span class="ni">🗂️</span><span data-key="allDeps">جميع المستودعات</span></button>
       <button class="nav-btn" onclick="showPage('customers')" id="nav-customers"><span class="ni">👥</span><span data-key="customers">سجل العملاء</span></button>
+      <button class="nav-btn" onclick="showPage('movements')" id="nav-movements"><span class="ni">🔄</span><span data-key="movements">سجل الحركات</span></button>
       <button class="nav-btn" onclick="showPage('addstock')" id="nav-addstock"><span class="ni">➕</span><span data-key="addstock">إضافة مخزون</span></button>
       <button class="nav-btn" onclick="showPage('withdraw')" id="nav-withdraw"><span class="ni">➖</span><span data-key="withdraw">سحب مخزون</span></button>
       <button class="nav-btn" onclick="showPage('transfer')" id="nav-transfer"><span class="ni">🔀</span><span data-key="transfer">نقل بين المستودعات</span></button>
-      <button class="nav-btn" onclick="showPage('products')" id="nav-products"><span class="ni">🧪</span><span data-key="products">إدارة المنتجات</span></button>
       <button class="nav-btn" onclick="openWarehouseManager()" id="nav-whmgr"><span class="ni">🏗️</span><span data-key="whmgr">إدارة المستودعات</span></button>
-      <button class="nav-btn" onclick="showPage('prices')" id="nav-prices"><span class="ni">💰</span><span data-key="prices">إدارة الأسعار</span></button>
       <button class="nav-btn" onclick="showPage('pricelist')" id="nav-pricelist"><span class="ni">🏷️</span><span data-key="pricelist">لائحة الأسعار</span></button>
     </div>
   </div>
@@ -1944,7 +1989,6 @@ body.app-font-90{font-size:90%}body.app-font-110{font-size:110%}body.app-font-12
   <div class="nav-group" data-nav-group="reports">
     <button type="button" class="nav-lbl nav-group-toggle" onclick="toggleNavGroup('reports')" data-key="secReports" aria-expanded="false">السجلات والتقارير<span class="nav-group-caret">›</span></button>
     <div class="nav-group-items" id="nav-group-reports">
-      <button class="nav-btn" onclick="showPage('movements')" id="nav-movements"><span class="ni">🔄</span><span data-key="movements">سجل الحركات</span></button>
       <button class="nav-btn" onclick="showPage('audit')" id="nav-audit"><span class="ni">📋</span><span data-key="audit">سجل التعديلات</span><span class="nav-badge" id="audit-badge">0</span></button>
       <button class="nav-btn" onclick="showPage('reports')" id="nav-reports"><span class="ni">📉</span><span data-key="reports">التقارير</span></button>
     </div>
@@ -1970,6 +2014,14 @@ body.app-font-90{font-size:90%}body.app-font-110{font-size:110%}body.app-font-12
 </nav>
 
 <main class="main">
+
+<!-- V20.71: frequently used shortcuts -->
+<nav class="quick-access" aria-label="Quick access">
+  <button type="button" class="quick-access-btn qa-all" onclick="showPage('all')"><span class="qa-icon">🗂️</span><span data-key="allDeps">الكل مجتمعاً</span></button>
+  <button type="button" class="quick-access-btn qa-invoice" onclick="showPage('invoice')"><span class="qa-icon">🧾</span><span data-key="invoice">فاتورة العميل</span></button>
+  <button type="button" class="quick-access-btn qa-movements" onclick="showPage('movements')"><span class="qa-icon">🔄</span><span data-key="movements">سجل الحركات</span></button>
+  <button type="button" class="quick-access-btn qa-prices" onclick="showPage('pricelist')"><span class="qa-icon">🏷️</span><span data-key="pricelist">لائحة الأسعار</span></button>
+</nav>
 
 <!-- DASHBOARD -->
 <div id="page-dashboard">
@@ -2067,7 +2119,7 @@ body.app-font-90{font-size:90%}body.app-font-110{font-size:110%}body.app-font-12
     <div class="ph all-head-layout" style="background:linear-gradient(135deg,#263f49,#546E7A)">
       <div class="all-title-line">
         <span class="pt" style="color:#fff" id="lbl-all-title" data-key="allDeps">🗂️ جميع المستودعات</span>
-        <span class="all-head-hint">ابحث عن الدواء بسرعة واختر المستودع أو التقرير</span>
+        <span class="all-head-hint" data-key="allSearchHint">ابحث عن الدواء بسرعة واختر المستودع أو التقرير</span>
       </div>
       <div class="all-search-row">
         <label class="all-search-box" for="allSearch">
@@ -2100,6 +2152,33 @@ body.app-font-90{font-size:90%}body.app-font-110{font-size:110%}body.app-font-12
       <tbody id="allBody"></tbody>
     </table></div>
   </div>
+  <details class="panel" id="all-product-tools" style="margin-top:14px">
+    <summary style="cursor:pointer;padding:14px 18px;font-weight:800;color:var(--g8)" data-key="productManagementTools">🧪 إدارة المنتجات وإضافة منتج جديد</summary>
+    <div class="pb">
+      <div class="fg">
+        <div class="fgr" style="grid-column:span 2"><label data-key="medName">اسم الدواء</label><input type="text" id="np-name" placeholder="Örn: ROUNDUP" style="text-transform:uppercase"></div>
+        <div class="fgr"><label data-key="packaging">العبوة / الحجم</label><input type="text" id="np-pkg" placeholder="Örn: 1 LT"></div>
+        <div class="fgr"><label data-key="dep">المستودع</label><select id="np-dep"><option value="1">المستودع الأول</option><option value="2">المستودع الثاني</option><option value="3">المستودع الثالث</option></select></div>
+        <div class="fgr"><label data-key="initialQty">الكمية الابتدائية</label><input type="number" id="np-qty" min="0" value="0"></div>
+        <div class="fgr"><label data-key="price">السعر ₺</label><input type="number" id="np-price" min="0" step="0.01" value="0"></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
+        <button class="btn bp" onclick="submitNewProduct()" id="btn-np-submit">✅ إضافة الدواء</button>
+        <button class="btn bs" onclick="clearNP()">مسح</button>
+        <button class="btn bs bsm" onclick="openProductMergeModal()" data-key="mergeProductsBtn">🔗 دمج دواء مع دواء آخر</button>
+        <button class="btn bs bsm" onclick="undoProductMerge()" id="btn-undo-product-merge" data-key="undoProductMergeBtn">↶ التراجع عن آخر دمج</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0">
+        <strong data-key="productRecordsManagement">إدارة سجلات المنتجات:</strong>
+        <select id="npDepF" onchange="renderProductsPage()" style="padding:5px 10px;border:1.5px solid var(--gy2);border-radius:7px;font-family:inherit;font-size:12px">
+          <option value="0" id="npDepF-all">كل المستودعات</option><option value="1">المستودع الأول</option><option value="2">المستودع الثاني</option><option value="3">المستودع الثالث</option>
+        </select>
+        <div class="sb" style="min-width:160px"><span>🔍</span><input id="npSearch" placeholder="ابحث عن منتج..." data-placeholder-key="searchProductPlaceholder" oninput="renderProductsPage()"></div>
+        <span>(<span id="np-count">0</span>)</span>
+      </div>
+      <div class="tw"><table><thead><tr style="background:linear-gradient(to left,#1B5E20,#388E3C)"><th>#</th><th>اسم الدواء</th><th>العبوة</th><th>المستودع</th><th>الكمية</th><th>السعر ₺</th><th>الصلاحية</th><th>إجراء</th></tr></thead><tbody id="npBody"></tbody></table></div>
+    </div>
+  </details>
 </div>
 
 <!-- ADD STOCK -->
@@ -2401,6 +2480,7 @@ body.app-font-90{font-size:90%}body.app-font-110{font-size:110%}body.app-font-12
       <button class="tb" id="rtab-movement" onclick="setRptTab('movement')">🔄 حركة المخزون</button>
       <button class="tb" id="rtab-history" onclick="setRptTab('history')">📜 التاريخ الكامل للدواء</button>
       <button class="tb" id="rtab-season" onclick="setRptTab('season')">🌾 <span id="rpt-season-tab-label">تحليل المواسم</span></button>
+      <button class="tb" id="rtab-integrity" onclick="setRptTab('integrity')">🛡️ <span id="rpt-integrity-tab-label">فحص سلامة البيانات</span></button>
     </div>
     <button class="btn bp bsm" onclick="printStockReport()" style="display:flex;align-items:center;gap:5px">🖨️ <span id="btn-print-lbl">طباعة التقرير</span></button>
     <button class="btn bxl bsm" onclick="exportReportExcel()">📥 Excel</button>
@@ -2506,6 +2586,20 @@ body.app-font-90{font-size:90%}body.app-font-110{font-size:110%}body.app-font-12
     <p id="rpt-season-note" style="font-size:11px;color:var(--gy5);margin:8px 4px">يعتمد التحليل على الموسم المحفوظ في الفاتورة، أو يستنتجه من تاريخها عند غياب الموسم. لا يغيّر الفواتير أو المخزون.</p>
   </div>
 
+  <!-- READ-ONLY DATA INTEGRITY AUDIT -->
+  <div id="rpt-tab-integrity" style="display:none">
+    <div class="panel" style="margin-bottom:14px">
+      <div class="ph" style="background:linear-gradient(to left,#263238,#546E7A)"><span class="pt" style="color:#fff" id="rpt-integrity-title">🛡️ فحص سلامة البيانات</span></div>
+      <div class="pb">
+        <p id="rpt-integrity-desc" style="margin:0 0 12px;color:var(--gy6);font-size:13px">فحص قراءة فقط يبحث عن القيم غير الصالحة والتكرارات والروابط المفقودة. لا يعدّل المخزون أو الفواتير.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn bp" type="button" onclick="runDataIntegrityAudit()" style="min-height:46px;padding:10px 18px">🔎 <span id="rpt-integrity-run">بدء الفحص</span></button><button class="btn" type="button" onclick="exportDataIntegrityReport()" style="min-height:46px;padding:10px 18px;background:var(--gy2)">⬇️ <span id="rpt-integrity-export">تصدير التقرير</span></button></div>
+        <div id="rpt-integrity-summary" style="margin-top:14px"></div>
+        <div id="rpt-stock-reconciliation" style="margin-top:14px"></div>
+        <div id="rpt-integrity-details" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- PRODUCT LIFETIME HISTORY -->
   <div id="rpt-tab-history" style="display:none">
     <div class="panel" style="margin-bottom:14px">
@@ -2586,6 +2680,10 @@ body.app-font-90{font-size:90%}body.app-font-110{font-size:110%}body.app-font-12
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
         <div class="sb"><span>🔍</span><input id="plSearch" placeholder="..." oninput="filterPriceList()"></div>
         <button class="btn bsm" id="btn-pl-hide-expired" onclick="toggleHideExpiredPriceList()">🚫 إخفاء الأدوية النافدة</button>
+        <button class="btn bsm" id="btn-unpriced" data-key="noPriceFilter" onclick="toggleUnpricedPrices()">💰 الأدوية غير المسعّرة</button>
+        <span id="unpriced-count" style="font-size:11px;color:var(--gy5)"></span>
+        <button class="btn bam bsm" onclick="openBulkModal()" id="btn-bulk-edit" data-key="bulkEdit">✏️ تعديل جماعي</button>
+        <button class="btn bxl bsm" onclick="savePrices()" id="btn-save-prices" data-key="savePricesBtn">💾 حفظ الأسعار</button>
         <button class="btn bxl bsm" onclick="exportPriceListExcel()" id="btn-pl-excel">📥 Excel</button>
       </div>
     </div>
@@ -2600,29 +2698,6 @@ body.app-font-90{font-size:90%}body.app-font-110{font-size:110%}body.app-font-12
         <th style="color:#fff" id="th-pl-deps" data-key="priceListDeps">المستودعات</th>
       </tr></thead>
       <tbody id="plBody"></tbody>
-    </table></div>
-  </div>
-</div>
-
-<!-- PRICES -->
-<div id="page-prices" class="hidden">
-  <div class="panel">
-    <div class="ph">
-      <span class="pt" id="lbl-prices-t" data-key="prices">💰 إدارة الأسعار</span>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <div class="sb"><span>🔍</span><input id="priceSearch" placeholder="..." oninput="debouncedFilterPrices()"></div>
-        <button class="btn bsm" id="btn-unpriced" data-key="noPriceFilter" onclick="toggleUnpricedPrices()">💰 Fiyatsız İlaçlar</button>
-        <span id="unpriced-count" style="font-size:11px;color:var(--gy5)"></span>
-        <button class="btn bam bsm" onclick="openBulkModal()" id="btn-bulk-edit" data-key="bulkEdit">✏️ تعديل جماعي</button>
-        <button class="btn bxl bsm" onclick="savePrices()" id="btn-save-prices" data-key="savePricesBtn">💾 حفظ الأسعار</button>
-      </div>
-    </div>
-    <div style="padding:8px 16px;background:#E8F5E9;border-bottom:1px solid var(--gy2);font-size:11px;color:var(--g8);font-weight:600" id="lbl-pr-hint">
-      <span id="lbl-pr-hint-txt" data-key="prHint">💡 عدّل الأسعار مباشرة ثم اضغط "حفظ الأسعار"</span>
-    </div>
-    <div class="tw"><table>
-      <thead><tr style="background:linear-gradient(to left,#F57F17,#FFA000)" id="priceTh"></tr></thead>
-      <tbody id="priceBody"></tbody>
     </table></div>
   </div>
 </div>
@@ -2884,57 +2959,6 @@ body.app-font-90{font-size:90%}body.app-font-110{font-size:110%}body.app-font-12
     </table></div>
   </div>
 
-</div>
-
-<!-- PRODUCTS MANAGEMENT PAGE -->
-<div id="page-products" class="hidden">
-  <div class="panel" style="max-width:780px;margin-bottom:16px">
-    <div class="ph"><span class="pt" id="lbl-products-t" data-key="newMed">🧪 إضافة دواء جديد</span></div>
-    <div class="pb">
-      <div class="fg">
-        <div class="fgr" style="grid-column:span 2"><label id="lbl-np-name" data-key="medName">اسم الدواء</label>
-          <input type="text" id="np-name" placeholder="Örn: ROUNDUP" style="text-transform:uppercase"></div>
-        <div class="fgr"><label id="lbl-np-pkg" data-key="packaging">العبوة / الحجم</label>
-          <input type="text" id="np-pkg" placeholder="Örn: 1 LT"></div>
-        <div class="fgr"><label id="lbl-np-dep" data-key="dep">المستودع</label>
-          <select id="np-dep">
-            <option value="1" class="np-dep-opt">المستودع الأول</option>
-            <option value="2" class="np-dep-opt">المستودع الثاني</option>
-            <option value="3" class="np-dep-opt">المستودع الثالث</option>
-          </select></div>
-        <div class="fgr"><label id="lbl-np-qty" data-key="initialQty">الكمية الابتدائية</label>
-          <input type="number" id="np-qty" min="0" placeholder="0" value="0"></div>
-        <div class="fgr"><label id="lbl-np-price" data-key="price">السعر ₺</label>
-          <input type="number" id="np-price" min="0" step="0.01" placeholder="0" value="0"></div>
-      </div>
-      <div style="margin-top:14px;display:flex;gap:8px">
-        <button class="btn bp" onclick="submitNewProduct()" id="btn-np-submit" data-key="addMedBtn">✅ إضافة الدواء</button>
-        <button class="btn bs" onclick="clearNP()" data-key="clear">مسح</button>
-      </div>
-    </div>
-  </div>
-  <div class="panel">
-    <div class="ph">
-      <span class="pt"><span id="lbl-all-products" data-key="allProducts">📋 جميع المنتجات</span> (<span id="np-count">0</span>)</span>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <button class="btn bs bsm" onclick="openProductMergeModal()">🔗 دمج دواء مع دواء آخر</button>
-        <button class="btn bs bsm" onclick="undoProductMerge()" id="btn-undo-product-merge">↶ التراجع عن آخر دمج</button>
-        <select id="npDepF" onchange="renderProductsPage()" style="padding:5px 10px;border:1.5px solid var(--gy2);border-radius:7px;font-family:inherit;font-size:12px">
-          <option value="0" id="npDepF-all" data-key="allWh">كل المستودعات</option>
-          <option value="1" class="npDepF-opt">المستودع الأول</option>
-          <option value="2" class="npDepF-opt">المستودع الثاني</option>
-          <option value="3" class="npDepF-opt">المستودع الثالث</option>
-        </select>
-        <div class="sb" style="min-width:160px"><span>🔍</span><input id="npSearch" placeholder="..." oninput="renderProductsPage()"></div>
-      </div>
-    </div>
-    <div class="tw"><table>
-      <thead><tr style="background:linear-gradient(to left,#1B5E20,#388E3C)">
-        <th>#</th><th id="th-np-name" data-key="medNameTh">اسم الدواء</th><th id="th-np-pkg" data-key="pkgTh">العبوة</th><th id="th-np-dep" data-key="dep">المستودع</th><th id="th-np-qty" data-key="qty">الكمية</th><th id="th-np-price" data-key="priceTh">السعر ₺</th><th id="th-np-act" data-key="actionTh">إجراء</th>
-      </tr></thead>
-      <tbody id="npBody"></tbody>
-    </table></div>
-  </div>
 </div>
 
 <!-- DOSE CALCULATOR PAGE -->
@@ -4738,7 +4762,7 @@ var SCHEMA_VERSION = 6;
 // verify-version.js للتأكد من التطابق قبل التسليم.
 // sw.js يقرأ هذا الرقم تلقائياً عبر postMessage عند كل تحميل — لا حاجة
 // لتعديل CACHE_NAME في sw.js يدوياً.
-var APP_VERSION = '20.66';
+var APP_VERSION = '20.81';
 
 // Product identity: one stable logical product across warehouses, without merging stock rows.
 function _productNormPart(v){
@@ -4835,20 +4859,29 @@ var _schemaMigrations = {
 };
 
 function _migrateSnap(s) {
-  if (!s) return s;
-  var fromVersion = s.schemaVersion || 1;
+  if (!s || typeof s !== 'object') return null;
+  var fromVersion = Number(s.schemaVersion) || 1;
   var toVersion   = SCHEMA_VERSION;
-  if (fromVersion === toVersion) return s; // لا حاجة لترقية
-  if (fromVersion > toVersion) return s;   // إصدار مستقبلي — نتركه كما هو
-  // تطبيق الترقيات بالتسلسل
+  // لا نسمح باستيراد بنية أحدث؛ قد تحتوي حقولاً أو قواعد لا يفهمها هذا الإصدار.
+  if (fromVersion > toVersion) {
+    console.error('Beydun: refusing future schema v' + fromVersion + ' (current v' + toVersion + ')');
+    return null;
+  }
+  if (fromVersion === toVersion) return s;
+  // تطبيق الترقيات بالتسلسل؛ أي خطوة مفقودة أو فاشلة توقف الاستعادة بالكامل.
   for (var v = fromVersion + 1; v <= toVersion; v++) {
-    if (typeof _schemaMigrations[v] === 'function') {
-      try {
-        s = _schemaMigrations[v](s);
-        console.info('Beydun: migrated schema v' + (v-1) + ' → v' + v);
-      } catch(e) {
-        console.warn('Beydun: migration v' + v + ' failed:', e);
-      }
+    if (typeof _schemaMigrations[v] !== 'function') {
+      console.error('Beydun: missing schema migration v' + (v-1) + ' → v' + v);
+      return null;
+    }
+    try {
+      var migrated = _schemaMigrations[v](s);
+      if (!migrated || typeof migrated !== 'object') throw new Error('migration returned invalid snapshot');
+      s = migrated;
+      console.info('Beydun: migrated schema v' + (v-1) + ' → v' + v);
+    } catch(e) {
+      console.error('Beydun: migration v' + v + ' failed; import aborted:', e);
+      return null;
     }
   }
   s.schemaVersion = toVersion;
@@ -4859,6 +4892,7 @@ function _applySnap(s) {
   if (!s || !Array.isArray(s.db)) return false;
   // ── ترقية البنية قبل التطبيق ──
   s = _migrateSnap(s);
+  if (!s || !Array.isArray(s.db) || Number(s.schemaVersion) !== SCHEMA_VERSION) return false;
 
   // ── حماية من فقدان البيانات: مقارنة تاريخ الحفظ ──
   var currentSavedAt = null;
@@ -5286,7 +5320,7 @@ function runImportValidation(snap) {
   } else if (fileSchema < SCHEMA_VERSION) {
     warnings.push({ code: 'SCHEMA_OLD', msg: 'الملف من إصدار أقدم (v' + fileSchema + ' → سيُرفَّع إلى v' + SCHEMA_VERSION + ')', severity: 'warn' });
   } else {
-    warnings.push({ code: 'SCHEMA_NEWER', msg: 'الملف من إصدار أحدث (v' + fileSchema + ') — قد تُفقد بعض الخصائص الجديدة', severity: 'warn' });
+    rejected.push({ code: 'SCHEMA_NEWER', msg: 'الملف من إصدار أحدث (v' + fileSchema + ') من هذا التطبيق (v' + SCHEMA_VERSION + ') — تم إيقاف الاستيراد لحماية البيانات من فقدان الخصائص الجديدة', severity: 'error' });
   }
 
   // ── 3. فحص تاريخ الحفظ والمقارنة بالبيانات الحالية ─────────
@@ -6191,10 +6225,9 @@ var _auditPage = 0;
 
 // ── Debounced Search Functions ───────────────
 var debouncedAudit = debounce(renderAudit, 300);
-var debouncedFilterAll = debounce(renderAllTable, 300);
+var debouncedFilterAll = debounce(function(){renderAllTable();if(typeof renderProductsPage==='function')renderProductsPage();}, 300);
 var debouncedFilterDose = debounce(filterDoseMeds, 300);
 var debouncedFilterWh = debounce(function(dep){ renderWarehouse(dep); }, 300);
-var debouncedFilterPrices = debounce(filterPrices, 300);
 var debouncedRptSearch = debounce(renderStockReport, 300);
 
 function _maxId(arr, field) {
@@ -6224,7 +6257,7 @@ function actionClass(a){return{IN:'audit-type-in',OUT:'audit-type-out',SALE:'aud
 const TX={
   ar:{sysTitle:'BAYDOUN AGRO',sysSub:'نظام إدارة مخزون الأدوية الزراعية',
     dashboard:'لوحة التحكم',about:'من نحن',w1:'المستودع الأول',w2:'المستودع الثاني',w3:'المستودع الثالث',
-    allDeps:'الكل مجتمعاً',addstock:'إضافة مخزون',withdraw:'سحب مخزون',returns:'المرتجعات',transfer:'نقل بين المستودعات',suppliers:'إدارة الموردين',purchases:'فواتير الشراء',
+    allDeps:'الكل مجتمعاً',allSearchHint:'ابحث عن الدواء بسرعة واختر المستودع أو التقرير',addstock:'إضافة مخزون',withdraw:'سحب مخزون',returns:'المرتجعات',transfer:'نقل بين المستودعات',suppliers:'إدارة الموردين',purchases:'فواتير الشراء',
     invoice:'فاتورة عميل',sales:'جرد المبيعات',movements:'سجل الحركات',audit:'سجل التعديلات',reports:'التقارير',prices:'إدارة الأسعار',pricelist:'لائحة الأسعار',customers:'سجل العملاء',products:'إدارة المنتجات',whmgr:'إدارة المستودعات',
     secMain:'الرئيسية',secDeps:'المستودعات',secOps:'العمليات',secSales:'المبيعات',secMgmt:'الإدارة',secInventory:'المخزون',secPurchases:'المشتريات',secReports:'السجلات والتقارير',secAgri:'الأدوات الزراعية',secSettings:'الإعدادات والمعلومات',
     appmanage:'إدارة التطبيق',appmanageTitle:'⚙️ إدارة التطبيق',appViewSettings:'🖥️ إعدادات العرض',
@@ -6306,7 +6339,7 @@ const TX={
     bulkOpts:['زيادة نسبة %','خفض نسبة %','تعيين سعر ثابت','إضافة مبلغ ثابت'],
     bulkDepAll:'الكل',
     initialQty:'الكمية الابتدائية',addMedBtn:'✅ إضافة الدواء',
-    allProducts:'📋 جميع المنتجات',
+    allProducts:'📋 جميع المنتجات',productManagementTools:'🧪 إدارة المنتجات وإضافة منتج جديد',productRecordsManagement:'إدارة سجلات المنتجات',mergeProductsBtn:'🔗 دمج دواء مع دواء آخر',undoProductMergeBtn:'↶ التراجع عن آخر دمج',searchProductPlaceholder:'ابحث عن منتج...',
     medNameTh:'اسم الدواء',pkgTh:'العبوة',actionTh:'إجراء',priceTh:'السعر ₺',
     salesByRegion:'📊 المبيعات حسب المنطقة',stockByDep:'🏭 المخزون حسب المستودع',topSellingProducts:'🏆 أكثر المنتجات مبيعاً',
     clearAuditBtn:'🗑️ مسح السجل',allRights:'جميع الحقوق محفوظة',
@@ -6526,7 +6559,7 @@ const TX={
   },
   tr:{sysTitle:'BAYDOUN AGRO',sysSub:'TARIM İLACI STOK YÖNETİM SİSTEMİ',
     dashboard:'Kontrol Paneli',about:'Hakkımızda',w1:'1. Depo',w2:'2. Depo',w3:'3. Depo',
-    allDeps:'Tüm Depolar',addstock:'Stok Ekle',withdraw:'Stok Çek',returns:'İadeler',transfer:'Depolar Arası Transfer',suppliers:'Tedarikçi Yönetimi',purchases:'Alım Faturaları',
+    allDeps:'Tüm Depolar',allSearchHint:'İlacı hızlıca arayın; depo veya rapor seçin',addstock:'Stok Ekle',withdraw:'Stok Çek',returns:'İadeler',transfer:'Depolar Arası Transfer',suppliers:'Tedarikçi Yönetimi',purchases:'Alım Faturaları',
     invoice:'Müşteri Faturası',sales:'Satış Raporu',movements:'Hareket Kaydı',audit:'Düzenleme Kayıtları',reports:'Raporlar',prices:'Fiyat Yönetimi',pricelist:'Fiyat Listesi',customers:'Müşteri Kaydı',products:'Ürün Yönetimi',whmgr:'Depo Yönetimi',
     secMain:'ANA SAYFA',secDeps:'DEPOLAR',secOps:'İŞLEMLER',secSales:'SATIŞLAR',secMgmt:'YÖNETİM',secInventory:'STOK YÖNETİMİ',secPurchases:'SATIN ALMA',secReports:'KAYITLAR VE RAPORLAR',secAgri:'TARIMSAL ARAÇLAR',secSettings:'AYARLAR VE BİLGİ',
     appmanage:'Uygulama Yönetimi',appmanageTitle:'⚙️ Uygulama Yönetimi',appViewSettings:'🖥️ Görüntü Ayarları',
@@ -6608,7 +6641,7 @@ const TX={
     bulkOpts:['Yüzde artır %','Yüzde düşür %','Sabit fiyat belirle','Sabit tutar ekle'],
     bulkDepAll:'Tümü',
     initialQty:'Başlangıç Miktarı',addMedBtn:'✅ İlaç Ekle',
-    allProducts:'📋 Tüm Ürünler',
+    allProducts:'📋 Tüm Ürünler',productManagementTools:'🧪 Ürün Yönetimi ve Yeni Ürün Ekle',productRecordsManagement:'Ürün Kayıtlarını Yönet',mergeProductsBtn:'🔗 Ürünleri Birleştir',undoProductMergeBtn:'↶ Son Birleştirmeyi Geri Al',searchProductPlaceholder:'Ürün ara...',
     medNameTh:'İlaç Adı',pkgTh:'Ambalaj',actionTh:'İşlem',priceTh:'Fiyat ₺',
     salesByRegion:'📊 Bölgeye Göre Satışlar',stockByDep:'🏭 Depoya Göre Stok',topSellingProducts:'🏆 En Çok Satılan Ürünler',
     clearAuditBtn:'🗑️ Kaydı Temizle',allRights:'Tüm Hakları Saklıdır',
@@ -6742,7 +6775,7 @@ const TX={
     sprayEmptyHint:'Fatura oluştururken ilaçlama bilgilerini doldurun, burada otomatik görünsün',
     sprayHowTitle:'💡 İlaçlama Zamanı nasıl çalışır?',
     sprayHowText:'Fatura oluştururken her kalem için "Kullanım Referansı"nı açın ve ilaçlama alanlarını doldurun (ürün, ilaçlama nedeni, kullanım türü, tarih, aralık). Fatura onaylandıktan sonra bu veriler burada görünerek bir sonraki ilaçlama tarihini otomatik hesaplar.',
-    sprayToday:'Bugün!',sprayDaysAgo2:'gün geçti',sprayDaysLeft2:'',sprayDaysUnit:'gün kaldı',
+    sprayToday:'Bugün!',sprayDaysAgo2:'gün geçti',sprayDaysLeft2:'içinde',sprayDaysUnit:'gün kaldı',
     sprayLabelOverdue:'🔴 Gecikti',sprayLabelSoon:'🟡 Bu Ay',
     sprayLabelOk:'🟢 Aktif',sprayLabelNoInterval:'📌 Tarih Yok',
     sprayMonthNames:['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],
@@ -7162,7 +7195,26 @@ const _EXTRA_UI_TR={
   'الرقم الوطني':'T.C. Kimlik No','مساحة الأرض (دونم)':'Arazi Alanı (Dönüm)',
   'مثال: 20 LT':'Örn: 20 LT','اكتب أو اختر...':'Yazın veya seçin...',
   'ابحث باسم الدواء...':'İlaç adına göre arayın...','ابحث عن دواء...':'İlaç arayın...',
-  'ملاحظات العميل...':'Müşteri notları...','اسم العميل الكامل':'Müşterinin tam adı'
+  'ملاحظات العميل...':'Müşteri notları...','اسم العميل الكامل':'Müşterinin tam adı',
+  'ابحث عن الدواء بسرعة واختر المستودع أو التقرير':'İlacı hızla arayın, depo veya rapor seçin',
+  'ابحث باسم الدواء أو العبوة...':'İlaç adına veya ambalaja göre arayın...',
+  'البحث في جميع المستودعات':'Tüm depolarda ara','بحث':'Ara',
+  'التقارير وإدارة الكميات':'Raporlar ve miktar yönetimi',
+  'تعديل الكميات':'Miktarları Düzenle','إخفاء المنتهي':'Tükenenleri Gizle',
+  'إظهار الأدوية النافدة':'Tükenen İlaçları Göster','كل المستودعات':'Tüm Depolar',
+  'إدارة سجلات المنتجات:':'Ürün Kayıtlarını Yönet:',
+  'اسم الدواء':'İlaç Adı','العبوة / الحجم':'Ambalaj / Hacim',
+  'الكمية الابتدائية':'Başlangıç Miktarı','إضافة الدواء':'İlaç Ekle',
+  'مسح':'Temizle','الأدوية المنتهية':'Stokta Olmayan İlaçlar',
+  'اسم المنتج':'Ürün Adı','المستودع':'Depo','إجراءات':'İşlemler',
+  'منتهية':'Süresi Dolmuş','تواريخ متعددة':'Birden Fazla Tarih',
+  'يوم':'gün','الدواء':'İlaç','الكمية الإجمالية':'Toplam Miktar',
+  'القيمة الإجمالية':'Toplam Değer','المستودعات':'Depolar',
+  'الكل':'Tümü','المستودع الأول':'Birinci Depo',
+  'المستودع الثاني':'İkinci Depo','المستودع الثالث':'Üçüncü Depo',
+  'إدارة المنتجات وإضافة منتج جديد':'Ürün Yönetimi ve Yeni Ürün Ekle',
+  'تعديل المنتج':'Ürünü Düzenle','حذف المنتج':'Ürünü Sil',
+  'إدارة المنتجات':'Ürün Yönetimi'
 };
 function _translateStaticUI(lang){
   const pairs={};
@@ -7915,11 +7967,10 @@ function renderPage(p){
     all:renderAll,addstock:()=>{populateProductByDep('as-dep','as-prod');populateSupplierDropdowns();},
     withdraw:()=>{populateProductByDep('wd-dep','wd-prod');updateWdInfo();},
     returns:initReturns,invoice:initInvoice,sales:renderSales,
-    movements:renderMovements,audit:renderAudit,reports:renderReports,prices:renderPrices,
+    movements:renderMovements,audit:renderAudit,reports:renderReports,
     transfer:initTransfer,pricelist:renderPriceList,
     suppliers:renderSuppliersPage,customers:renderCustomersPage,
     purchases:function(){if(typeof initPurchasesPage==='function')initPurchasesPage();},
-    products:renderProductsPage,
     dose:()=>{if(typeof renderDosePage==='function')renderDosePage();},
     drugtypes:renderDrugTypesPage,
     sprayreminder:renderSprayReminderPage,
@@ -8535,8 +8586,10 @@ function saveGTSEdit(){
 
 // ── END DRUG TYPES ─────────────────────────────
 
+function refreshProductManagementViews(){renderProductsPage();var pg=document.getElementById('page-all');if(pg&&!pg.classList.contains('hidden'))renderAllTable();}
+
 function renderProductsPage(){
-  const q = norm(document.getElementById('npSearch')?.value||'');
+  const q = norm(document.getElementById('npSearch')?.value||document.getElementById('allSearch')?.value||'');
   const depF = parseInt(document.getElementById('npDepF')?.value)||0;
   const isAr = currentLang==='ar';
 
@@ -8612,15 +8665,15 @@ function submitNewProduct(){
   }
   const existingGroup=db.filter(function(x){return priceListGroupKey(x)===priceListGroupKey({name:name,pkg:pkg});});
   const warehouseOne=existingGroup.find(function(x){return Number(x.dep)===1;});
-  const unifiedPrice=existingGroup.length?(warehouseOne?Math.max(0,Number(warehouseOne.price)||0):Math.max(0,Number(existingGroup[0].price)||0)):price;
+  const unifiedPrice=existingGroup.length?(warehouseOne?Math.max(0,Number(warehouseOne.price)||0):Math.max(0,Number(existingGroup[0].price)||0)):enteredPrice;
   const newId = _maxId(db) + 1;
   const newItem = {id:newId, name, pkg, dep, qty, price:unifiedPrice, custom:true, productId:_productIdentityId(name,pkg)};
   db.push(newItem);
-  addAudit(ACT.IN, name, pkg, dep, 0, qty, null, price, T('newProductAudit'),'User',T('newProductAudit'));
+  addAudit(ACT.IN, name, pkg, dep, 0, qty, null, unifiedPrice, T('newProductAudit'),'User',T('newProductAudit'));
   saveAll();
   showToast(`✅ ${name}`);
   clearNP();
-  renderProductsPage();
+  refreshProductManagementViews();
 }
 
 // ── Edit Product Modal ────────────────────────
@@ -8671,9 +8724,21 @@ function epmCheckDup(){
   var simEl = document.getElementById('epm-similar');
   if(similar.length > 0){
     simEl.style.display = 'block';
-    document.getElementById('epm-similar-list').innerHTML = similar.slice(0,8).map(function(n){
-      return '<span style="background:#E8F5E9;color:#2E7D32;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid #C8E6C9" onclick="document.getElementById(\'epm-name\').value=\''+h(n).replace(/'/g,"&#39;")+'\';epmCheckDup()">'+h(n)+'</span>';
+    var similarList = document.getElementById('epm-similar-list');
+    similarList.innerHTML = similar.slice(0,8).map(function(n){
+      // Keep user/product text in a data attribute, never interpolate it into inline JavaScript.
+      return '<span role="button" tabindex="0" data-product-name="'+h(n)+'" style="background:#E8F5E9;color:#2E7D32;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid #C8E6C9">'+h(n)+'</span>';
     }).join('');
+    similarList.querySelectorAll('[data-product-name]').forEach(function(el){
+      function chooseSimilarProduct(){
+        document.getElementById('epm-name').value = el.getAttribute('data-product-name') || '';
+        epmCheckDup();
+      }
+      el.addEventListener('click', chooseSimilarProduct);
+      el.addEventListener('keydown', function(ev){
+        if(ev.key==='Enter' || ev.key===' '){ev.preventDefault();chooseSimilarProduct();}
+      });
+    });
   } else {
     simEl.style.display = 'none';
   }
@@ -8744,7 +8809,7 @@ function saveEditProduct(){
   var pid=_productIdentityId(nm,pkg), oldPid=_productIdentityId(oldName,oldPkg);
   [salesLog,returnsLog,purchaseLog,movements,transferLog,auditLog].forEach(arr=>(arr||[]).forEach(r=>{if(String(r.productId||'')===oldPid)r.productId=pid;}));
   addAudit('PRICE',nm,pkg,dep,item.qty,item.qty,item.price,item.price,'User','Rename/pack correction: '+oldName+' '+oldPkg+' → '+nm+' '+pkg);
-  saveAll();closeEditProductModal();renderProductsPage();showToast('✅ تم توحيد بيانات الدواء');
+  saveAll();closeEditProductModal();refreshProductManagementViews();showToast('✅ تم توحيد بيانات الدواء');
 }
 function openProductMergeModal(){
   var opts=db.slice().sort((a,b)=>alphaProductCompare(a.name,b.name)||alphaProductCompare(a.pkg,b.pkg)||a.dep-b.dep).map(x=>`<option value="${x.id}">${h(x.name)} — ${h(x.pkg)} | ${h(depN(x.dep))} | ${h(x.qty)} ${currentLang==='ar'?'كمية':'adet'}</option>`).join('');
@@ -8753,8 +8818,8 @@ function openProductMergeModal(){
   document.body.appendChild(m);['pm-a','pm-b','pm-keep'].forEach(id=>document.getElementById(id).addEventListener('change',updateProductMergeSummary));updateProductMergeSummary();
 }
 function updateProductMergeSummary(){var a=db.find(x=>x.id===Number(document.getElementById('pm-a')?.value)),b=db.find(x=>x.id===Number(document.getElementById('pm-b')?.value));var el=document.getElementById('pm-summary');if(!a||!b||!el)return;function stats(x){var pid=x.productId||_productIdentityId(x.name,x.pkg);return{qty:db.filter(y=>y.productId===pid||y.id===x.id).reduce((s,y)=>s+Number(y.qty||0),0),invoices:new Set(salesLog.filter(r=>r.productId===pid||r.name===x.name).map(r=>r.invNo)).size,sales:salesLog.filter(r=>r.productId===pid||r.name===x.name).length};}var sa=stats(a),sb=stats(b);el.textContent=`${a.name} ${a.pkg}: ${sa.qty} كمية، ${sa.invoices} فاتورة، ${sa.sales} عملية بيع. | ${b.name} ${b.pkg}: ${sb.qty} كمية، ${sb.invoices} فاتورة، ${sb.sales} عملية بيع.`;}
-function confirmProductMerge(){var a=Number(document.getElementById('pm-a').value),b=Number(document.getElementById('pm-b').value);if(a===b){showToast('اختر دواءين مختلفين','err');return;}var keep=document.getElementById('pm-keep').value==='a'?a:b,src=keep===a?b:a;var k=db.find(x=>x.id===keep),s=db.find(x=>x.id===src);if(!k||!s)return;var same=_sameProductIdentity(k,s);var msg=same?'سيتم دمج السجلين المتطابقين.':'⚠️ الاسم أو العبوة مختلفان. سيتم اعتماد اسم وعبوة الدواء المحتفظ به وربط التاريخين تحتهما. هل تؤكد؟';if(!confirm(msg+'\nلن تتغير أسعار الفواتير القديمة أو تواريخها أو كمياتها.'))return;if(!_mergeProductRecords(src,keep,true)){showToast('تعذر الدمج','err');return;}document.getElementById('productMergeModal').remove();renderProductsPage();showToast('✅ تم الدمج مع حفظ إمكانية التراجع');}
-function undoProductMerge(){var last=productMergeHistory[productMergeHistory.length-1];if(!last){showToast('لا يوجد دمج للتراجع عنه');return;}if(!last.afterSnapshot){showToast('لا يمكن التراجع بأمان عن دمج قديم؛ لا توجد بصمة تحقق.','err');return;}var current=_productSnapshot();if(JSON.stringify(current)!==JSON.stringify(last.afterSnapshot)){showToast('تعذر التراجع: توجد تغييرات أُجريت بعد الدمج. لن يتم استبدال بيانات أحدث.','err');return;}if(!confirm('تم التحقق من عدم وجود تغييرات لاحقة. هل تريد التراجع عن آخر دمج؟'))return;var s=last.snapshot;db=s.db;salesLog=s.salesLog;returnsLog=s.returnsLog;movements=s.movements;purchaseLog=s.purchaseLog;auditLog=s.auditLog;transferLog=s.transferLog;drugTypesDB=s.drugTypesDB;productMergeHistory.pop();saveAll();renderProductsPage();showToast('↶ تم التراجع بأمان عن آخر دمج');}
+function confirmProductMerge(){var a=Number(document.getElementById('pm-a').value),b=Number(document.getElementById('pm-b').value);if(a===b){showToast('اختر دواءين مختلفين','err');return;}var keep=document.getElementById('pm-keep').value==='a'?a:b,src=keep===a?b:a;var k=db.find(x=>x.id===keep),s=db.find(x=>x.id===src);if(!k||!s)return;var same=_sameProductIdentity(k,s);var msg=same?'سيتم دمج السجلين المتطابقين.':'⚠️ الاسم أو العبوة مختلفان. سيتم اعتماد اسم وعبوة الدواء المحتفظ به وربط التاريخين تحتهما. هل تؤكد؟';if(!confirm(msg+'\nلن تتغير أسعار الفواتير القديمة أو تواريخها أو كمياتها.'))return;if(!_mergeProductRecords(src,keep,true)){showToast('تعذر الدمج','err');return;}document.getElementById('productMergeModal').remove();refreshProductManagementViews();showToast('✅ تم الدمج مع حفظ إمكانية التراجع');}
+function undoProductMerge(){var last=productMergeHistory[productMergeHistory.length-1];if(!last){showToast('لا يوجد دمج للتراجع عنه');return;}if(!last.afterSnapshot){showToast('لا يمكن التراجع بأمان عن دمج قديم؛ لا توجد بصمة تحقق.','err');return;}var current=_productSnapshot();if(JSON.stringify(current)!==JSON.stringify(last.afterSnapshot)){showToast('تعذر التراجع: توجد تغييرات أُجريت بعد الدمج. لن يتم استبدال بيانات أحدث.','err');return;}if(!confirm('تم التحقق من عدم وجود تغييرات لاحقة. هل تريد التراجع عن آخر دمج؟'))return;var s=last.snapshot;db=s.db;salesLog=s.salesLog;returnsLog=s.returnsLog;movements=s.movements;purchaseLog=s.purchaseLog;auditLog=s.auditLog;transferLog=s.transferLog;drugTypesDB=s.drugTypesDB;productMergeHistory.pop();saveAll();refreshProductManagementViews();showToast('↶ تم التراجع بأمان عن آخر دمج');}
 
 function deleteProduct(id){
   const item = db.find(x=>x.id===id);
@@ -8765,7 +8830,7 @@ function deleteProduct(id){
   addAudit(ACT.OUT,item.name,item.pkg,item.dep,item.qty,0,null,null,'User',T('deleteProductAudit'));
   saveAll();
   showToast(`🗑️ ${item.name}`);
-  renderProductsPage();
+  refreshProductManagementViews();
 }
 
 function clearNP(){
@@ -8906,18 +8971,23 @@ function _stockState(q){q=Number(q)||0;return q<0?'short':(q===0?'out':(q<=LOW_S
 function _localDateStr(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 // V20.47: وجهة النقل تطابق هوية المنتج والعبوة والمستودع وتاريخ الصلاحية معاً.
 // لا نخلط دفعات بصلاحيات مختلفة، ولا ندمج معرفي منتج مختلفين حتى لو تشابه الاسم.
-function _transferDstItem(srcItem,toDep){
+function _findTransferDstItem(srcItem,toDep){
   var srcPid=srcItem.productId||_productIdentityId(srcItem.name,srcItem.pkg);
   var srcExpiry=String(srcItem.expiry||'').trim().slice(0,10);
   var srcKey=_productIdentityKey(srcItem.name,srcItem.pkg);
-  var dst=db.find(function(x){
+  return db.find(function(x){
     if(Number(x.dep)!==Number(toDep))return false;
     if(_productIdentityKey(x.name,x.pkg)!==srcKey)return false;
     var dstPid=String(x.productId||'');
     if(dstPid&&srcPid&&dstPid!==srcPid)return false;
     // القيمة الفارغة للصلاحية دفعة مستقلة عن أي تاريخ معروف.
     return String(x.expiry||'').trim().slice(0,10)===srcExpiry;
-  });
+  })||null;
+}
+function _transferDstItem(srcItem,toDep){
+  var srcPid=srcItem.productId||_productIdentityId(srcItem.name,srcItem.pkg);
+  var srcExpiry=String(srcItem.expiry||'').trim().slice(0,10);
+  var dst=_findTransferDstItem(srcItem,toDep);
   if(!dst){
     dst={id:_maxId(db)+1,name:srcItem.name,pkg:srcItem.pkg,dep:toDep,qty:0,price:srcItem.price,custom:true,productId:srcPid};
     if(srcExpiry)dst.expiry=srcExpiry;
@@ -9539,8 +9609,8 @@ function closeQtyEditor(){
 
 // ── ALL ───────────────────────────────────────
 let allFDep=0;
-function renderAll(){updatePtText();renderAllTable();}
-function filterAllBy(d){allFDep=d;renderAllTable();}
+function renderAll(){updatePtText();renderAllTable();if(typeof renderProductsPage==='function')renderProductsPage();}
+function filterAllBy(d){allFDep=d;var f=document.getElementById('npDepF');if(f)f.value=String(d);renderAllTable();if(typeof renderProductsPage==='function')renderProductsPage();}
 function filterAll(){renderAllTable();}
 var _allTablePage = 0;
 var _allTableFiltered = [];
@@ -9558,9 +9628,9 @@ function _groupStockRows(rows){
 }
 function _allTableRowHtml(x,i,grouped){
   const isAr=currentLang==='ar';
-  if(!grouped)return `<tr><td style="color:var(--gy5)">${i+1}</td><td><strong>${h(x.name)}</strong></td><td><span class="bdg bb2">${h(x.pkg)}</span></td><td><span class="bdg ${depBdg[x.dep]||'ba'}">${h(depN(x.dep))}</span></td><td><strong>${h(x.qty)}</strong></td></tr>`;
+  if(!grouped)return `<tr><td style="color:var(--gy5)">${i+1}</td><td><strong>${h(x.name)}</strong></td><td><span class="bdg bb2">${h(x.pkg)}</span></td><td><span class="bdg ${depBdg[x.dep]||'ba'}">${h(depN(x.dep))}</span></td><td><strong>${h(x.qty)}</strong></td><td><button class="btn bsm" onclick="openEditProductModal(${x.id})">✏️</button> <button class="btn bd bsm" onclick="deleteProduct(${x.id})">🗑️</button></td></tr>`;
   const depDetails=warehouses.filter(w=>(x.byDep[w.id]||0)!==0).map(w=>`<span class="bdg ${depBdg[w.id]||'ba'}" style="display:inline-block;margin:2px 3px;padding:4px 7px">${h(isAr?w.nameAr:w.nameTr)}: <b>${h(x.byDep[w.id])}</b></span>`).join('')||'—';
-  return `<tr><td style="color:var(--gy5)">${i+1}</td><td><strong>${h(x.name)}</strong></td><td><span class="bdg bb2">${h(x.pkg)}</span></td><td style="min-width:190px;white-space:normal">${depDetails}</td><td><strong style="font-size:14px">${h(x.total)}</strong></td></tr>`;
+  return `<tr><td style="color:var(--gy5)">${i+1}</td><td><strong>${h(x.name)}</strong></td><td><span class="bdg bb2">${h(x.pkg)}</span></td><td style="min-width:190px;white-space:normal">${depDetails}</td><td><strong style="font-size:14px">${h(x.total)}</strong></td><td style="white-space:normal">${(x.items||[]).map(r=>`<span style="display:inline-flex;gap:2px;margin:2px"><button class="btn bsm" title="${h(depN(r.dep))}" onclick="openEditProductModal(${r.id})">✏️ ${h(depN(r.dep))}</button><button class="btn bd bsm" title="حذف" onclick="deleteProduct(${r.id})">🗑️</button></span>`).join('')}</td></tr>`;
 }
 function renderAllTable(){
   const q=norm(document.getElementById('allSearch')?.value||'');
@@ -9574,12 +9644,12 @@ function renderAllTable(){
   _updateAllHideOutBtn();
   const el=document.getElementById('allTh');
   if(el)el.innerHTML=grouped
-    ?`<th style="color:#fff">#</th><th style="color:#fff">${isAr?'اسم الدواء':'İlaç Adı'}</th><th style="color:#fff">${isAr?'العبوة':'Ambalaj'}</th><th style="color:#fff">${isAr?'توزيع الكمية حسب المستودع':'Depolara göre miktar'}</th><th style="color:#fff">${isAr?'إجمالي الكمية':'Toplam miktar'}</th>`
-    :`<th style="color:#fff">#</th><th style="color:#fff">${isAr?'اسم الدواء':'İlaç Adı'}</th><th style="color:#fff">${isAr?'العبوة':'Ambalaj'}</th><th style="color:#fff">${isAr?'المستودع':'Depo'}</th><th style="color:#fff">${isAr?'الكمية':'Miktar'}</th>`;
+    ?`<th style="color:#fff">#</th><th style="color:#fff">${isAr?'اسم الدواء':'İlaç Adı'}</th><th style="color:#fff">${isAr?'العبوة':'Ambalaj'}</th><th style="color:#fff">${isAr?'توزيع الكمية حسب المستودع':'Depolara göre miktar'}</th><th style="color:#fff">${isAr?'إجمالي الكمية':'Toplam miktar'}</th><th style="color:#fff">${isAr?'إدارة':'Yönetim'}</th>`
+    :`<th style="color:#fff">#</th><th style="color:#fff">${isAr?'اسم الدواء':'İlaç Adı'}</th><th style="color:#fff">${isAr?'العبوة':'Ambalaj'}</th><th style="color:#fff">${isAr?'المستودع':'Depo'}</th><th style="color:#fff">${isAr?'الكمية':'Miktar'}</th><th style="color:#fff">${isAr?'إدارة':'Yönetim'}</th>`;
   const body=document.getElementById('allBody');if(!body)return;
   const pageData=_allTableFiltered.slice(0,ALL_TABLE_PAGE_SIZE);
   body.innerHTML=pageData.map((x,i)=>_allTableRowHtml(x,i,grouped)).join('');
-  if(_allTableFiltered.length>ALL_TABLE_PAGE_SIZE)body.insertAdjacentHTML('beforeend',`<tr><td colspan="5" style="text-align:center;padding:12px"><button class="btn bs bsm" onclick="_allTableLoadMore()">⬇️ ${_allTableFiltered.length-ALL_TABLE_PAGE_SIZE} ${isAr?'منتج إضافي':'daha'}</button></td></tr>`);
+  if(_allTableFiltered.length>ALL_TABLE_PAGE_SIZE)body.insertAdjacentHTML('beforeend',`<tr><td colspan="6" style="text-align:center;padding:12px"><button class="btn bs bsm" onclick="_allTableLoadMore()">⬇️ ${_allTableFiltered.length-ALL_TABLE_PAGE_SIZE} ${isAr?'منتج إضافي':'daha'}</button></td></tr>`);
 }
 function _allTableLoadMore(){
   const body=document.getElementById('allBody');if(!body)return;
@@ -9589,7 +9659,7 @@ function _allTableLoadMore(){
   const pageData=_allTableFiltered.slice(start,start+ALL_TABLE_PAGE_SIZE);
   body.insertAdjacentHTML('beforeend',pageData.map((x,i)=>_allTableRowHtml(x,start+i,grouped)).join(''));
   const remaining=_allTableFiltered.length-((_allTablePage+1)*ALL_TABLE_PAGE_SIZE);
-  if(remaining>0)body.insertAdjacentHTML('beforeend',`<tr><td colspan="5" style="text-align:center;padding:12px"><button class="btn bs bsm" onclick="_allTableLoadMore()">⬇️ ${remaining} ${isAr?'منتج إضافي':'daha'}</button></td></tr>`);
+  if(remaining>0)body.insertAdjacentHTML('beforeend',`<tr><td colspan="6" style="text-align:center;padding:12px"><button class="btn bs bsm" onclick="_allTableLoadMore()">⬇️ ${remaining} ${isAr?'منتج إضافي':'daha'}</button></td></tr>`);
 }
 
 function toggleAllHideOut(){
@@ -10336,9 +10406,10 @@ function _syncInvoiceSeasonFromDate(){
 function _initAgroSeasonControls(){
   var date=document.getElementById('inv-date')?.value||todayStr(), season=_agroSeasonForDate(date);
   var inv=document.getElementById('inv-season'); if(inv){inv.innerHTML=_agroSeasonOptions(season);inv.value=season||inv.value;}
-  var ds=document.getElementById('dose-season-filter'); if(ds){var cur=ds.value||season;ds.innerHTML='<option value="">كل المواسم</option>'+_agroSeasonOptions(cur);ds.value=cur||'';}
+  var ds=document.getElementById('dose-season-filter'); if(ds){var cur=ds.value||season;ds.innerHTML='<option value="">'+(currentLang==='tr'?'Tüm sezonlar':'كل المواسم')+'</option>'+_agroSeasonOptions(cur);ds.value=cur||'';}
 }
 function _seasonForSale(r){return r.season||_agroSeasonForDate(r.date)||'غير محدد';}
+function _seasonDisplayName(season,isAr){return season==='غير محدد'&&!isAr?'Belirsiz':season;}
 
 // ── قفل عالمي لمنع الضغط المزدوج على تأكيد البيع ──
 var _isSavingInvoice = false;
@@ -11006,6 +11077,10 @@ function updateTrInfo(){
 }
 
 function submitTransfer(){
+  // حماية من النقر المزدوج؛ النقل يغيّر رصيد مستودعين في عملية واحدة.
+  var _trBtn=document.getElementById('b-tr-ok');
+  if(_trBtn&&_trBtn.disabled)return;
+  if(_trBtn){_trBtn.disabled=true;setTimeout(function(){_trBtn.disabled=false;},2000);}
   const fromDep=parseInt(document.getElementById('tr-from').value);
   const toDep=parseInt(document.getElementById('tr-to').value);
   const pid=parseInt(document.getElementById('tr-prod').value);
@@ -11030,10 +11105,13 @@ function submitTransfer(){
     showToast(msg,'err');alert(msg);return;
   }
 
-  // Find or create the same product in target warehouse
-  let dstItem=_transferDstItem(srcItem,toDep);
-  const balances=_transferCalcBalances(srcItem.qty,dstItem.qty,qty);
+  // افحص الوجهة دون إنشاء سجل جديد؛ لا نترك صفاً شبحياً إذا كان رصيدها تالفاً.
+  const existingDst=_findTransferDstItem(srcItem,toDep);
+  const dstQty=existingDst?existingDst.qty:0;
+  const balances=_transferCalcBalances(srcItem.qty,dstQty,qty);
   if(!balances){showToast(isAr?'❌ رصيد المستودع الهدف غير صالح؛ لم يتم تنفيذ النقل':'❌ Hedef depo stoku geçersiz; transfer yapılmadı','err');return;}
+  // لا ننشئ/نربط سجل الوجهة إلا بعد نجاح جميع فحوص الرصيد.
+  let dstItem=existingDst||_transferDstItem(srcItem,toDep);
 
   // حدّث الطرفين بالقيم الرقمية المحسوبة بعد التحقق الكامل.
   const srcBefore=balances.srcBefore, dstBefore=balances.dstBefore;
@@ -11145,10 +11223,22 @@ function toggleHideExpiredPriceList(){
   filterPriceList();
 }
 function renderPriceList(){filterPriceList();}
+// تطبيق الأسعار الموحدة بخريطة O(1) لكل مجموعة بدلاً من البحث المتكرر O(n²).
+function _applyUnifiedPricesToGroups(list){
+  if(typeof _buildUnifiedPriceGroups!=='function'||!Array.isArray(list)||!list.length)return list;
+  var unifiedMap=new Map();
+  _buildUnifiedPriceGroups().forEach(function(g){unifiedMap.set(g.key,g);});
+  list.forEach(function(g){
+    var u=unifiedMap.get(priceListGroupKey({name:g.name,pkg:g.pkg}));
+    if(u){g.price=u.price;g.priceConflict=u.priceConflict;}
+  });
+  return list;
+}
 function filterPriceList(){
   const q=norm(document.getElementById('plSearch')?.value||'');
-  let list=buildPriceListGroups();
+  let list=_applyUnifiedPricesToGroups(buildPriceListGroups());
   if(_hideExpiredPriceList) list=list.filter(x=>!_priceListGroupIsExpired(x));
+  if(_showUnpricedPrices) list=list.filter(x=>!(Number(x.price)>0));
   if(q) list=list.filter(x=>norm(x.name).includes(q)||norm(x.pkg).includes(q));
   list.sort((a,b)=>alphaNameCompare(a.name,b.name)||alphaNameCompare(a.pkg,b.pkg));
   const body=document.getElementById('plBody');
@@ -11159,7 +11249,7 @@ function filterPriceList(){
       <td style="color:var(--gy5)">${i+1}</td>
       <td><strong>${h(x.name)}</strong></td>
       <td><span class="bdg bb2">${h(x.pkg)}</span></td>
-      <td style="color:${x.priceConflict?'#B45309':'#0000FF'};font-weight:700" ${x.priceConflict?`title="${h(x.priceDetails.map(d=>depN(d.dep)+': '+numFmt(d.price)+' ₺').join(' | '))}"`:''}>${x.priceConflict?(currentLang==='ar'?'متعدد':'Çoklu'):(x.price>0?numFmt(x.price):'—')}${x.priceConflict?' ⚠️':''}</td>
+      <td style="background:#FFFDE7;min-width:125px"><input type="number" min="0" step="0.01" value="${h(x.price||0)}" onchange="_setUnifiedProductPrice(decodeURIComponent('${encodeURIComponent(priceListGroupKey({name:x.name,pkg:x.pkg}))}'),this.value)" style="width:105px;max-width:100%;padding:5px;border:1px solid #FFC107;border-radius:6px;text-align:center">${x.priceConflict?'<div style="font-size:10px;color:#b45309">⚠️ '+(currentLang==='ar'?'اختلاف سابق بين المستودعات':'Depolar arasında fiyat farkı')+'</div>':''}</td>
       <td><strong>${h(x.totalQty)}</strong></td>
       <td style="font-weight:700;color:var(--g8)">${numFmt(x.totalVal)} ₺</td>
       <td>${depTags}</td>
@@ -11170,15 +11260,14 @@ function filterPriceList(){
 
 function exportPriceListExcel(){
   const isAr=currentLang==='ar';
-  const list=buildPriceListGroups().filter(x=>!_hideExpiredPriceList||!_priceListGroupIsExpired(x)).sort((a,b)=>alphaNameCompare(a.name,b.name)||alphaNameCompare(a.pkg,b.pkg));
+  const list=_applyUnifiedPricesToGroups(buildPriceListGroups()).filter(x=>!_hideExpiredPriceList||!_priceListGroupIsExpired(x)).sort((a,b)=>alphaNameCompare(a.name,b.name)||alphaNameCompare(a.pkg,b.pkg));
   const h=isAr?['#','الدواء','العبوة','السعر ₺','الكمية الإجمالية','القيمة الإجمالية ₺','المستودعات']:['#','İlaç','Ambalaj','Fiyat ₺','Toplam Stok','Toplam Değer ₺','Depolar'];
-  const rows=list.map((x,i)=>[i+1,x.name,x.pkg,x.priceConflict?(isAr?'متعدد':'Çoklu'):(x.price>0?x.price:'—'),x.totalQty,x.totalVal,x.deps.map(d=>depN(d.dep)+':'+d.qty).join(' | ')]);
+  const rows=list.map((x,i)=>[i+1,x.name,x.pkg,x.price>0?x.price:'—',x.totalQty,x.totalQty*(Number(x.price)||0),x.deps.map(d=>depN(d.dep)+':'+d.qty).join(' | ')]);
   dlXlsx(makeWb(h,rows,isAr?'لائحة الأسعار':'Fiyat Listesi'),`${isAr?'لائحة_الأسعار':'fiyat_listesi'}_${todayStr()}.xlsx`);
   showToast('📥');
 }
 
 var _showUnpricedPrices=false;
-function renderPrices(){filterPrices();}
 function _buildUnifiedPriceGroups(){
   var map=new Map();
   (db||[]).forEach(function(x){
@@ -11203,7 +11292,7 @@ function _setUnifiedProductPrice(key,value){
   var g=_buildUnifiedPriceGroups().find(function(x){return x.key===key;});if(!g)return;
   var price=Number(value);if(!Number.isFinite(price)||price<0){showToast(currentLang==='ar'?'أدخل سعراً صحيحاً':'Geçerli bir fiyat girin','err');return;}
   g.rows.forEach(function(x){var old=Number(x.price)||0;if(old===price)return;x.price=price;addAudit(ACT.PRICE,x.name,x.pkg,x.dep,null,null,old,price,'User',currentLang==='ar'?'توحيد السعر على جميع المستودعات':'Tüm depolarda fiyat birleştirildi');});
-  saveAll();filterPrices();
+  saveAll();filterPriceList();
 }
 // أي تعديل سعر من شاشة مستودع ينعكس على جميع سجلات الاسم والعبوة نفسيهما.
 function _setPriceForItemEverywhere(item,newPrice,oldPrice){
@@ -11211,23 +11300,7 @@ function _setPriceForItemEverywhere(item,newPrice,oldPrice){
   var key=priceListGroupKey(item);
   _setUnifiedProductPrice(key,newPrice);
 }
-function toggleUnpricedPrices(){_showUnpricedPrices=!_showUnpricedPrices;const b=document.getElementById('btn-unpriced');if(b){b.classList.toggle('ba',_showUnpricedPrices);b.textContent=_showUnpricedPrices?(currentLang==='ar'?'💰 عرض كل الأدوية':'💰 Tüm İlaçlar'):(T('noPriceFilter')||'أدوية بلا سعر');}filterPrices();}
-function filterPrices(){
-  const q=norm(document.getElementById('priceSearch')?.value||'');
-  let list=_buildUnifiedPriceGroups();
-  if(_showUnpricedPrices)list=list.filter(function(x){return x.price<=0;});
-  if(q)list=list.filter(function(x){return norm(x.name).includes(q)||norm(x.pkg).includes(q);});
-  list.sort(function(a,b){return alphaNameCompare(a.name,b.name)||alphaNameCompare(a.pkg,b.pkg);});
-  const uc=document.getElementById('unpriced-count');if(uc)uc.textContent=list.length+' '+(currentLang==='ar'?'دواء':'ilaç');
-  const th=document.getElementById('priceTh');if(th)th.innerHTML=(currentLang==='ar'?['الدواء','العبوة','المستودعات والكميات','إجمالي المخزون','السعر الموحد ₺','القيمة الإجمالية ₺','تعديل']:['İlaç','Ambalaj','Depolar ve miktarlar','Toplam stok','Birleşik fiyat ₺','Toplam değer ₺','Düzenle']).map(function(x){return '<th>'+x+'</th>';}).join('');
-  const body=document.getElementById('priceBody');if(!body)return;
-  body.innerHTML=list.length?list.map(function(x){
-    var tags=x.deps.map(function(d){return '<span class="bdg '+(depBdg[d.dep]||'ba')+'" style="margin:2px">'+h(depN(d.dep))+': '+h(d.qty)+'</span>';}).join(' ');
-    var keyAttr=encodeURIComponent(x.key).replace(/'/g,'%27');
-    var warn=x.priceConflict?'<div style="font-size:10px;color:#b45309;margin-top:3px">⚠️ '+(currentLang==='ar'?'اختلاف أسعار بين المستودعات':'Depolar arasında fiyat farkı')+'</div>':'';
-    return '<tr><td><strong>'+h(x.name)+'</strong></td><td><span class="bdg bb2">'+h(x.pkg)+'</span></td><td style="white-space:normal">'+tags+'</td><td><strong>'+numFmt(x.totalQty)+'</strong></td><td style="background:#FFFDE7"><input type="number" min="0" step="0.01" value="'+h(x.price)+'" onchange="_setUnifiedProductPrice(decodeURIComponent(\''+keyAttr+'\'),this.value)" style="width:105px;max-width:100%;padding:5px;border:1px solid #FFC107;border-radius:6px;text-align:center">'+warn+'</td><td style="font-weight:700;color:var(--g8)">'+numFmt(x.totalQty*x.price)+' ₺</td><td><button class="btn bsm bs" onclick="_setUnifiedProductPrice(decodeURIComponent(\''+keyAttr+'\'),prompt(\''+(currentLang==='ar'?'السعر الموحد الجديد':'Yeni birleşik fiyat')+'\','+Number(x.price||0)+'))">✏️</button></td></tr>';
-  }).join(''):'<tr><td colspan="7" style="text-align:center;padding:20px;color:var(--gy5)">'+T('noResultsMsg')+'</td></tr>';
-}
+function toggleUnpricedPrices(){_showUnpricedPrices=!_showUnpricedPrices;const b=document.getElementById('btn-unpriced');if(b){b.classList.toggle('ba',_showUnpricedPrices);b.textContent=_showUnpricedPrices?(currentLang==='ar'?'💰 عرض كل الأدوية':'💰 Tüm İlaçlar'):(T('noPriceFilter')||'أدوية بلا سعر');}filterPriceList();}
 function priceChanged(id,newP,oldP){const item=db.find(x=>x.id===id);if(!item)return;_setUnifiedProductPrice(priceListGroupKey(item),newP);}
 function quickEditPrice(id){const x=db.find(d=>d.id===id);if(!x)return;const np=prompt((x.name||'')+' — '+(currentLang==='ar'?'السعر الموحد':'Birleşik fiyat'),x.price);if(np!==null)_setUnifiedProductPrice(priceListGroupKey(x),np);}
 function resetPrice(id){const x=db.find(d=>d.id===id);if(!x)return;if(!confirm((currentLang==='ar'?'تصفير سعر هذا الدواء في جميع المستودعات؟':'Bu ürünün tüm depolardaki fiyatı sıfırlansın mı?')))return;_setUnifiedProductPrice(priceListGroupKey(x),0);}
@@ -11239,9 +11312,10 @@ function applyBulkEdit(){
   const val=parseFloat(document.getElementById('bulk-val').value)||0;
   const selected=dep?db.filter(x=>x.dep===dep):db;
   const keys=new Set(selected.map(priceListGroupKey));
+  const groupsByKey=new Map(_buildUnifiedPriceGroups().map(function(g){return [g.key,g];}));
   var updated=0;
   keys.forEach(function(key){
-    var g=_buildUnifiedPriceGroups().find(function(z){return z.key===key;});if(!g||!g.rows.length)return;
+    var g=groupsByKey.get(key);if(!g||!g.rows.length)return;
     var base=g.price,price=base;
     if(type==='pct-up')price=Math.round(base*(1+val/100)*100)/100;
     else if(type==='pct-dn')price=Math.max(0,Math.round(base*(1-val/100)*100)/100);
@@ -11249,7 +11323,7 @@ function applyBulkEdit(){
     else if(type==='add')price=Math.round((base+val)*100)/100;
     g.rows.forEach(function(x){var old=Number(x.price)||0;if(old===price)return;x.price=price;updated++;addAudit(ACT.BULK,x.name,x.pkg,x.dep,null,null,old,price,'Bulk',`${type}:${val} — ${currentLang==='ar'?'تطبيق على جميع المستودعات':'tüm depolara uygulandı'}`);});
   });
-  closeBulkModal();renderPrices();saveAll();showToast(`✅ ${updated}`);
+  closeBulkModal();filterPriceList();saveAll();showToast(`✅ ${updated}`);
 }
 
 let currentRptTab='stock';
@@ -11286,7 +11360,7 @@ function populateRptDepFilter(){
 
 function setRptTab(tab){
   currentRptTab=tab;
-  ['stock','sales','movement','history','season'].forEach(t=>{
+  ['stock','sales','movement','history','season','integrity'].forEach(t=>{
     const el=document.getElementById('rpt-tab-'+t);
     const btn=document.getElementById('rtab-'+t);
     if(el) el.style.display=t===tab?'':'none';
@@ -11297,6 +11371,258 @@ function setRptTab(tab){
   if(tab==='movement') renderMovementReport();
   if(tab==='history') populateDrugHistoryOptions();
   if(tab==='season') renderSeasonSalesReport();
+  if(tab==='integrity') runDataIntegrityAudit();
+}
+
+// V20.75: Read-only cross-check for customer returns against recorded sales.
+// Uses customer + product identity + warehouse; invoice-linked returns are also checked per invoice.
+function _returnIntegrityFindings(saleRows,returnRows){
+  var out=[],soldAll=Object.create(null),returnedAll=Object.create(null),soldByInvoice=Object.create(null),returnedByInvoice=Object.create(null);
+  function baseKey(r){return _custKey(r.customer)+'|'+_productIdentityKey(r.name||r.itemName||'',r.pkg||'')+'|'+String(Number(r.dep)||0);}
+  function addQty(map,key,q){map[key]=(map[key]||0)+q;}
+  (saleRows||[]).forEach(function(r){var q=Number(r.qty),k=baseKey(r);if(!k||!Number.isFinite(q)||q<=0)return;addQty(soldAll,k,q);if(r.invNo)addQty(soldByInvoice,String(r.invNo)+'|'+k,q);});
+  (returnRows||[]).forEach(function(r){var q=Number(r.qty),k=baseKey(r);if(!k||!Number.isFinite(q)||q<=0)return;addQty(returnedAll,k,q);if(r.invRef)addQty(returnedByInvoice,String(r.invRef)+'|'+k,q);});
+  Object.keys(returnedAll).forEach(function(k){var sold=soldAll[k]||0,ret=returnedAll[k]||0;if(ret>sold){var parts=k.split('|');out.push({code:'returns-exceed-sales',detail:'مرتجعات العميل/الصنف/المستودع تتجاوز المبيعات المسجلة: '+parts[0]+' — '+parts[1]+' ('+parts[2]+')؛ مباع: '+sold+'، مرتجع: '+ret});}});
+  Object.keys(returnedByInvoice).forEach(function(k){var sold=soldByInvoice[k]||0,ret=returnedByInvoice[k]||0;if(sold===0){var split=k.split('|');out.push({code:'invoice-return-no-matching-sale',detail:'مرتجع يحمل رقم الفاتورة '+split.shift()+' لكن لا يوجد تطابق للعميل/الصنف/المستودع ضمن سطورها'});}else if(ret>sold){var split2=k.split('|');out.push({code:'invoice-return-exceeds-sale',detail:'مرتجع مربوط بالفاتورة '+split2.shift()+' يتجاوز كمية الصنف المسجلة فيها؛ مباع: '+sold+'، مرتجع: '+ret});}});
+  return out;
+}
+
+// V20.68: Read-only integrity scan. It reports suspicious records but never repairs or mutates data.
+function buildDataIntegrityFindings(){
+  var findings=[], stats={stockRows:(db||[]).length,salesRows:(salesLog||[]).length,purchaseRows:(purchaseLog||[]).length,returnRows:(returnsLog||[]).length,movementRows:(movements||[]).length,transferRows:(transferLog||[]).length};
+  function add(level,code,detail){findings.push({level:level,code:code,detail:String(detail||'')});}
+  var ids=Object.create(null), stockKeys=Object.create(null), stockByKey=Object.create(null);
+  (db||[]).forEach(function(x){
+    var id=String(x.id==null?'':x.id), qty=Number(x.qty), dep=Number(x.dep);
+    if(!id)add('error','stock-id','سجل مخزون بلا معرّف');
+    else if(ids[id])add('error','duplicate-stock-id','معرّف مخزون مكرر: '+id); else ids[id]=true;
+    if(!Number.isFinite(qty)||qty<0)add('error','invalid-stock-qty',(x.name||id)+' — رصيد غير صالح: '+x.qty);
+    if(!Number.isFinite(dep)||dep<=0)add('warning','invalid-warehouse',(x.name||id)+' — مستودع غير صالح');
+    var key=_productIdentityKey(x.name,x.pkg)+'|'+String(dep);
+    if(stockKeys[key])add('warning','duplicate-stock-row',(x.name||'')+' ('+(x.pkg||'')+') — أكثر من سجل للمستودع نفسه'); else stockKeys[key]=true;
+    stockByKey[key]=true;
+  });
+  var invoiceNos=Object.create(null);
+  var saleHeaders=Object.create(null), purchaseHeaders=Object.create(null);
+  function checkRecordDate(row,kind,index){
+    if(!row.date){add('warning',kind+'-no-date',(row.invNo||'سجل '+(index+1))+' — التاريخ غير مسجل');return;}
+    var raw=String(row.date).trim();
+    // Support ISO dates and common locale dates without rewriting stored values.
+    var parsed=Date.parse(raw);
+    if(!Number.isFinite(parsed))add('warning',kind+'-invalid-date',(row.invNo||'سجل '+(index+1))+' — صيغة تاريخ تحتاج مراجعة: '+raw);
+  }
+  function checkInvoiceHeader(map,row,kind){
+    if(!row.invNo)return;
+    var key=String(row.invNo), customer=String(row.customer||row.supplier||'').trim(), date=String(row.date||'').trim();
+    if(!map[key]){map[key]={customer:customer,date:date};return;}
+    if(customer&&map[key].customer&&customer!==map[key].customer)add('warning',kind+'-mixed-party','الفاتورة '+key+' — أسماء عملاء/موردين مختلفة ضمن الفاتورة نفسها');
+    if(date&&map[key].date&&date!==map[key].date)add('warning',kind+'-mixed-date','الفاتورة '+key+' — تواريخ مختلفة ضمن الفاتورة نفسها');
+  }
+  (salesLog||[]).forEach(function(r,i){
+    var q=Number(r.qty), price=Number(r.price);
+    if(!r.invNo)add('warning','sale-no-invoice',(r.name||'صنف غير معروف')+' — سجل بيع بلا رقم فاتورة'); else invoiceNos[String(r.invNo)]=true;
+    checkRecordDate(r,'sale',i);checkInvoiceHeader(saleHeaders,r,'sale');
+    if(!Number.isFinite(q)||q<=0)add('error','invalid-sale-qty',(r.invNo||'—')+' / '+(r.name||'')+' — كمية بيع غير صالحة');
+    if(!Number.isFinite(price)||price<0)add('error','invalid-sale-price',(r.invNo||'—')+' / '+(r.name||'')+' — سعر بيع غير صالح');
+  });
+  (purchaseLog||[]).forEach(function(r,i){
+    checkRecordDate(r,'purchase',i);checkInvoiceHeader(purchaseHeaders,r,'purchase');
+    var q=Number(r.qty), price=Number(r.buyPrice);
+    if(!Number.isFinite(q)||q<=0)add('error','invalid-purchase-qty',(r.invNo||'—')+' / '+(r.itemName||'')+' — كمية شراء غير صالحة');
+    if(!Number.isFinite(price)||price<0)add('warning','invalid-purchase-price',(r.invNo||'—')+' / '+(r.itemName||'')+' — سعر شراء غير صالح');
+    var key=_productIdentityKey(r.itemName||r.name,r.pkg)+'|'+String(Number(r.dep));
+    if(!stockByKey[key])add('warning','purchase-stock-link',(r.invNo||'—')+' / '+(r.itemName||r.name||'')+' — لا يوجد سجل مخزون مطابق حالياً');
+  });
+  (returnsLog||[]).forEach(function(r){
+    var q=Number(r.qty);
+    if(!Number.isFinite(q)||q<=0)add('error','invalid-return-qty',(r.name||'صنف غير معروف')+' — كمية مرتجع غير صالحة');
+    if(r.invRef && !invoiceNos[String(r.invRef)])add('warning','orphan-return-ref','مرجع فاتورة مرتجع غير موجود: '+r.invRef);
+  });
+  _returnIntegrityFindings(salesLog||[],returnsLog||[]).forEach(function(x){add('warning',x.code,x.detail);});
+  // Movement/transfer checks are deliberately warnings: legacy logs may omit fields.
+  (movements||[]).forEach(function(m,i){
+    if(m.qty!==undefined && m.qty!==null && m.qty!=='' && !Number.isFinite(Number(m.qty)))add('warning','invalid-movement-qty','حركة رقم '+(i+1)+' — كمية غير رقمية: '+m.qty);
+    if(!m.date)add('warning','movement-no-date','حركة رقم '+(i+1)+' — التاريخ غير مسجل');
+    if(m.transfer){
+      var fd=Number(m.fromDep), td=Number(m.toDep), tq=Number(m.qty);
+      if(!Number.isFinite(fd)||!Number.isFinite(td)||fd<=0||td<=0||fd===td)add('warning','invalid-transfer-route','حركة نقل رقم '+(i+1)+' — مستودع المصدر أو الوجهة غير صالح');
+      if(!Number.isFinite(tq)||tq<=0)add('warning','invalid-transfer-qty','حركة نقل رقم '+(i+1)+' — كمية النقل غير صالحة');
+    }
+  });
+  (transferLog||[]).forEach(function(t,i){
+    var tq=Number(t.qty);
+    if(t.qty!==undefined && (!Number.isFinite(tq)||tq<=0))add('warning','invalid-transfer-log-qty','سجل نقل رقم '+(i+1)+' — كمية غير صالحة');
+    if(t.fromDep!=null&&t.toDep!=null&&String(t.fromDep)===String(t.toDep))add('warning','same-transfer-warehouse','سجل نقل رقم '+(i+1)+' — المصدر والوجهة متطابقان');
+  });
+  // Check explicit product references without assuming every legacy row has one.
+  var productIds=Object.create(null);
+  (db||[]).forEach(function(x){if(x.productId)productIds[String(x.productId)]=true;});
+  [salesLog||[],purchaseLog||[],returnsLog||[],movements||[]].forEach(function(arr){arr.forEach(function(r){
+    if(r.productId&&!productIds[String(r.productId)])add('warning','unmatched-product-reference',(r.invNo||r.date||'سجل')+' / '+(r.name||r.itemName||'صنف')+' — مرجع المنتج غير موجود في المخزون الحالي');
+  });});
+  return {stats:stats,findings:findings,errors:findings.filter(function(x){return x.level==='error';}).length,warnings:findings.filter(function(x){return x.level==='warning';}).length,generatedAt:new Date().toISOString(),appVersion:APP_VERSION};
+}
+// V20.80: Read-only stock-flow reconciliation. It deliberately reports an implied
+// opening balance because historical opening stock/manual adjustments may be absent.
+function buildStockFlowReconciliation(){
+  // V20.81: reconcile ledger rows plus manual stock movements. Read-only; ambiguous
+  // name-only movements are reported instead of being assigned to the wrong package.
+  var products=new Map(), rows=new Map(), invalid=[];
+  function norm(v){return _productNormPart(v||'');}
+  function productKey(name,pkg,pid){return _productIdentityKey(name||'',pkg||'');}
+  function ensureProduct(name,pkg,pid){
+    var pk=productKey(name,pkg,pid);
+    if(!products.has(pk))products.set(pk,{key:pk,name:String(name||''),pkg:String(pkg||''),productId:pid||''});
+    return products.get(pk);
+  }
+  function rowFor(prod,dep){
+    var d=Number(dep),k=prod.key+'|'+d;
+    if(!rows.has(k))rows.set(k,{key:k,productKey:prod.key,productId:prod.productId,name:prod.name,pkg:prod.pkg,dep:d,current:0,purchase:0,sales:0,returns:0,transferIn:0,transferOut:0,manualIn:0,manualOut:0,manualAdjustIn:0,manualAdjustOut:0,otherIn:0,otherOut:0,netRecorded:0,sourceRows:{purchase:0,sales:0,returns:0,transfer:0,manual:0,other:0}});
+    return rows.get(k);
+  }
+  function resolveProduct(name,pkg,dep,pid,kind){
+    var all=db||[],cand=[];
+    if(pid){cand=all.filter(function(x){return String(x.productId||'')===String(pid);});}
+    if(!cand.length&&name){cand=all.filter(function(x){return norm(x.name)===norm(name)&&(!pkg||norm(x.pkg)===norm(pkg))&&(!dep||Number(x.dep)===Number(dep));});}
+    if(!cand.length&&name&&pkg){cand=all.filter(function(x){return norm(x.name)===norm(name)&&norm(x.pkg)===norm(pkg);});}
+    var unique=new Map();cand.forEach(function(x){unique.set(productKey(x.name,x.pkg,x.productId),x);});
+    if(unique.size===1){var x=Array.from(unique.values())[0];return ensureProduct(x.name,x.pkg,x.productId||_productIdentityId(x.name,x.pkg));}
+    if(!cand.length&&name&&pkg)return ensureProduct(name,pkg,pid||_productIdentityId(name,pkg));
+    invalid.push({type:kind||'unresolved-product',name:String(name||''),pkg:String(pkg||''),dep:dep,reason:unique.size>1?'ambiguous-product-identity':'product-not-found'});
+    return null;
+  }
+  function addLedger(list,field,kind,nameField){
+    (list||[]).forEach(function(x){
+      var name=x[nameField]||x.name||x.itemName||'',pkg=x.pkg||'',dep=Number(x.dep),q=Number(x.qty);
+      if(!name||!Number.isInteger(dep)||dep<=0||!Number.isFinite(q)||q<=0){invalid.push({type:kind,name:name,dep:x.dep,qty:x.qty,reason:'invalid-ledger-row'});return;}
+      var prod=resolveProduct(name,pkg,dep,x.productId,kind);if(!prod)return;
+      var r=rowFor(prod,dep);r[field]+=q;r.sourceRows[kind]++;
+    });
+  }
+  // Current balances are authoritative snapshots for the present, not historical events.
+  (db||[]).forEach(function(x){
+    var q=Number(x.qty),dep=Number(x.dep),prod=ensureProduct(x.name,x.pkg,x.productId||_productIdentityId(x.name,x.pkg));
+    if(!Number.isInteger(dep)||dep<=0||!Number.isFinite(q)){invalid.push({type:'stock',name:x.name||'',dep:x.dep,qty:x.qty,reason:'invalid-current-stock'});return;}
+    rowFor(prod,dep).current+=q;
+  });
+  addLedger(purchaseLog,'purchase','purchase','itemName');
+  addLedger(salesLog,'sales','sales','name');
+  addLedger(returnsLog,'returns','returns','name');
+
+  function dateKey(x){var v=String(x&&x.date||'');var m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);if(m)return m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');return v.slice(0,10);}
+  function sameLedger(list,m,nameField){
+    var md=dateKey(m),mq=Number(m.qty),dep=Number(m.dep),mn=norm(m.name),mp=norm(m.pkg||'');
+    return (list||[]).some(function(x){
+      var xn=norm(x[nameField]||x.name||x.itemName),xp=norm(x.pkg||'');
+      return (!Number.isFinite(dep)||dep<=0||Number(x.dep)===dep)&&Number(x.qty)===mq&&dateKey(x)===md&&xn===mn&&(!mp||!xp||xp===mp)&&(!m.productId||!x.productId||String(m.productId)===String(x.productId));
+    });
+  }
+  function classifyMovement(m){
+    var t=String(m.type||''),loc=String(m.loc||''),note=String(m.notes||''),mix=t+' '+loc+' '+note;
+    if(m.transfer)return 'transfer';
+    if(/InvoiceEditStockAdjustment|Stok açığı uyarısı|تنبيه عجز مخزون|InvoiceEdit→|Fatura düzenleme|تعديل فاتورة/i.test(mix))return 'ignore';
+    if(/^Sale→/.test(loc))return 'sale';
+    if(/مرتجع|İade/i.test(t))return 'return';
+    if(/شراء|Alım|Satınalma/i.test(t))return 'purchase';
+    if(/تعديل كمية يدوي|Manuel düzenleme|Manuel miktar düzenleme/i.test(note))return 'manual-adjust';
+    if(/إدخال|Giriş/i.test(t))return 'manual-in';
+    if(/إخراج|Çıkış/i.test(t))return 'manual-out';
+    return 'ignore';
+  }
+  function movementMatchesLedger(kind,m){
+    if(kind==='sale')return sameLedger(salesLog,m,'name');
+    if(kind==='purchase')return sameLedger(purchaseLog,m,'itemName');
+    if(kind==='return')return sameLedger(returnsLog,m,'name');
+    return false;
+  }
+  var transferSeen=new Set();
+  function transferKey(x){return [dateKey(x),_productIdentityKey(x.name||x.itemName||'',x.pkg||''),Number(x.fromDep),Number(x.toDep),Number(x.qty)].join('|');}
+  function addTransfer(x,source){
+    var q=Number(x.qty),fd=Number(x.fromDep),td=Number(x.toDep),prod=resolveProduct(x.name||x.itemName,x.pkg,fd,x.productId,'transfer');
+    if(!prod||!Number.isFinite(q)||q<=0||!Number.isInteger(fd)||!Number.isInteger(td)||fd<=0||td<=0||fd===td){invalid.push({type:'transfer',name:x.name||'',dep:String(x.fromDep)+'→'+String(x.toDep),qty:x.qty,reason:'invalid-transfer'});return;}
+    var k=transferKey(x);if(transferSeen.has(k))return;transferSeen.add(k);
+    var out=rowFor(prod,fd),inside=rowFor(prod,td);out.transferOut+=q;inside.transferIn+=q;out.sourceRows.transfer++;inside.sourceRows.transfer++;
+  }
+  // movements are the primary transfer source; transferLog fills only missing legacy rows.
+  (movements||[]).forEach(function(m){if(m&&m.transfer)addTransfer(m,'movement');});
+  (transferLog||[]).forEach(function(t){if(!transferSeen.has(transferKey(t)))addTransfer(t,'transferLog');});
+
+  (movements||[]).forEach(function(m){
+    if(!m||m.transfer)return;
+    var kind=classifyMovement(m);if(kind==='ignore')return;
+    var q=Number(m.qty),dep=Number(m.dep);
+    if(!Number.isFinite(q)||q<=0){if(q===0&&/تعديل اسم دواء|İlaç adı düzenleme/i.test(String(m.type||'')))return;invalid.push({type:'movement',name:m.name||'',dep:m.dep,qty:m.qty,reason:'invalid-manual-movement-qty'});return;}
+    if(kind==='sale'||kind==='purchase'||kind==='return'){
+      if(movementMatchesLedger(kind,m))return; // avoid counting invoice movements twice
+    }
+    // Manual stock-in can also be the movement mirror of a supplier-linked purchase invoice.
+    if(kind==='manual-in'&&sameLedger(purchaseLog,m,'itemName'))return;
+    if(kind==='manual-out'&&sameLedger(salesLog,m,'name'))return;
+    if(!Number.isInteger(dep)||dep<=0){
+      var loc=String(m.loc||''),wh=(warehouses||[]).find(function(w){return loc.indexOf(w.nameAr)>=0||loc.indexOf(w.nameTr)>=0;});
+      if(wh)dep=Number(wh.id);
+    }
+    if(!Number.isInteger(dep)||dep<=0){invalid.push({type:'movement',name:m.name||'',dep:m.dep,qty:m.qty,reason:'missing-warehouse'});return;}
+    var prod=resolveProduct(m.name||m.itemName,m.pkg,dep,m.productId,'movement');if(!prod)return;
+    var r=rowFor(prod,dep),sign=0;
+    if(kind==='sale'||kind==='manual-out')sign=-1;
+    else if(kind==='purchase'||kind==='return'||kind==='manual-in')sign=1;
+    else if(kind==='manual-adjust'){
+      var mm=String(m.notes||'').match(/\(\s*(-?\d+(?:\.\d+)?)\s*→\s*(-?\d+(?:\.\d+)?)\s*\)/);
+      if(mm){var delta=Number(mm[2])-Number(mm[1]);if(Math.abs(delta)<0.0000001)return;sign=delta>0?1:-1;q=Math.abs(delta);}
+      else {invalid.push({type:'manual-adjustment',name:m.name||'',dep:dep,qty:q,reason:'adjustment-delta-unavailable'});return;}
+    }
+    if(sign>0){if(kind==='manual-adjust'){r.manualAdjustIn+=q;}else if(kind==='manual-in'){r.manualIn+=q;}else r.otherIn+=q;}
+    else {if(kind==='manual-adjust'){r.manualAdjustOut+=q;}else if(kind==='manual-out'){r.manualOut+=q;}else r.otherOut+=q;}
+    if(kind==='manual-in'||kind==='manual-out'||kind==='manual-adjust')r.sourceRows.manual++;else r.sourceRows.other++;
+  });
+
+  var resultRows=Array.from(rows.values()).map(function(r){
+    r.netRecorded=r.purchase-r.sales+r.returns+r.transferIn-r.transferOut+r.manualIn-r.manualOut+r.manualAdjustIn-r.manualAdjustOut+r.otherIn-r.otherOut;
+    r.impliedOpening=r.current-r.netRecorded;
+    r.hasHistory=Object.keys(r.sourceRows).some(function(k){return r.sourceRows[k]>0;});
+    r.negativeImpliedOpening=r.impliedOpening < -0.000001;
+    return r;
+  }).sort(function(a,b){return a.dep-b.dep||alphaProductCompare(a.name,b.name)||alphaProductCompare(a.pkg,b.pkg);});
+  var totals=resultRows.reduce(function(t,r){['current','purchase','sales','returns','transferIn','transferOut','manualIn','manualOut','manualAdjustIn','manualAdjustOut','otherIn','otherOut','netRecorded','impliedOpening'].forEach(function(k){t[k]+=Number(r[k])||0;});return t;},{current:0,purchase:0,sales:0,returns:0,transferIn:0,transferOut:0,manualIn:0,manualOut:0,manualAdjustIn:0,manualAdjustOut:0,otherIn:0,otherOut:0,netRecorded:0,impliedOpening:0});
+  return {rows:resultRows,totals:totals,invalid:invalid,generatedAt:new Date().toISOString(),mode:'read-only-ledgers-plus-manual-movements'};
+}
+function renderStockFlowReconciliation(){
+  var el=document.getElementById('rpt-stock-reconciliation');if(!el)return;
+  var ar=currentLang==='ar',rep=buildStockFlowReconciliation();
+  var title=ar?'📊 مطابقة حركة المخزون':'📊 Stok Hareketi Mutabakatı';
+  var note=ar?'تقرير قراءة فقط. يعرض الرصيد الحالي والحركات المسجلة ويستنتج رصيداً افتتاحياً ضمنياً. لا يمكن اعتباره رصيداً افتتاحياً موثقاً إذا كانت السجلات التاريخية ناقصة أو وُجدت تسويات يدوية غير مسجلة. لا يتم تعديل أي بيانات.':'Salt okunur rapor. Mevcut stok ve kayıtlı hareketleri gösterir; örtük bir açılış bakiyesi hesaplar. Geçmiş kayıtlar eksikse veya manuel düzeltmeler kaydedilmemişse bu değer doğrulanmış açılış bakiyesi değildir. Hiçbir veri değiştirilmez.';
+  var headers=ar?['المستودع','الدواء','العبوة','الرصيد الحالي','شراء','بيع','مرتجع','نقل داخل','نقل خارج','إضافة يدوية','سحب يدوي','تعديل +','تعديل −','صافي الحركة','افتتاحي ضمني']:['Depo','Ürün','Ambalaj','Mevcut Stok','Alış','Satış','İade','Nakil Giriş','Nakil Çıkış','Manuel Giriş','Manuel Çıkış','Düzeltme +','Düzeltme −','Net Hareket','Örtük Açılış'];
+  var filtered=rep.rows;
+  var rows=filtered.map(function(r){return '<tr><td>'+h(depN(r.dep))+'</td><td><strong>'+h(r.name)+'</strong></td><td>'+h(r.pkg)+'</td><td>'+numFmt(r.current)+'</td><td>'+numFmt(r.purchase)+'</td><td>'+numFmt(r.sales)+'</td><td>'+numFmt(r.returns)+'</td><td>'+numFmt(r.transferIn)+'</td><td>'+numFmt(r.transferOut)+'</td><td>'+numFmt(r.manualIn)+'</td><td>'+numFmt(r.manualOut)+'</td><td>'+numFmt(r.manualAdjustIn)+'</td><td>'+numFmt(r.manualAdjustOut)+'</td><td>'+numFmt(r.netRecorded)+'</td><td style="font-weight:800;color:'+(r.negativeImpliedOpening?'var(--rd)':'var(--g8)')+'">'+numFmt(r.impliedOpening)+(r.negativeImpliedOpening?' ⚠️':'')+'</td></tr>';}).join('');
+  el.innerHTML='<div class="panel" style="margin:0"><div class="ph"><span class="pt">'+title+'</span><span class="bdg bb2">'+(ar?'قراءة فقط':'Salt okunur')+'</span></div><div class="pb"><p style="font-size:12px;color:var(--gy6);line-height:1.8">'+note+'</p><div class="sg"><div class="sc blue"><div class="si b">📦</div><div class="si-info"><h3>'+numFmt(rep.totals.current)+'</h3><p>'+(ar?'الرصيد الحالي':'Mevcut stok')+'</p></div></div><div class="sc green"><div class="si g">🛒</div><div class="si-info"><h3>'+numFmt(rep.totals.purchase)+'</h3><p>'+(ar?'إجمالي الشراء':'Toplam alış')+'</p></div></div><div class="sc red"><div class="si r">🧾</div><div class="si-info"><h3>'+numFmt(rep.totals.sales)+'</h3><p>'+(ar?'إجمالي البيع':'Toplam satış')+'</p></div></div><div class="sc gold"><div class="si gd">⚠️</div><div class="si-info"><h3>'+rep.rows.filter(function(x){return x.negativeImpliedOpening;}).length+'</h3><p>'+(ar?'افتتاحي ضمني سالب':'Negatif örtük açılış')+'</p></div></div></div><div class="tw"><table><thead><tr>'+headers.map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr></thead><tbody>'+(rows||'<tr><td colspan="15">'+(ar?'لا توجد بيانات':'Veri yok')+'</td></tr>')+'</tbody></table></div><p style="font-size:11px;color:var(--gy5);margin-top:8px">'+(ar?'عدد السجلات التي تعذر احتسابها: ':'Hesaplanamayan kayıt sayısı: ')+rep.invalid.length+' · '+(ar?'عدد المنتجات/المستودعات: ':'Ürün/depo satırı: ')+rep.rows.length+'</p></div></div>';
+  window._stockFlowReconciliation=rep;return rep;
+}
+function runDataIntegrityAudit(){
+  var result=buildDataIntegrityFindings(), ar=currentLang==='ar';
+  var title=document.getElementById('rpt-integrity-title'),desc=document.getElementById('rpt-integrity-desc'),run=document.getElementById('rpt-integrity-run'),tabLabel=document.getElementById('rpt-integrity-tab-label');
+  if(tabLabel)tabLabel.textContent=ar?'فحص سلامة البيانات':'Veri bütünlüğü kontrolü';
+  if(title)title.textContent=ar?'🛡️ فحص سلامة البيانات':'🛡️ Veri bütünlüğü kontrolü';
+  if(desc)desc.textContent=ar?'فحص قراءة فقط. لا يغيّر المخزون أو الفواتير أو السجلات. النتائج مؤشرات للمراجعة وليست إصلاحاً تلقائياً.':'Salt okunur kontrol. Stok, faturalar veya kayıtlar değiştirilmez. Sonuçlar inceleme uyarılarıdır; otomatik düzeltme yapılmaz.';
+  if(run)run.textContent=ar?'إعادة الفحص':'Yeniden tara';
+  var summary=document.getElementById('rpt-integrity-summary'),details=document.getElementById('rpt-integrity-details');
+  if(!summary||!details)return result;
+  renderStockFlowReconciliation();
+  summary.innerHTML='<div class="sg"><div class="sc blue"><div class="si b">📦</div><div class="si-info"><h3>'+result.stats.stockRows+'</h3><p>'+(ar?'سجلات المخزون':'Stok kaydı')+'</p></div></div><div class="sc blue"><div class="si b">🧾</div><div class="si-info"><h3>'+result.stats.salesRows+'</h3><p>'+(ar?'سطور البيع':'Satış satırı')+'</p></div></div><div class="sc blue"><div class="si b">🛒</div><div class="si-info"><h3>'+result.stats.purchaseRows+'</h3><p>'+(ar?'سطور الشراء':'Alış satırı')+'</p></div></div><div class="sc '+(result.errors?'red':'teal')+'"><div class="si '+(result.errors?'r':'t')+'">'+(result.errors?'⚠️':'✅')+'</div><div class="si-info"><h3>'+result.errors+'</h3><p>'+(ar?'ملاحظات حرجة':'Kritik bulgu')+'</p></div></div><div class="sc gold"><div class="si gd">🔎</div><div class="si-info"><h3>'+result.warnings+'</h3><p>'+(ar?'تحذيرات للمراجعة':'İnceleme uyarısı')+'</p></div></div></div>';
+  if(!result.findings.length){details.innerHTML='<div style="padding:16px;border-radius:10px;background:#e8f5e9;color:#1b5e20;font-weight:700">'+(ar?'لم يُعثر على مؤشرات خلل ضمن الفحوص الحالية.':'Mevcut kontrollerde şüpheli kayıt bulunmadı.')+'</div>';return result;}
+  details.innerHTML='<div class="tw"><table><thead><tr><th>'+(ar?'النوع':'Tür')+'</th><th>'+(ar?'الفحص':'Kontrol')+'</th><th>'+(ar?'التفاصيل':'Ayrıntı')+'</th></tr></thead><tbody>'+result.findings.map(function(x){return '<tr><td><strong style="color:'+(x.level==='error'?'var(--rd)':'var(--gold2)')+'">'+(x.level==='error'?(ar?'حرج':'Kritik'):(ar?'تنبيه':'Uyarı'))+'</strong></td><td>'+h(x.code)+'</td><td>'+h(x.detail)+'</td></tr>';}).join('')+'</tbody></table></div>';
+  return result;
+}
+
+
+// V20.69: Export the current read-only integrity findings for review or sharing.
+function exportDataIntegrityReport(){
+  var report=buildDataIntegrityFindings();
+  var payload={application:'BAYDOUN AGRO',version:APP_VERSION,generatedAt:report.generatedAt,mode:'read-only',summary:{stats:report.stats,errors:report.errors,warnings:report.warnings},findings:report.findings,stockFlowReconciliation:buildStockFlowReconciliation()};
+  var blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+  var url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='BAYDOUN_AGRO_integrity_'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1500);
 }
 
 function renderStockReport(){
@@ -11447,7 +11773,7 @@ function renderSeasonSalesReport(){
   Object.keys(labels).forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=labels[id];});
   var current=sel.value||'';
   var seasons=Array.from(new Set(rows.map(function(x){return x.season;}))).sort(function(a,b){return b.localeCompare(a,'en',{numeric:true});});
-  sel.innerHTML='<option value="">'+(isAr?'كل المواسم':'Tüm sezonlar')+'</option>'+seasons.map(function(x){return '<option value="'+h(x)+'">'+h(x)+'</option>';}).join('');
+  sel.innerHTML='<option value="">'+(isAr?'كل المواسم':'Tüm sezonlar')+'</option>'+seasons.map(function(x){return '<option value="'+h(x)+'">'+h(_seasonDisplayName(x,isAr))+'</option>';}).join('');
   if(seasons.indexOf(current)>=0)sel.value=current;else sel.value='';
   var chosen=sel.value, filtered=chosen?rows.filter(function(x){return x.season===chosen;}):rows;
   var qty=filtered.reduce(function(a,x){return a+x.qty;},0), value=filtered.reduce(function(a,x){return a+x.value;},0);
@@ -11469,8 +11795,8 @@ function renderSeasonSalesReport(){
 function exportSeasonSalesExcel(){
   renderSeasonSalesReport();var data=window._seasonReportExport;if(!data)return;
   var isAr=currentLang==='ar',sel=document.getElementById('rpt-season-filter'),season=sel&&sel.value;
-  var summary=[[isAr?'الموسم':'Sezon',isAr?'عدد الفواتير':'Fatura sayısı',isAr?'الكمية':'Miktar',isAr?'إجمالي المبيعات':'Toplam satış'],...data.seasons.map(function(x){return [x.season,x.invoices.size,x.qty,x.value];})];
-  var details=[[isAr?'الموسم':'Sezon',isAr?'التاريخ':'Tarih',isAr?'رقم الفاتورة':'Fatura',isAr?'العميل':'Müşteri',isAr?'الدواء':'Ürün',isAr?'العبوة':'Ambalaj',isAr?'الكمية':'Miktar',isAr?'السعر':'Fiyat',isAr?'الخصم %':'İndirim %',isAr?'الإجمالي':'Toplam'],...data.rows.map(function(x){var r=x.raw;return [x.season,r.date||'',r.invNo||'',r.customer||'',x.name,x.pkg,x.qty,Number(r.price)||0,Number(r.disc)||0,x.value];})];
+  var summary=[[isAr?'الموسم':'Sezon',isAr?'عدد الفواتير':'Fatura sayısı',isAr?'الكمية':'Miktar',isAr?'إجمالي المبيعات':'Toplam satış'],...data.seasons.map(function(x){return [_seasonDisplayName(x.season,isAr),x.invoices.size,x.qty,x.value];})];
+  var details=[[isAr?'الموسم':'Sezon',isAr?'التاريخ':'Tarih',isAr?'رقم الفاتورة':'Fatura',isAr?'العميل':'Müşteri',isAr?'الدواء':'Ürün',isAr?'العبوة':'Ambalaj',isAr?'الكمية':'Miktar',isAr?'السعر':'Fiyat',isAr?'الخصم %':'İndirim %',isAr?'الإجمالي':'Toplam'],...data.rows.map(function(x){var r=x.raw;return [_seasonDisplayName(x.season,isAr),r.date||'',r.invNo||'',r.customer||'',x.name,x.pkg,x.qty,Number(r.price)||0,Number(r.disc)||0,x.value];})];
   var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(summary),isAr?'ملخص المواسم':'Sezon özeti');XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(details),isAr?'تفاصيل المبيعات':'Satış detayları');
   dlXlsx(wb,(isAr?'تحليل_المواسم_':'sezon_analizi_')+(season||'all')+'_'+todayStr()+'.xlsx');showToast('📥');
 }
@@ -11624,7 +11950,10 @@ function printDrugLifetimePDF(){
   var a=window._activeDrugHistory;if(!a){renderDrugLifetimeHistory();a=window._activeDrugHistory;}if(!a)return;
   var p=a.product,rows=a.events.map(function(e,i){return '<tr><td>'+(i+1)+'</td><td>'+h(e.date)+'</td><td>'+h(e.type)+'</td><td>'+h(e.party||'—')+'</td><td>'+h(e.dep?depN(e.dep):'غير محدد')+'</td><td>'+(e.sign>0?'+':'−')+e.qty+'</td><td>'+(e.balance==null?'—':e.balance)+'</td><td>'+h(e.invNo||'—')+'</td><td>'+h((e.price!=null?numFmt(e.price)+' ₺ ':'')+(e.notes||''))+'</td></tr>';}).join('');
   var w=window.open('','_blank');if(!w){showToast('اسمح بالنوافذ المنبثقة لتصدير PDF','err');return;}
-  w.document.write('<!doctype html><html lang="ar"><meta charset="utf-8"><title>تاريخ الدواء</title><style>body{font-family:Arial,sans-serif;direction:rtl;padding:18px;color:#222}h1{color:#1B5E20}table{border-collapse:collapse;width:100%;font-size:10px}th{background:#1B5E20;color:white}td,th{border:1px solid #bbb;padding:6px;text-align:right}tr:nth-child(even){background:#f5f5f5}@media print{button{display:none}}</style><h1>BAYDOUN AGRO — التاريخ الكامل للدواء</h1><h3>'+h(p.name)+' — '+h(p.pkg)+'</h3><p>الرصيد الحالي: '+Object.values(a.data.current).reduce((s,n)=>s+n,0)+' | عدد العمليات: '+a.events.length+'</p><table><thead><tr><th>#</th><th>التاريخ</th><th>العملية</th><th>العميل / المورد</th><th>المستودع</th><th>الكمية</th><th>الرصيد</th><th>الفاتورة</th><th>السعر / الملاحظات</th></tr></thead><tbody>'+rows+'</tbody></table><script>window.onload=function(){window.print()}<\/script></html>');w.document.close();
+  var isAr=currentLang==='ar';
+  var labels=isAr?['التاريخ الكامل للدواء','الرصيد الحالي','عدد العمليات','#','التاريخ','العملية','العميل / المورد','المستودع','الكمية','الرصيد','الفاتورة','السعر / الملاحظات']:['İlaç Hareket Geçmişi','Mevcut Stok','İşlem Sayısı','#','Tarih','İşlem','Müşteri / Tedarikçi','Depo','Miktar','Bakiye','Fatura','Fiyat / Notlar'];
+  var direction=isAr?'rtl':'ltr',align=isAr?'right':'left';
+  w.document.write('<!doctype html><html lang="'+(isAr?'ar':'tr')+'" dir="'+direction+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+labels[0]+'</title><style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;direction:'+direction+';padding:18px;color:#222;max-width:100%;margin:auto}h1{color:#1B5E20;font-size:20px}table{border-collapse:collapse;width:100%;font-size:10px;table-layout:fixed}th{background:#1B5E20;color:white}td,th{border:1px solid #bbb;padding:6px;text-align:'+align+';overflow-wrap:anywhere}tr:nth-child(even){background:#f5f5f5}@media(max-width:600px){body{padding:8px}table{font-size:9px}td,th{padding:4px}}@media print{button{display:none}body{padding:0}}</style><h1>BAYDOUN AGRO — '+labels[0]+'</h1><h3>'+h(p.name)+' — '+h(p.pkg)+'</h3><p>'+labels[1]+': '+Object.values(a.data.current).reduce((s,n)=>s+n,0)+' | '+labels[2]+': '+a.events.length+'</p><table><thead><tr><th>'+labels[3]+'</th><th>'+labels[4]+'</th><th>'+labels[5]+'</th><th>'+labels[6]+'</th><th>'+labels[7]+'</th><th>'+labels[8]+'</th><th>'+labels[9]+'</th><th>'+labels[10]+'</th><th>'+labels[11]+'</th></tr></thead><tbody>'+rows+'</tbody></table><script>window.onload=function(){window.print()}<\/script></html>');w.document.close();
 }
 
 function printStockReport(){
@@ -14270,20 +14599,20 @@ function filterDoseMeds(){
   const q=norm(document.getElementById('dose-search')?.value||'');
   const depF=parseInt(document.getElementById('dose-dep-filter')?.value||'0')||null;
   const seen=new Set();const uniqueMeds=[];
-  // جمع الأدوية الفريدة من كل المستودعات (بدون تكرار الاسم+العبوة)
-  db.slice().sort((a,b)=>a.name.localeCompare(b.name,'tr'))
+  const doseByMedId=new Map((dosesDB||[]).map(function(d){return [Number(d.medId),d];}));
+  // جمع الأدوية الفريدة باستخدام هوية الاسم+العبوة المطبّعة.
+  db.slice().sort((a,b)=>alphaProductCompare(a.name,b.name)||alphaProductCompare(a.pkg,b.pkg))
     .forEach(x=>{
-      if(depF && x.dep!==depF) return;
-      const k=x.name+'|'+x.pkg;
+      if(depF && Number(x.dep)!==depF) return;
+      const k=_productIdentityKey(x.name,x.pkg);
       if(!seen.has(k)){seen.add(k);uniqueMeds.push(x);}
     });
   const filtered=q?uniqueMeds.filter(x=>norm(x.name).includes(q)||norm(x.pkg).includes(q)):uniqueMeds;
   const list=document.getElementById('dose-med-list');
   if(!list)return;
-  if(!list)return;
   if(!filtered.length){list.innerHTML='<div style="padding:20px;text-align:center;color:var(--gy5);font-size:12px">'+T('doseNoResults')+'</div>';return;}
   list.innerHTML=filtered.map(x=>{
-    const d=dosesDB.find(e=>e.medId===x.id);
+    const d=doseByMedId.get(Number(x.id));
     const isSel=_selectedDoseMedId===x.id;
     let chip='';
     if(d){
@@ -14312,8 +14641,9 @@ function selectDoseMed(id){
     document.getElementById('dose-sel-name').textContent=med.name;
     document.getElementById('dose-sel-pkg').textContent=med.pkg+' | '+depN(med.dep);
     // Stock info
-    const sameItems=db.filter(x=>x.name===med.name&&x.pkg===med.pkg);
-    const total=sameItems.reduce((s,x)=>s+x.qty,0);
+    const medKey=_productIdentityKey(med.name,med.pkg);
+    const sameItems=db.filter(x=>_productIdentityKey(x.name,x.pkg)===medKey);
+    const total=sameItems.reduce((s,x)=>s+(Number(x.qty)||0),0);
     const stockEl=document.getElementById('dose-sel-stock');
     if(stockEl)stockEl.innerHTML=`<span style="color:${total>0?'var(--g8)':'var(--rd)'}">📦 ${total} ${T('doseUnitsAvail')}</span>`;
     // Dose info
@@ -14390,13 +14720,14 @@ function getObservedDosePerDunum(med){
   // Empirical sales quantity per registered customer dunum; not a label dose or safety recommendation.
   const samples=[];
   const seasonFilter=document.getElementById('dose-season-filter')?.value||'';
+  const customerAreas=new Map((customers||[]).map(function(c){return [norm(c.name),Number(c.area||c.landArea||c.dunum||0)];}));
+  const medName=norm(med.name),medPkg=norm(med.pkg);
   (salesLog||[]).forEach(r=>{
     if(seasonFilter && _seasonForSale(r)!==seasonFilter) return;
-    const sameName=norm(r.itemName||r.name)===norm(med.name);
-    const samePkg=!r.pkg||!med.pkg||norm(r.pkg)===norm(med.pkg);
+    const sameName=norm(r.itemName||r.name)===medName;
+    const samePkg=!r.pkg||!medPkg||norm(r.pkg)===medPkg;
     if(!sameName||!samePkg) return;
-    const cust=(customers||[]).find(c=>norm(c.name)===norm(r.customer));
-    const area=Number(r.customerAreaDunum||cust?.area||cust?.landArea||cust?.dunum||0), qty=Number(r.qty||0);
+    const area=Number(r.customerAreaDunum||customerAreas.get(norm(r.customer))||0), qty=Number(r.qty||0);
     if(area>0&&qty>0) samples.push({rate:qty/area,area,qty});
   });
   if(!samples.length) return null;
@@ -14407,7 +14738,9 @@ function getObservedDosePerDunum(med){
 function renderDoseMedList(){
   const q=norm(document.getElementById('doseListSearch')?.value||'');
   const seen=new Set();const uniqueMeds=[];
-  _visibleDb().forEach(x=>{const k=x.name+'|'+x.pkg;if(!seen.has(k)){seen.add(k);uniqueMeds.push(x);}});
+  const doseByMedId=new Map((dosesDB||[]).map(function(d){return [Number(d.medId),d];}));
+  const stockByProduct=new Map();
+  _visibleDb().forEach(x=>{const k=_productIdentityKey(x.name,x.pkg);stockByProduct.set(k,(stockByProduct.get(k)||0)+(Number(x.qty)||0));if(!seen.has(k)){seen.add(k);uniqueMeds.push(x);}});
   const filtered=q?uniqueMeds.filter(x=>norm(x.name).includes(q)||norm(x.pkg).includes(q)):uniqueMeds;
   const tbody=document.getElementById('dose-med-table-body');
   if(!tbody)return;
@@ -14423,7 +14756,7 @@ function renderDoseMedList(){
   };
 
   tbody.innerHTML=filtered.map((x,i)=>{
-    const d=dosesDB.find(e=>e.medId===x.id);
+    const d=doseByMedId.get(Number(x.id));
     let typeLabel='—',doseLabel='—';
     if(d){
       if(d.type==='water'){typeLabel='<span class="dose-summary-chip dsc-water">💧 '+T('doseTypeWater')+'</span>';doseLabel=`${h(d.medAmount)} ${h(_unitLabel(d.medUnit))} / ${h(d.waterRef||1)} ${T('unitL')}`;
@@ -14442,7 +14775,7 @@ function renderDoseMedList(){
         let coverageHtml='';
         if(u.val>0&&u.qty>0){
           // كم وحدة يكفي مخزون الصنف الحالي
-          const totalStock=db.filter(y=>y.name===x.name&&y.pkg===x.pkg).reduce((s,y)=>s+y.qty,0);
+          const totalStock=stockByProduct.get(_productIdentityKey(x.name,x.pkg))||0;
           const coverUnits=+(totalStock/u.qty*u.val).toFixed(1);
           coverageHtml=` <span style="color:var(--g8);font-weight:700">(${isAr?'يكفي':'≈'} ${coverUnits} ${u.unit})</span>`;
         }
@@ -14455,7 +14788,7 @@ function renderDoseMedList(){
     }
 
     const observed=getObservedDosePerDunum(x);
-    const observedHtml=observed?`<div style="margin-top:5px;padding:6px 8px;border-radius:7px;background:#FFF8E1;color:#795548;font-size:10px;line-height:1.7"><strong>📊 ${isAr?'من سجل الصرف لكل دونم (عبوة/دونم)':'Geçmiş satış / dönüm (paket/dönüm)'}</strong><br>${isAr?'متوسط':'متوسط'}: ${observed.avg.toFixed(2)} · ${isAr?'أقل':'أقل'}: ${observed.min.toFixed(2)} · ${isAr?'أعلى':'أعلى'}: ${observed.max.toFixed(2)}<br><span style="color:#8D6E63">${isAr?'عدد السجلات':'Kayıt'}: ${observed.count} — ${isAr?'تقدير تاريخي وليس جرعة موصى بها':'Geçmiş tahmin; önerilen doz değildir'}</span></div>`:`<div style="margin-top:4px;font-size:10px;color:var(--gy5)">${isAr?'لا توجد بيانات كافية: أضف مساحة الدونم للعملاء':'Yeterli veri yok: müşteri dönüm alanı girin'}</div>`;
+    const observedHtml=observed?`<div style="margin-top:5px;padding:6px 8px;border-radius:7px;background:#FFF8E1;color:#795548;font-size:10px;line-height:1.7"><strong>📊 ${isAr?'من سجل الصرف لكل دونم (عبوة/دونم)':'Geçmiş satış / dönüm (paket/dönüm)'}</strong><br>${isAr?'متوسط':'Ortalama'}: ${observed.avg.toFixed(2)} · ${isAr?'أقل':'En düşük'}: ${observed.min.toFixed(2)} · ${isAr?'أعلى':'En yüksek'}: ${observed.max.toFixed(2)}<br><span style="color:#8D6E63">${isAr?'عدد السجلات':'Kayıt'}: ${observed.count} — ${isAr?'تقدير تاريخي وليس جرعة موصى بها':'Geçmiş tahmin; önerilen doz değildir'}</span></div>`:`<div style="margin-top:4px;font-size:10px;color:var(--gy5)">${isAr?'لا توجد بيانات كافية: أضف مساحة الدونم للعملاء':'Yeterli veri yok: müşteri dönüm alanı girin'}</div>`;
     return`<tr>
       <td style="color:var(--gy5)">${i+1}</td>
       <td><strong>${h(x.name)}</strong>${urefHtml}${observedHtml}</td>
@@ -14724,10 +15057,29 @@ function sanitizePurchaseQty(raw,field){
 
 function _purchaseStockKey(itemId,name,pkg,dep){return String(itemId||'')+'|'+_productIdentityKey(name,pkg)+'|'+String(dep);}
 function _purchaseLineItem(line){
-  return db.find(function(x){return Number(x.id)===Number(line.itemId)&&Number(x.dep)===Number(line.dep);}) ||
-    db.find(function(x){return _productIdentityKey(x.name,x.pkg)===_productIdentityKey(line.itemName,line.pkg)&&Number(x.dep)===Number(line.dep);});
+  if(!line)return null;
+  // لا نعتمد على itemId وحده: قد يكون السجل حُذف ثم أُعيد استخدام رقمه لمنتج آخر.
+  // يجب أن تتطابق هوية الاسم والعبوة والمستودع قبل إرجاع سجل المخزون.
+  var lineKey=_productIdentityKey(line.itemName,line.pkg), dep=Number(line.dep);
+  if(!line.itemName || !line.pkg || !Number.isFinite(dep))return null;
+  return db.find(function(x){
+    return Number(x.id)===Number(line.itemId) && Number(x.dep)===dep &&
+      _productIdentityKey(x.name,x.pkg)===lineKey;
+  }) || db.find(function(x){
+    return _productIdentityKey(x.name,x.pkg)===lineKey && Number(x.dep)===dep;
+  }) || null;
 }
-function savePurchaseInvoice() {
+var _purchaseSaveBusy=false;
+function savePurchaseInvoice(){
+  if(_purchaseSaveBusy)return;
+  _purchaseSaveBusy=true;
+  var btn=document.getElementById('b-pur-ok');
+  if(btn)btn.disabled=true;
+  // تبقى الحماية قصيرة بعد انتهاء المعالجة لمنع النقر المزدوج المتتابع.
+  setTimeout(function(){_purchaseSaveBusy=false;if(btn)btn.disabled=false;},1200);
+  return _savePurchaseInvoiceCore();
+}
+function _savePurchaseInvoiceCore() {
   var invNo = document.getElementById('pur-invno').value.trim() || _nextPurNo();
   var date = document.getElementById('pur-date').value || todayStr();
   var supId = parseInt(document.getElementById('pur-supplier').value)||0;
@@ -14747,6 +15099,11 @@ function savePurchaseInvoice() {
     if(!q.ok)errors.push(q.err);else r.qty=q.val;
     if(!bp.ok)errors.push(bp.err);else r.buyPrice=bp.val;
     if(!r.pkg)errors.push((currentLang==='ar'?'العبوة مطلوبة للدواء ':'Ambalaj gerekli: ')+r.name);
+    var rowDep=Number(r.dep||depSel);
+    if(!Number.isInteger(rowDep)||!warehouses.some(function(w){return Number(w.id)===rowDep;}))
+      errors.push((currentLang==='ar'?'المستودع المحدد غير صالح للصنف ':'Seçilen depo geçersiz: ')+r.name);
+    if(q.ok&&bp.ok&&!Number.isFinite(q.val*bp.val))
+      errors.push((currentLang==='ar'?'إجمالي السطر أكبر من الحد الرقمي المسموح: ':'Satır toplamı sayısal sınırı aşıyor: ')+r.name);
   });
   if(errors.length){alert(errors.join('\n'));return;}
   var supName=''; if(supId){var sup=suppliers.find(function(x){return x.id===supId;});if(sup)supName=sup.name;}
@@ -14754,17 +15111,30 @@ function savePurchaseInvoice() {
   // Calculate the full stock delta first. No stock is changed until every warehouse row passes.
   var deltas={};
   try {
-  oldLines.forEach(function(p){var item=_purchaseLineItem(p);if(!item)throw new Error('تعذر تحديد صنف قديم في فاتورة '+_editingPurchaseNo);var k=String(item.id);deltas[k]=(deltas[k]||0)-Number(p.qty||0);});
+  oldLines.forEach(function(p){
+    var item=_purchaseLineItem(p);
+    if(!item)throw new Error('تعذر تحديد صنف قديم في فاتورة '+_editingPurchaseNo);
+    var oldQty=Number(p.qty), stockNow=Number(item.qty);
+    if(!Number.isFinite(oldQty)||oldQty<=0)throw new Error('كمية قديمة غير صالحة في فاتورة '+_editingPurchaseNo+' — '+(p.itemName||item.name));
+    if(!Number.isFinite(stockNow)||stockNow<0)throw new Error('رصيد مخزون غير صالح — '+item.name+' ('+getWarehouseName(item.dep)+')');
+    var k=String(item.id);deltas[k]=(deltas[k]||0)-oldQty;
+  });
   var resolved=[];
   validRows.forEach(function(r){
     var dep=Number(r.dep||depSel), item=db.find(function(x){return _productIdentityKey(x.name,x.pkg)===_productIdentityKey(r.name,r.pkg)&&Number(x.dep)===dep;});
     resolved.push({row:r,dep:dep,item:item});
     if(item){var k=String(item.id);deltas[k]=(deltas[k]||0)+Number(r.qty);}
   });
-  Object.keys(deltas).forEach(function(k){var item=db.find(function(x){return String(x.id)===k;});if(item && Number(item.qty||0)+deltas[k]<0)throw new Error((currentLang==='ar'?'لا يمكن تعديل الفاتورة: الكمية المتبقية غير كافية للدواء ':'Fatura düzenlenemez; kalan stok yetersiz: ')+item.name+' ('+getWarehouseName(item.dep)+').');});
+  Object.keys(deltas).forEach(function(k){
+    var item=db.find(function(x){return String(x.id)===k;});
+    if(!item)throw new Error('تعذر تحديد سجل المخزون رقم '+k);
+    var stockNow=Number(item.qty), after=stockNow+deltas[k];
+    if(!Number.isFinite(stockNow)||stockNow<0||!Number.isFinite(deltas[k])||!Number.isFinite(after))throw new Error('رصيد أو حركة مخزون غير صالحة — '+item.name+' ('+getWarehouseName(item.dep)+')');
+    if(after < -0.0000001)throw new Error((currentLang==='ar'?'لا يمكن تعديل الفاتورة: الكمية المتبقية غير كافية للدواء ':'Fatura düzenlenemez; kalan stok yetersiz: ')+item.name+' ('+getWarehouseName(item.dep)+').');
+  });
   } catch(preflightError) { alert(preflightError.message); return; }
   // Apply reverse of old lines, then apply replacement lines.
-  oldLines.forEach(function(p){var item=_purchaseLineItem(p);if(item){var before=item.qty;item.qty-=Number(p.qty||0);addAudit(ACT.OUT,item.name,item.pkg,item.dep,before,item.qty,p.buyPrice,p.buyPrice,byVal||'purchase-edit','إلغاء أثر فاتورة شراء '+invNo);}});
+  oldLines.forEach(function(p){var item=_purchaseLineItem(p);if(item){var before=Number(item.qty);item.qty=before-Number(p.qty);addAudit(ACT.OUT,item.name,item.pkg,item.dep,before,item.qty,p.buyPrice,p.buyPrice,byVal||'purchase-edit','إلغاء أثر فاتورة شراء '+invNo);}});
   if(_editingPurchaseNo){purchaseLog=purchaseLog.filter(function(p){return String(p.invNo)!==String(_editingPurchaseNo);});
     // V20.46: استبدال حركات الشراء القديمة لهذه الفاتورة (سجل الحركات فقط؛ المخزون عُدّل أعلاه)
     movements=movements.filter(function(m){return !(String(m.notes)===String(_editingPurchaseNo)&&/^(شراء|Alım)$/.test(String(m.type||'')));});}
@@ -14805,8 +15175,13 @@ function editPurchaseInvoice(invNo){
 function deletePurchaseInvoice(invNo){
   var lines=purchaseLog.filter(function(p){return String(p.invNo)===String(invNo);});if(!lines.length)return;
   var totals={};
-  for(var i=0;i<lines.length;i++){var p=lines[i],item=_purchaseLineItem(p);if(!item){alert(currentLang==='ar'?'تعذر تحديد أحد أصناف الفاتورة. لم يتم الحذف.':'Faturadaki ürünlerden biri bulunamadı. Silme yapılmadı.');return;}totals[item.id]=(totals[item.id]||0)+Number(p.qty||0);}
-  for(var id in totals){var it=db.find(function(x){return String(x.id)===String(id);});if(!it||Number(it.qty||0)<totals[id]){alert((currentLang==='ar'?'لا يمكن حذف الفاتورة لأن جزءاً من كمياتها لم يعد متوفراً في المخزون: ':'Fatura silinemez; alınan miktarın bir kısmı stokta bulunmuyor: ')+(it?it.name:id)+'.');return;}}
+  for(var i=0;i<lines.length;i++){
+    var p=lines[i],item=_purchaseLineItem(p),lineQty=Number(p.qty);
+    if(!item){alert(currentLang==='ar'?'تعذر تحديد أحد أصناف الفاتورة. لم يتم الحذف.':'Faturadaki ürünlerden biri bulunamadı. Silme yapılmadı.');return;}
+    if(!Number.isFinite(lineQty)||lineQty<=0||!Number.isFinite(Number(item.qty))||Number(item.qty)<0){alert((currentLang==='ar'?'توجد كمية أو قيمة مخزون غير صالحة. لم يتم الحذف: ':'Geçersiz miktar veya stok değeri. Silme yapılmadı: ')+item.name);return;}
+    totals[item.id]=(totals[item.id]||0)+lineQty;
+  }
+  for(var id in totals){var it=db.find(function(x){return String(x.id)===String(id);});var stock=it?Number(it.qty):NaN;if(!it||!Number.isFinite(stock)||!Number.isFinite(totals[id])||stock+0.0000001<totals[id]){alert((currentLang==='ar'?'لا يمكن حذف الفاتورة لأن جزءاً من كمياتها لم يعد متوفراً في المخزون: ':'Fatura silinemez; alınan miktarın bir kısmı stokta bulunmuyor: ')+(it?it.name:id)+'.');return;}}
   if(!confirm((currentLang==='ar'?'حذف فاتورة الشراء ':'Alış faturasını sil ')+invNo+'؟\n'+(currentLang==='ar'?'سيتم خصم كمياتها من المستودعات.':'Miktarlar depolardan düşülecek.')))return;
   lines.forEach(function(p){var item=_purchaseLineItem(p);var before=item.qty;item.qty-=Number(p.qty||0);addAudit(ACT.OUT,item.name,item.pkg,item.dep,before,item.qty,p.buyPrice,p.buyPrice,'purchase-delete','حذف فاتورة شراء '+invNo);movements.push({date:todayStr(),name:item.name,pkg:item.pkg,productId:item.productId,type:currentLang==='ar'?'حذف شراء':'Alış silme',qty:p.qty,loc:getWarehouseName(item.dep),by:'User',notes:invNo});});
   purchaseLog=purchaseLog.filter(function(p){return String(p.invNo)!==String(invNo);});invalidateDbMap();saveAll();renderPurchaseLog();showToast(currentLang==='ar'?'🗑️ تم حذف فاتورة الشراء وتسوية المخزون':'🗑️ Alış faturası silindi ve stok düzeltildi');
@@ -15165,7 +15540,7 @@ setInterval(_updateAlertsBadge, 60000);
     <button class="mob-nav-item active" onclick="showPage('dashboard')" id="mob-nav-dashboard" data-pages="dashboard" aria-label="Home">
       <span class="mob-ni">📊</span><span id="mn-dashboard">الرئيسية</span>
     </button>
-    <button class="mob-nav-item" onclick="showPage('all')" id="mob-nav-inventory" data-pages="all,w1,w2,w3,addstock,withdraw,transfer,products,prices,pricelist" aria-label="Inventory">
+    <button class="mob-nav-item" onclick="showPage('all')" id="mob-nav-inventory" data-pages="all,w1,w2,w3,addstock,withdraw,transfer,pricelist" aria-label="Inventory">
       <span class="mob-ni">📦</span><span id="mn-inventory">المخزون</span>
     </button>
     <button class="mob-nav-item" onclick="showPage('invoice')" id="mob-nav-sales" data-pages="invoice,sales,customers,returns" aria-label="Sales">

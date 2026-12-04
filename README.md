@@ -1,4 +1,4 @@
-BAYDOUN AGRO V20.52
+BAYDOUN AGRO V20.81
 
 ## V20.52 — Purchase stock duplicate prevention
 - Multiple identical new-product rows in one purchase invoice now update one warehouse stock record instead of creating duplicate records.
@@ -101,7 +101,7 @@ Service Worker) لأي بيانات تم تحميلها وتخزينها مسب�
 في كل مرة تعدّل فيها `index.html` وترفع نسخة جديدة، **غيّر `APP_VERSION` في `index.html` ونفس الرقم في أول `sw.js`** و`manifest.json` وعنوان `CHANGELOG.md`:
 
 ```js
-let CACHE_NAME = 'baydoun-agro-v20.66';   // يتبع APP_VERSION في index.html
+let CACHE_NAME = 'baydoun-agro-v20.68';   // يتبع APP_VERSION في index.html
 ```
 
 هذا يجبر المتصفح على تحميل أحدث نسخة بدلًا من الاحتفاظ بنسخة قديمة مخزّنة.
@@ -150,3 +150,12 @@ Use Reports → “التاريخ الكامل للدواء” to select a produ
 
 ### V20.62
 تحسين تطبيع البحث العربي والتركي، بما في ذلك أشكال الألف والياء والتاء المربوطة والتشكيل، دون تعديل البيانات المخزنة.
+
+## الإصدار الحالي
+BAYDOUN AGRO V20.80 — يتضمن إصلاح سلامة عرض اقتراحات أسماء المنتجات، مع تقرير التدقيق `FINAL_REVIEW_V20_79.md`.
+
+
+## V20.80 — تدقيق دورة المخزون
+- إضافة تقرير قراءة فقط لمطابقة حركة المخزون بحسب المنتج والعبوة والمستودع، مع توضيح حدود الرصيد الافتتاحي الضمني وعدم إجراء تسويات تلقائية.
+- تحسين أداء التعديل الجماعي للأسعار وحاسبة الجرعات، واستكمال النصوص التركية التي ظهرت بالعربية في مؤشرات الجرعات وتحليل المواسم.
+- راجع `FINAL_REVIEW_V20_80.md` لمعرفة تفاصيل الاختبارات وحدود التدقيق.
