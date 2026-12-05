@@ -1900,6 +1900,20 @@ img,svg,canvas,video{max-width:100%}
 @media(prefers-reduced-motion:reduce){.quick-access-btn{transition:none}}
 </style>
 
+
+<style id="v2082-button-consistency">
+/* V20.82: normalize interactive button alignment without overriding page-specific layouts */
+#root button.btn{box-sizing:border-box;align-items:center;justify-content:center;line-height:1.25;vertical-align:middle}
+#page-all #allBody td:last-child{vertical-align:middle}
+#page-all .all-row-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:5px;min-width:0}
+#page-all .all-row-action-group{display:inline-flex;flex:0 0 auto;align-items:center;gap:4px;max-width:100%;margin:2px 3px}
+#page-all .all-row-dep-label{display:inline-flex;align-items:center;min-height:27px;padding:3px 7px;border-radius:7px;background:#eef3f4;color:#455a64;font-size:10px;font-weight:800;line-height:1.2;white-space:nowrap}
+#page-all .all-row-edit,#page-all .all-row-delete{display:inline-flex;flex:0 0 34px;width:34px;min-width:34px;height:32px;min-height:32px;max-height:32px;padding:0!important;margin:0;border-radius:7px;font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
+#page-all .all-row-edit{background:#e8f2ec;color:#176b43;border:1px solid #c9dfd1}
+#page-all .all-row-edit:active,#page-all .all-row-delete:active{transform:scale(.96)}
+#page-all .all-row-delete{justify-content:center}
+@media(max-width:480px){#page-all .all-row-actions{gap:4px}#page-all .all-row-action-group{gap:3px;margin:2px 1px}#page-all .all-row-dep-label{font-size:9px;padding:3px 5px}#page-all .all-row-edit,#page-all .all-row-delete{width:32px;min-width:32px;flex-basis:32px;height:32px;min-height:32px;max-height:32px}}
+</style>
 </head>
 <body>
 
@@ -4762,7 +4776,7 @@ var SCHEMA_VERSION = 6;
 // verify-version.js للتأكد من التطابق قبل التسليم.
 // sw.js يقرأ هذا الرقم تلقائياً عبر postMessage عند كل تحميل — لا حاجة
 // لتعديل CACHE_NAME في sw.js يدوياً.
-var APP_VERSION = '20.81';
+var APP_VERSION = '20.83';
 
 // Product identity: one stable logical product across warehouses, without merging stock rows.
 function _productNormPart(v){
@@ -7861,6 +7875,16 @@ function movTypeLabel(type){
     'تعديل':currentLang==='ar'?'تعديل':'Düzenleme','Düzenleme':currentLang==='ar'?'تعديل':'Düzenleme',
     'شراء':currentLang==='ar'?'شراء':'Alım','Alım':currentLang==='ar'?'شراء':'Alım',
     'تنبيه عجز مخزون':currentLang==='ar'?'تنبيه عجز مخزون':'Stok açığı uyarısı','Stok açığı uyarısı':currentLang==='ar'?'تنبيه عجز مخزون':'Stok açığı uyarısı',
+    // Historical movement labels must be translated at display time; old records
+    // retain their original language in storage for data integrity.
+    'تعديل اسم دواء':currentLang==='ar'?'تعديل اسم دواء':'İlaç adı düzenleme',
+    'İlaç adı düzenleme':currentLang==='ar'?'تعديل اسم دواء':'İlaç adı düzenleme',
+    'حذف شراء':currentLang==='ar'?'حذف شراء':'Alış silme',
+    'Alış silme':currentLang==='ar'?'حذف شراء':'Alış silme',
+    'فاتورة بيع':currentLang==='ar'?'فاتورة بيع':'Satış faturası',
+    'Satış faturası':currentLang==='ar'?'فاتورة بيع':'Satış faturası',
+    'دفعة':currentLang==='ar'?'دفعة':'Ödeme',
+    'Ödeme':currentLang==='ar'?'دفعة':'Ödeme',
   };
   return map[type]||type;
 }
@@ -9628,9 +9652,12 @@ function _groupStockRows(rows){
 }
 function _allTableRowHtml(x,i,grouped){
   const isAr=currentLang==='ar';
-  if(!grouped)return `<tr><td style="color:var(--gy5)">${i+1}</td><td><strong>${h(x.name)}</strong></td><td><span class="bdg bb2">${h(x.pkg)}</span></td><td><span class="bdg ${depBdg[x.dep]||'ba'}">${h(depN(x.dep))}</span></td><td><strong>${h(x.qty)}</strong></td><td><button class="btn bsm" onclick="openEditProductModal(${x.id})">✏️</button> <button class="btn bd bsm" onclick="deleteProduct(${x.id})">🗑️</button></td></tr>`;
+  const editLabel=isAr?'تعديل':'Düzenle';
+  const deleteLabel=isAr?'حذف':'Sil';
+  if(!grouped)return `<tr><td style="color:var(--gy5)">${i+1}</td><td><strong>${h(x.name)}</strong></td><td><span class="bdg bb2">${h(x.pkg)}</span></td><td><span class="bdg ${depBdg[x.dep]||'ba'}">${h(depN(x.dep))}</span></td><td><strong>${h(x.qty)}</strong></td><td><div class="all-row-actions"><button type="button" class="btn bsm all-row-edit" aria-label="${editLabel} ${h(depN(x.dep))}" title="${editLabel} — ${h(depN(x.dep))}" onclick="openEditProductModal(${x.id})">✏️</button><button type="button" class="btn bd bsm all-row-delete" aria-label="${deleteLabel} ${h(depN(x.dep))}" title="${deleteLabel} — ${h(depN(x.dep))}" onclick="deleteProduct(${x.id})">🗑️</button></div></td></tr>`;
   const depDetails=warehouses.filter(w=>(x.byDep[w.id]||0)!==0).map(w=>`<span class="bdg ${depBdg[w.id]||'ba'}" style="display:inline-block;margin:2px 3px;padding:4px 7px">${h(isAr?w.nameAr:w.nameTr)}: <b>${h(x.byDep[w.id])}</b></span>`).join('')||'—';
-  return `<tr><td style="color:var(--gy5)">${i+1}</td><td><strong>${h(x.name)}</strong></td><td><span class="bdg bb2">${h(x.pkg)}</span></td><td style="min-width:190px;white-space:normal">${depDetails}</td><td><strong style="font-size:14px">${h(x.total)}</strong></td><td style="white-space:normal">${(x.items||[]).map(r=>`<span style="display:inline-flex;gap:2px;margin:2px"><button class="btn bsm" title="${h(depN(r.dep))}" onclick="openEditProductModal(${r.id})">✏️ ${h(depN(r.dep))}</button><button class="btn bd bsm" title="حذف" onclick="deleteProduct(${r.id})">🗑️</button></span>`).join('')}</td></tr>`;
+  const actions=(x.items||[]).map(r=>`<span class="all-row-action-group"><span class="all-row-dep-label" title="${h(depN(r.dep))}">${h(depN(r.dep))}</span><button type="button" class="btn bsm all-row-edit" aria-label="${editLabel} ${h(depN(r.dep))}" title="${editLabel} — ${h(depN(r.dep))}" onclick="openEditProductModal(${r.id})">✏️</button><button type="button" class="btn bd bsm all-row-delete" aria-label="${deleteLabel} ${h(depN(r.dep))}" title="${deleteLabel} — ${h(depN(r.dep))}" onclick="deleteProduct(${r.id})">🗑️</button></span>`).join('');
+  return `<tr><td style="color:var(--gy5)">${i+1}</td><td><strong>${h(x.name)}</strong></td><td><span class="bdg bb2">${h(x.pkg)}</span></td><td style="min-width:190px;white-space:normal">${depDetails}</td><td><strong style="font-size:14px">${h(x.total)}</strong></td><td class="all-row-actions-cell"><div class="all-row-actions">${actions}</div></td></tr>`;
 }
 function renderAllTable(){
   const q=norm(document.getElementById('allSearch')?.value||'');
@@ -10757,7 +10784,9 @@ function movTypeCode(type){
   if(t==='شراء'||t==='Alım')return'PURCHASE';
   if(t==='حذف شراء'||t==='Alış silme')return'PURCHASE_VOID';
   if(t==='تنبيه عجز مخزون'||t==='Stok açığı uyarısı')return'SHORTAGE';
-  if(t==='تعديل'||t==='Düzenleme')return'ADJUST';
+  if(t==='تعديل'||t==='Düzenleme'||t==='تعديل اسم دواء'||t==='İlaç adı düzenleme')return'ADJUST';
+  if(t==='فاتورة بيع'||t==='Satış faturası')return'SALE';
+  if(t==='دفعة'||t==='Ödeme')return'PAYMENT';
   return'';
 }
 function _movDirection(type){

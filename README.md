@@ -1,4 +1,4 @@
-BAYDOUN AGRO V20.81
+BAYDOUN AGRO V20.82
 
 ## V20.52 — Purchase stock duplicate prevention
 - Multiple identical new-product rows in one purchase invoice now update one warehouse stock record instead of creating duplicate records.
@@ -152,10 +152,17 @@ Use Reports → “التاريخ الكامل للدواء” to select a produ
 تحسين تطبيع البحث العربي والتركي، بما في ذلك أشكال الألف والياء والتاء المربوطة والتشكيل، دون تعديل البيانات المخزنة.
 
 ## الإصدار الحالي
-BAYDOUN AGRO V20.80 — يتضمن إصلاح سلامة عرض اقتراحات أسماء المنتجات، مع تقرير التدقيق `FINAL_REVIEW_V20_79.md`.
+BAYDOUN AGRO V20.82 — توحيد ارتفاع أزرار الإجراءات وإصلاح تمدد زر التعديل في «الكل مجتمعاً».
 
 
 ## V20.80 — تدقيق دورة المخزون
 - إضافة تقرير قراءة فقط لمطابقة حركة المخزون بحسب المنتج والعبوة والمستودع، مع توضيح حدود الرصيد الافتتاحي الضمني وعدم إجراء تسويات تلقائية.
 - تحسين أداء التعديل الجماعي للأسعار وحاسبة الجرعات، واستكمال النصوص التركية التي ظهرت بالعربية في مؤشرات الجرعات وتحليل المواسم.
 - راجع `FINAL_REVIEW_V20_80.md` لمعرفة تفاصيل الاختبارات وحدود التدقيق.
+
+
+## V20.82 — Button consistency and all-warehouses edit control
+- Standardized baseline alignment and line-height for buttons without overriding page-specific button layouts.
+- Reworked action controls in «الكل مجتمعاً»: warehouse names are displayed as compact labels; edit and delete controls use fixed 32–34px square targets, preventing long warehouse names from stretching the edit button vertically.
+- Added localized accessible labels and titles for edit/delete controls in Arabic and Turkish.
+- No inventory, invoice, backup, schema, or IndexedDB data was changed.
