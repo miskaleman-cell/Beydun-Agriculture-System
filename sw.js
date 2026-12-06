@@ -4,14 +4,13 @@
 
 // ⚠️ رقم الإصدار يُحدَّث تلقائياً من index.html عبر postMessage
 // لتغيير الإصدار يدوياً: غيّر APP_VERSION في index.html فقط
-let CACHE_NAME = 'baydoun-agro-v20.83';
+let CACHE_NAME = 'baydoun-agro-v20.86';
 
 // Local app shell + CDN assets to pre-cache for offline use
 const PRECACHE = [
   './',
   'index.html',
   'manifest.json',
-  'master-logo.webp',
   'icon-192.png',
   'icon-512.png',
   'icon-maskable-192.png',
@@ -24,7 +23,12 @@ const PRECACHE = [
   'https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/files/cairo-arabic-700-normal.woff2',
   'https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/files/cairo-arabic-900-normal.woff2',
   'https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/files/cairo-latin-400-normal.woff2',
-  'https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/files/cairo-latin-700-normal.woff2'
+  'https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/files/cairo-latin-700-normal.woff2',
+  'https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/files/cairo-arabic-300-normal.woff2',
+  'https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/files/cairo-arabic-600-normal.woff2',
+  'https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/files/cairo-latin-300-normal.woff2',
+  'https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/files/cairo-latin-600-normal.woff2',
+  'https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/files/cairo-latin-900-normal.woff2'
 ];
 
 self.addEventListener('install', e => {

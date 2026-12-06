@@ -1,9 +1,21 @@
+## BAYDOUN AGRO V20.86 — توحيد الإصدار وتجميع الحزمة
+- توحيد رقم الإصدار بين التطبيق وService Worker ومرجع أيقونات manifest وسجل التغييرات.
+- الإبقاء على ملفات التشغيل والتوثيق وأدوات التحقق ضمن أرشيف ZIP واحد كما طلب المستخدم.
+- لا تغيير في Schema أو قاعدة البيانات أو صيغة النسخ الاحتياطي أو وظائف التطبيق.
+- التحقق: تطابق الإصدار، فحص صياغة JavaScript، سلامة JSON وZIP.
+
 ## BAYDOUN AGRO V20.83 — استكمال الترجمة الديناميكية لسجل الحركات
 - إصلاح ظهور نوع حركة «تعديل اسم دواء» بالعربية عند استخدام الواجهة التركية؛ أصبحت تسميات أنواع الحركات التاريخية تُعرض بلغة الواجهة دون تغيير السجلات المخزنة.
 - استكمال توحيد عرض أنواع الحركات القديمة بالعربية والتركية، بما فيها حذف الشراء وفاتورة البيع والدفعة.
 - توسيع تطبيع نوع الحركة للبحث والتصفية حتى تتعرف الواجهة على تسميات التعديل وفاتورة البيع والدفعة القديمة.
 - لا تغيير في بيانات المستخدم أو صيغة النسخ الاحتياطي أو Schema.
 - التحقق: اختبارات ترجمة أنواع الحركات باللغتين، وتطابق مفاتيح قاموسي الترجمة، وفحوص JavaScript والإصدار وسلامة ZIP. لم يُجر اختبار بصري على هاتف فعلي.
+
+## BAYDOUN AGRO V20.82 — Button consistency and all-warehouses edit control
+- Standardized baseline alignment and line-height for buttons without overriding page-specific button layouts.
+- Reworked action controls in «الكل مجتمعاً»: warehouse names are displayed as compact labels; edit and delete controls use fixed 32–34px square targets, preventing long warehouse names from stretching the edit button vertically.
+- Added localized accessible labels and titles for edit/delete controls in Arabic and Turkish.
+- No inventory, invoice, backup, schema, or IndexedDB data was changed.
 
 ## BAYDOUN AGRO V20.81 — استكمال مطابقة الحركات اليدوية والتوطين التركي
 - توسيع تقرير مطابقة المخزون ليشمل الإضافة اليدوية والسحب اليدوي وتعديلات الكمية اليدوية، مع فصل الزيادة والنقص في التعديلات.
@@ -101,6 +113,7 @@
 - إزالة صفحة «إدارة المنتجات» المستقلة، مع الإبقاء على وظائفها الأساسية وربط تحديثات المنتجات بجدول المخزون المجمع.
 - لا تغيير في قاعدة البيانات أو مخططها أو صيغة النسخ الاحتياطي، ولا تعديل تلقائي للبيانات التاريخية.
 - التحقق: فحص بناء كتل JavaScript، وتطابق رقم الإصدار، ومراجعة بنيوية لمعرفات الصفحات والقوائم. لم يُجر اختبار تفاعلي على هاتف حقيقي أو قاعدة بيانات تشغيلية؛ يجب تجربة التعديل والحذف والدمج والتسعير على نسخة احتياطية أولاً.
+
 ## BAYDOUN AGRO V20.69 — تدقيق سجل الحركات وتصدير تقرير السلامة
 - توسيع فحص سلامة البيانات ليشمل سجلات الحركات وعمليات النقل: القيم الكمية غير الرقمية، التواريخ المفقودة، مسارات النقل غير الصالحة، والكميات غير الصالحة.
 - إضافة تنبيه عند وجود مراجع productId في سجلات البيع والشراء والمرتجعات والحركات لا تقابلها منتجات في المخزون الحالي؛ التنبيه لا يعني بالضرورة تلفاً لأن المنتج قد يكون حُذف أو أُعيد تعريفه.
@@ -127,10 +140,71 @@
 - لا تغيير في قاعدة البيانات أو البيانات التاريخية أو صيغة النسخ الاحتياطي.
 - التحقق: فحص بناء JavaScript، واختبارات منطقية لحالات الرصيد الرقمي والنصي والتالف والكمية غير الكافية، وتطابق الإصدار وسلامة ZIP. لم يُجر اختبار هاتف أو متصفح تفاعلي.
 
-## BAYDOUN AGRO V20.73 — حماية إنشاء سجل وجهة النقل
-- تعديل مسار النقل بين المستودعات بحيث يتم البحث عن سجل الوجهة وفحص رصيده أولاً دون إنشاء سجل جديد.
-- إنشاء سجل المنتج في المستودع الهدف أو ربطه لا يحدث إلا بعد نجاح فحص رصيد المصدر والوجهة والكمية؛ يمنع ذلك ترك سجل مخزون صفري غير مقصود عند فشل التحقق من رصيد الوجهة.
-- إضافة قفل مؤقت لزر تأكيد النقل لمنع تنفيذ العملية مرتين بسبب النقر المزدوج.
-- الإبقاء على فصل دفعات الصلاحية المختلفة وعلى شروط مطابقة هوية المنتج والعبوة والمستودع.
-- لا تغيير في مخطط البيانات أو صيغة النسخ الاحتياطي أو الفواتير التاريخية.
-- التحقق: فحص بناء JavaScript، اختبار معزول لعدم إنشاء سجل أثناء البحث وفحص الحسابات، تطابق الإصدار وسلامة ZIP. لم يُجر اختبار تفاعلي على هاتف أو قاعدة بيانات تشغيلية.
+---
+
+# ملاحظات إصدارات أقدم (منقولة من README القديم)
+
+## V20.52 — Purchase stock duplicate prevention
+- Multiple identical new-product rows in one purchase invoice now update one warehouse stock record instead of creating duplicate records.
+
+## V20.50 — Main navigation reorganization
+- Sidebar reorganized into seven operational groups; all existing pages and business data remain unchanged.
+- Mobile bottom navigation simplified to Home, Inventory, Sales, Reports, and Menu.
+- Navigation group open/closed state is stored as a local UI preference only.
+- No profit/accounting module or multi-user permissions added.
+
+## Previous release notes
+
+## V20.18 — Dashboard cleanup
+- Stock-alerts panel removed from the dashboard; expanded invoice rows fit phone screens. Data format and existing backups are unchanged.
+
+## V20.17 — Aggregated invoice edit log
+- One cumulative edit record per invoice (grouped by edit number), dashboard/About mobile layout fixes. Data format and existing backups are unchanged.
+
+
+## V20.16 UI improvements
+- Clearer invoice add-row button, responsive movement controls, corrected price filter label, mobile price toolbar, and two-column customer summary cards.
+- Existing saved data format and records are unchanged.
+
+BAYDOUN AGRO V20.16 — Invoice Edit Integrity Fix
+
+BAYDOUN AGRO — V20.14
+
+### V20.3
+مراجعة إضافية للترجمة العربية والتركية، مع استكمال نصوص إدارة التطبيق، خيارات العرض وحجم الخط، وصفحة أنواع الأدوية والتراكيب والحقول المنسدلة.
+
+
+### V20.7 — Crop & Season tracking
+Invoice records now carry a crop and agricultural season. Season options are editable and suggested from the invoice date; historical dose-per-area sales indicators can be filtered by season and crop. Crop list includes garlic, olive, pistachio, eggplant, pepper, cotton and additional crops. Sales-derived metrics are explicitly historical sales indicators, not approved label doses.
+
+## ملاحظات V20.8
+تم حذف تصنيف المحاصيل من واجهة الفواتير وحاسبة الجرعات ووقت العلاج. اكتب نوع المحصول (مثل الثوم أو الفستق) في حقل ملاحظات الفاتورة. بقيت المواسم الزراعية وفلاترها كما هي. لا تُحذف حقول المحاصيل القديمة من بيانات النسخ الاحتياطية.
+
+
+الإصدار V20.11: تم ضبط ترتيب الأدوية في سجل الحركات ليطابق ترتيبها في الفاتورة، دون بطاقات أو تجميع.
+
+### V20.38 — Product Lifetime History
+Use Reports → “التاريخ الكامل للدواء” to select a product/package, optionally filter dates, inspect its event timeline and warehouse balances, and export the report to Excel or PDF.
+
+
+### V20.56
+- تم نقل زر «سجل العملاء» إلى مجموعة المخزون مباشرةً أسفل زر «جميع المستودعات / الكل مجتمعاً» لتسهيل الوصول إليه. لم تتغير وظائف الصفحة أو البيانات.
+
+### V20.57
+- Added an optional seasonal sales analysis report with season filtering and Excel export.
+- Improved stagnant-stock detection to consider purchases, sales, returns, manual stock movements, and transfers, matching product name and package.
+- Existing stock reports and operational data remain unchanged.
+
+### V20.59
+- Fixed restoration of intentionally empty inventory backups.
+- Preserved the original backup timestamp until older-backup protection has been checked; cancelling now stops the restore.
+- Waited for IndexedDB save confirmation before reporting a successful restore, with a warning when only local storage is confirmed.
+
+### V20.60
+- Debounced customer and movement search input to reduce repeated table renders while typing.
+- Indexed active invoice numbers once per movement render to avoid repeated linear scans when filtering legacy restore rows.
+- No data schema or operational records changed.
+
+
+### V20.62
+تحسين تطبيع البحث العربي والتركي، بما في ذلك أشكال الألف والياء والتاء المربوطة والتشكيل، دون تعديل البيانات المخزنة.
